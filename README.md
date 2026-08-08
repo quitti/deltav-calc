@@ -16,11 +16,18 @@ The initial version is planned to include:
 
 Selectable departure dates follow the complete official DE442 coverage, from 1549-12-31 through 2650-01-25. Transfer arrival searches are clipped to the same coverage.
 
+Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregorian calendar. This keeps calculations deterministic across the full historical and future range without claiming unknowable UTC leap-second behavior.
+
 ## Project status
 
-The preliminary product decisions and UI direction are documented. Scientific/data feasibility work has not started, and there is no working calculator or verified deployment yet.
+The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phase 0 feasibility is complete: the DE442-derived browser data, independent transfer fixtures, and Chromium worker implementation passed their defined gates. Phase 1 now has a responsive interactive shell with shareable state, endpoint/date controls, labeled body selection, and persistent dark/light themes. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The displayed result is still a placeholder; there is no working calculator or verified deployment yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
+- [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
+- [Phase 0 browser-data spike](docs/feasibility/phase-0-browser-data-spike.md)
+- [Phase 0 transfer-reference spike](docs/feasibility/phase-0-transfer-reference-spike.md)
+- [Phase 0 browser-worker benchmark](docs/feasibility/phase-0-browser-worker-benchmark.md)
+- [Phase 0 final decision](docs/feasibility/phase-0-final-decision.md)
 - [Current UI mockup](docs/ui/ui-mockup-v2.png)
 
 ## Data and licensing
@@ -39,6 +46,10 @@ The current licensing plan follows these published NAIF rules:
 
 Before the first data-bearing release, add `THIRD_PARTY_NOTICES.md` containing the exact kernel and constants filenames, download URLs, versions, SHA-256 hashes, transformations, output filenames, acknowledgements, and applicable disclaimers. Generated-data manifests must carry the same provenance. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
 
+Phase 0 reference-generation tools currently use, but do not copy into the deployed calculator, LambertHub 1.0.0 (Apache-2.0), SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). Their versions and generator/source hashes are embedded in the checked-in fixtures. A release dependency review must cover production packages separately.
+
+The disposable browser benchmark contains an attributed JavaScript adaptation of LambertHub's Apache-2.0 Izzo implementation, which in turn credits the poliastro team. If that implementation graduates into production, its exact upstream commit, notices, and applicable license text must be added to `THIRD_PARTY_NOTICES.md` before release.
+
 ### Data and policy sources
 
 - [NAIF rules regarding use of SPICE](https://naif.jpl.nasa.gov/naif/rules.html)
@@ -46,6 +57,9 @@ Before the first data-bearing release, add `THIRD_PARTY_NOTICES.md` containing t
 - [NAIF SPK required reading](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html)
 - [JPL DE442 technical comments and coverage](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442_tech-comments.txt)
 - [JPL DE440 and DE441 planetary and lunar ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html)
+- [LambertHub 1.0.0 package metadata and Apache license](https://pypi.org/project/lamberthub/1.0.0/)
+- [SpiceyPy 7.0.0 package metadata and MIT license](https://pypi.org/project/spiceypy/7.0.0/)
+- [NumPy 2.4.6 package metadata and license expression](https://pypi.org/project/numpy/2.4.6/)
 
 The exact data artifacts have not been selected or added yet. Their individual metadata and source notices must be reviewed during the ephemeris-data phase rather than assuming these general notes cover every future dependency.
 

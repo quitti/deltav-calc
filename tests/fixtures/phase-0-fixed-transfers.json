@@ -1,0 +1,2588 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase-0-fixed-transfer-references",
+  "generatedOn": "2026-08-08",
+  "model": {
+    "ephemeris": "DE442 direct SPICE states",
+    "frame": "J2000 heliocentric geometric barycenter states",
+    "timeConvention": "00:00 TDB, proleptic Gregorian calendar",
+    "lambert": "zero-revolution prograde",
+    "primarySolver": "LambertHub Gooding 1990",
+    "crossCheckSolver": "LambertHub Izzo 2015",
+    "sunGmKm3S2": 132712440041.25331,
+    "referenceOrbitRadiusKm": 100000.0,
+    "solarClearanceThresholdKm": 695700.0,
+    "solarClearanceSource": "IAU 2015 Resolution B3 nominal solar radius",
+    "solarClearanceRule": "minimum radius along flown transfer arc must exceed threshold",
+    "solverAgreementLimitKmS": 1e-09
+  },
+  "provenance": {
+    "kernelSha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "lskSha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "generatorSha256": "18059c7c6949a6ae4a492f49949303c9431cad2e654665bf2933869102995dc7",
+    "packages": {
+      "lamberthub": "1.0.0",
+      "numpy": "2.4.6",
+      "spiceypy": "7.0.0"
+    }
+  },
+  "summary": {
+    "caseCount": 30,
+    "shortAngleCount": 10,
+    "longAngleCount": 20,
+    "solarClearanceFailures": 1,
+    "maximumSolverDisagreementKmS": 2.1147451702289197e-12
+  },
+  "cases": [
+    {
+      "id": "earth-mars-contemporary",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2030-01-15",
+      "departureEtSeconds": 947937600.0,
+      "arrivalEtSeconds": 969537600.0,
+      "durationDays": 250,
+      "transferAngleDegrees": 7.972406293062723,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          -60907015.19354951,
+          122903166.1157301,
+          53275461.00577142
+        ],
+        "velocityKmS": [
+          -27.601629102891124,
+          -11.41508583481233,
+          -4.947949358004307
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -130541501.26573656,
+          187000452.5622732,
+          89293157.76983076
+        ],
+        "velocityKmS": [
+          -19.584824448345465,
+          -10.061521275421102,
+          -4.086919976914662
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -15.015553783474282,
+          23.974128152992698,
+          11.073692357248422
+        ],
+        "arrivalKmS": [
+          6.1493733718812145,
+          -11.760260928014286,
+          -5.167643711463671
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.7763568394002505e-15,
+        "arrival": 1.9860273225978185e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          12.586075319416842,
+          35.38921398780503,
+          16.021641715252727
+        ],
+        "vInfinityFullKmS": 40.83501881807593,
+        "vInfinityBestCaseKmS": 40.83023144916324,
+        "normalComponentKmS": 0.6252692862889084,
+        "fullBurnKmS": 38.92497359565334,
+        "bestCaseBurnKmS": 38.92019777073887,
+        "planeContributionKmS": 0.004775824914467819
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          25.73419782022668,
+          -1.6987396525931846,
+          -1.080723734549009
+        ],
+        "vInfinityFullKmS": 25.812838233101555,
+        "vInfinityBestCaseKmS": 25.810375994578184,
+        "normalComponentKmS": 0.35652302418207626,
+        "fullBurnKmS": 25.17499087160905,
+        "bestCaseBurnKmS": 25.172530214381457,
+        "planeContributionKmS": 0.002460657227594254
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 64.09272798512033,
+        "planeChangeInclusive": 64.0999644672624,
+        "planeContribution": 0.007236482142062073
+      },
+      "osculatingPerihelionKm": 646370.8889066586,
+      "minimumTransferArcRadiusKm": 147150016.943375,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "mars-earth-contemporary",
+      "departureBody": "mars",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2031-05-15",
+      "departureEtSeconds": 989841600.0,
+      "arrivalEtSeconds": 1012305600.0,
+      "durationDays": 260,
+      "transferAngleDegrees": 260.5631532341226,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -153673879.71313506,
+          -160124644.25861728,
+          -69302141.43504411
+        ],
+        "velocityKmS": [
+          19.092135685791803,
+          -12.48633417327611,
+          -6.241992836669733
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -93106618.25031719,
+          104777216.61241958,
+          45418163.198671795
+        ],
+        "velocityKmS": [
+          -23.57381109189986,
+          -17.373882532488228,
+          -7.53083775444993
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          15.463343004975018,
+          -10.306392427959581,
+          -4.4698433907993875
+        ],
+        "arrivalKmS": [
+          -30.294396882915226,
+          -9.512997467550008,
+          -4.109537056768298
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 7.32410687763558e-15,
+        "arrival": 9.565974336450906e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -3.628792680816785,
+          2.179941745316528,
+          1.7721494458703457
+        ],
+        "vInfinityFullKmS": 4.589204287436081,
+        "vInfinityBestCaseKmS": 4.548103466519813,
+        "normalComponentKmS": 0.6128220375053148,
+        "fullBurnKmS": 4.027164470524486,
+        "bestCaseBurnKmS": 3.98688191073852,
+        "planeContributionKmS": 0.040282559785965955
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -6.720585791015367,
+          7.86088506493822,
+          3.421300697681632
+        ],
+        "vInfinityFullKmS": 10.89335053335397,
+        "vInfinityBestCaseKmS": 10.893343157757235,
+        "normalComponentKmS": 0.012676350692520266,
+        "fullBurnKmS": 9.248931746292598,
+        "bestCaseBurnKmS": 9.24892460938473,
+        "planeContributionKmS": 7.136907868243725e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 13.23580652012325,
+        "planeChangeInclusive": 13.276096216817084,
+        "planeContribution": 0.04028969669383464
+      },
+      "osculatingPerihelionKm": 107629861.0741428,
+      "minimumTransferArcRadiusKm": 107629861.0741428,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "earth-venus-inward",
+      "departureBody": "earth",
+      "arrivalBody": "venus",
+      "departureDateTdb": "2028-02-15",
+      "departureEtSeconds": 887457600.0,
+      "arrivalEtSeconds": 901281600.0,
+      "durationDays": 160,
+      "transferAngleDegrees": 189.4523931021214,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -121644250.74213585,
+          76918656.80631311,
+          33343260.93629912
+        ],
+        "velocityKmS": [
+          -17.388954885195332,
+          -22.607722288159017,
+          -9.799808202832784
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          97933557.44040531,
+          -40772212.17032687,
+          -24542547.36540123
+        ],
+        "velocityKmS": [
+          14.996250799199222,
+          28.984408855628736,
+          12.093694732319936
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -15.889866874016361,
+          -22.658220435575604,
+          0.7971134598402867
+        ],
+        "arrivalKmS": [
+          13.992740441108253,
+          34.79863870748132,
+          0.9132539972460442
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.0107908447238979e-14,
+        "arrival": 1.1868486651150049e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          1.499088011178971,
+          -0.05049814741658665,
+          10.59692166267307
+        ],
+        "vInfinityFullKmS": 10.702549399698318,
+        "vInfinityBestCaseKmS": 4.429610914974176,
+        "normalComponentKmS": 9.74284921339361,
+        "fullBurnKmS": 9.064409984870505,
+        "bestCaseBurnKmS": 3.2535340456290025,
+        "planeContributionKmS": 5.810875939241502
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -1.0035103580909688,
+          5.814229851852581,
+          -11.18044073507389
+        ],
+        "vInfinityFullKmS": 12.641778230908386,
+        "vInfinityBestCaseKmS": 0.7661527661749921,
+        "normalComponentKmS": -12.618540596216013,
+        "fullBurnKmS": 11.093807071752906,
+        "bestCaseBurnKmS": 0.8592254935072836,
+        "planeContributionKmS": 10.234581578245622
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 4.112759539136286,
+        "planeChangeInclusive": 20.15821705662341,
+        "planeContribution": 16.045457517487122
+      },
+      "osculatingPerihelionKm": 108762004.73175934,
+      "minimumTransferArcRadiusKm": 108883844.48290896,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "venus-earth-outward",
+      "departureBody": "venus",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2029-07-15",
+      "departureEtSeconds": 932040000.0,
+      "arrivalEtSeconds": 947592000.0,
+      "durationDays": 180,
+      "transferAngleDegrees": 284.7321790294717,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -107086114.66559657,
+          -12067824.104160242,
+          1344568.9814767211
+        ],
+        "velocityKmS": [
+          3.2146986667104342,
+          -31.85455174919412,
+          -14.537378986690813
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -51224325.164186925,
+          126539286.24035877,
+          54851558.475054234
+        ],
+        "velocityKmS": [
+          -28.409295665040545,
+          -9.618376141379626,
+          -4.169127303961527
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          13.373809313351119,
+          -30.91217847746723,
+          -13.450162215677347
+        ],
+        "arrivalKmS": [
+          -23.16979849763776,
+          -10.537339466033586,
+          -2.9564869131641003
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 7.32410687763558e-15,
+        "arrival": 8.055048693485857e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          10.159110646640684,
+          0.9423732717268898,
+          1.0872167710134661
+        ],
+        "vInfinityFullKmS": 10.260489112178147,
+        "vInfinityBestCaseKmS": 10.191376596065616,
+        "normalComponentKmS": 1.1888986072379393,
+        "fullBurnKmS": 8.769977200387206,
+        "bestCaseBurnKmS": 8.702916632188764,
+        "planeContributionKmS": 0.06706056819844264
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          5.239497167402785,
+          -0.9189633246539604,
+          1.2126403907974264
+        ],
+        "vInfinityFullKmS": 5.455943628436258,
+        "vInfinityBestCaseKmS": 5.251901961514398,
+        "normalComponentKmS": 1.4781226820921942,
+        "fullBurnKmS": 4.142471094884259,
+        "bestCaseBurnKmS": 3.9622357082755797,
+        "planeContributionKmS": 0.18023538660867944
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 12.665152340464344,
+        "planeChangeInclusive": 12.912448295271465,
+        "planeContribution": 0.24729595480712163
+      },
+      "osculatingPerihelionKm": 82892162.5061051,
+      "minimumTransferArcRadiusKm": 82892162.5061051,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "mercury-venus",
+      "departureBody": "mercury",
+      "arrivalBody": "venus",
+      "departureDateTdb": "2032-03-15",
+      "departureEtSeconds": 1016193600.0,
+      "arrivalEtSeconds": 1026561600.0,
+      "durationDays": 120,
+      "transferAngleDegrees": 329.78146644264376,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -53957231.280515045,
+          8277724.179453162,
+          10013278.50350321
+        ],
+        "velocityKmS": [
+          -20.322890003375253,
+          -41.04668939450017,
+          -19.821760573114318
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -79430951.79276016,
+          64019386.52856514,
+          33832916.90556114
+        ],
+        "velocityKmS": [
+          -23.683417538933966,
+          -24.34532958230316,
+          -9.456944502522607
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          34.39392921735687,
+          -39.45812861994466,
+          -18.97314069771612
+        ],
+        "arrivalKmS": [
+          3.423806556081159,
+          -25.979015246228336,
+          -10.010952826657903
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 4.6048432255985435e-14,
+        "arrival": 2.6645352591003757e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          54.71681922073212,
+          1.5885607745555106,
+          0.8486198753981995
+        ],
+        "vInfinityFullKmS": 54.746451818009696,
+        "vInfinityBestCaseKmS": 54.519453800865286,
+        "normalComponentKmS": 4.98027548605227,
+        "fullBurnKmS": 54.28109484355449,
+        "bestCaseBurnKmS": 54.05411358038415,
+        "planeContributionKmS": 0.2269812631703445
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          27.107224095015127,
+          -1.6336856639251742,
+          -0.554008324135296
+        ],
+        "vInfinityFullKmS": 27.162059056873698,
+        "vInfinityBestCaseKmS": 27.107159141840096,
+        "normalComponentKmS": 1.7260867498620198,
+        "fullBurnKmS": 25.47901363274209,
+        "bestCaseBurnKmS": 25.42435435151995,
+        "planeContributionKmS": 0.05465928122214336
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 79.47846793190409,
+        "planeChangeInclusive": 79.76010847629658,
+        "planeContribution": 0.28164054439248787
+      },
+      "osculatingPerihelionKm": 16492271.64434715,
+      "minimumTransferArcRadiusKm": 16492271.644347148,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "venus-mercury",
+      "departureBody": "venus",
+      "arrivalBody": "mercury",
+      "departureDateTdb": "2033-09-15",
+      "departureEtSeconds": 1063627200.0,
+      "arrivalEtSeconds": 1073131200.0,
+      "durationDays": 110,
+      "transferAngleDegrees": 198.477272567675,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -27129746.554600433,
+          94253959.18059573,
+          44130236.585030705
+        ],
+        "velocityKmS": [
+          -34.006968334499845,
+          -9.018222851678606,
+          -1.9069466896941132
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          34547864.429028496,
+          -46884253.73004203,
+          -28626036.401920293
+        ],
+        "velocityKmS": [
+          31.39697144967869,
+          26.368770945050546,
+          10.833455364625687
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -30.257875563991075,
+          -4.428571438183,
+          7.923556454506103
+        ],
+        "arrivalKmS": [
+          38.73026621003286,
+          33.467508921391996,
+          0.3366088927711288
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.6687357476335705e-14,
+        "arrival": 4.3507712487378535e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          3.7490927705087707,
+          4.589651413495607,
+          9.830503144200216
+        ],
+        "vInfinityFullKmS": 11.478649257095265,
+        "vInfinityBestCaseKmS": 8.870310694390643,
+        "normalComponentKmS": 7.285394769838671,
+        "fullBurnKmS": 9.955871598565857,
+        "bestCaseBurnKmS": 7.426895209841109,
+        "planeContributionKmS": 2.5289763887247476
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          7.333294760354168,
+          7.09873797634145,
+          -10.496846471854559
+        ],
+        "vInfinityFullKmS": 14.640801848009408,
+        "vInfinityBestCaseKmS": 8.551667209467936,
+        "normalComponentKmS": -11.883689102765462,
+        "fullBurnKmS": 14.186461215804233,
+        "bestCaseBurnKmS": 8.108010588692368,
+        "planeContributionKmS": 6.078450627111865
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 15.534905798533476,
+        "planeChangeInclusive": 24.14233281437009,
+        "planeContribution": 8.607427015836613
+      },
+      "osculatingPerihelionKm": 64128713.92883652,
+      "minimumTransferArcRadiusKm": 64893282.7379965,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "mercury-mars",
+      "departureBody": "mercury",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2040-01-15",
+      "departureEtSeconds": 1263470400.0,
+      "arrivalEtSeconds": 1289390400.0,
+      "durationDays": 300,
+      "transferAngleDegrees": 290.0387660877189,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          43759950.88248038,
+          -37128097.247186996,
+          -24368325.695858654
+        ],
+        "velocityKmS": [
+          24.78635087838974,
+          33.426089338868316,
+          15.289323319984288
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -95192291.44564983,
+          -187646278.40611282,
+          -83506635.77714501
+        ],
+        "velocityKmS": [
+          22.890543778324282,
+          -7.1484072359488655,
+          -3.895502149992984
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          7.641579257986088,
+          51.91673879260247,
+          25.447336749048418
+        ],
+        "arrivalKmS": [
+          16.697881270832973,
+          6.068811156976299,
+          0.993748439912824
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 4.7664655742347644e-14,
+        "arrival": 1.3586517280808823e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -17.144771620403652,
+          18.490649453734157,
+          10.15801342906413
+        ],
+        "vInfinityFullKmS": 27.185153079608085,
+        "vInfinityBestCaseKmS": 27.15336050905636,
+        "normalComponentKmS": -1.3143671583479293,
+        "fullBurnKmS": 26.723875074386758,
+        "bestCaseBurnKmS": 26.692091988614255,
+        "planeContributionKmS": 0.03178308577250277
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -6.19266250749131,
+          13.217218392925165,
+          4.889250589905808
+        ],
+        "vInfinityFullKmS": 15.393138156622324,
+        "vInfinityBestCaseKmS": 15.344895387799392,
+        "normalComponentKmS": -1.2177388251817565,
+        "fullBurnKmS": 14.766502165917617,
+        "bestCaseBurnKmS": 14.718346632645185,
+        "planeContributionKmS": 0.04815553327243194
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 41.41043862125944,
+        "planeChangeInclusive": 41.490377240304376,
+        "planeContribution": 0.07993861904493826
+      },
+      "osculatingPerihelionKm": 35397947.83098598,
+      "minimumTransferArcRadiusKm": 35397947.830985986,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "mars-mercury",
+      "departureBody": "mars",
+      "arrivalBody": "mercury",
+      "departureDateTdb": "2041-06-15",
+      "departureEtSeconds": 1308139200.0,
+      "arrivalEtSeconds": 1332331200.0,
+      "durationDays": 280,
+      "transferAngleDegrees": 318.31250556922157,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          202533993.74668342,
+          55001111.278654605,
+          19772496.710924238
+        ],
+        "velocityKmS": [
+          -5.783405213583267,
+          22.997590422145315,
+          10.704474400466768
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          52188067.14650747,
+          -19973174.86022176,
+          -16076718.70747392
+        ],
+        "velocityKmS": [
+          11.332372870839597,
+          41.32422339156687,
+          20.902703643192485
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          12.558380404634462,
+          11.780403059256672,
+          6.4157366843535595
+        ],
+        "arrivalKmS": [
+          59.549407987418064,
+          9.692186174409578,
+          1.796103246947192
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.0841599276764049e-14,
+        "arrival": 5.0242958677880805e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          18.341785618217727,
+          -11.217187362888643,
+          -4.288737716113209
+        ],
+        "vInfinityFullKmS": 21.92349568833445,
+        "vInfinityBestCaseKmS": 21.88912294551735,
+        "normalComponentKmS": 1.2271755670828859,
+        "fullBurnKmS": 21.28858844767908,
+        "bestCaseBurnKmS": 21.25424634048468,
+        "planeContributionKmS": 0.0343421071943979
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          48.217035116578465,
+          -31.63203721715729,
+          -19.10660039624529
+        ],
+        "vInfinityFullKmS": 60.749736070560715,
+        "vInfinityBestCaseKmS": 60.70038366268787,
+        "normalComponentKmS": 2.448235251212928,
+        "fullBurnKmS": 60.283981450159914,
+        "bestCaseBurnKmS": 60.23463199067706,
+        "planeContributionKmS": 0.04934945948285474
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 81.48887833116174,
+        "planeChangeInclusive": 81.57256989783899,
+        "planeContribution": 0.08369156667724553
+      },
+      "osculatingPerihelionKm": 15923798.017209519,
+      "minimumTransferArcRadiusKm": 15923798.017209519,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "earth-jupiter",
+      "departureBody": "earth",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2030-10-15",
+      "departureEtSeconds": 971524800.0,
+      "arrivalEtSeconds": 1023364800.0,
+      "durationDays": 600,
+      "transferAngleDegrees": 271.84407290668406,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          139051772.7595629,
+          49624797.42466,
+          21509985.832863897
+        ],
+        "velocityKmS": [
+          -11.283762493637484,
+          25.369212864248095,
+          10.996864235329557
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          302417014.17716306,
+          -649035690.6085782,
+          -285553193.5355481
+        ],
+        "velocityKmS": [
+          11.8718608255367,
+          5.3822887502837515,
+          2.018013851149414
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -36.25130034548207,
+          12.74433655314677,
+          5.667478290876421
+        ],
+        "arrivalKmS": [
+          7.383893377850775,
+          -4.0385436474595755,
+          -1.7877845794007725
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 7.160723346098895e-15,
+        "arrival": 1.020439314654103e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -24.96753785184459,
+          -12.624876311101325,
+          -5.329385944453136
+        ],
+        "vInfinityFullKmS": 28.481007756026372,
+        "vInfinityBestCaseKmS": 28.480705704916794,
+        "normalComponentKmS": 0.13116916083580943,
+        "fullBurnKmS": 26.61359262595535,
+        "bestCaseBurnKmS": 26.613292066250477,
+        "planeContributionKmS": 0.00030055970487197214
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -4.487967447685925,
+          -9.420832397743327,
+          -3.8057984305501864
+        ],
+        "vInfinityFullKmS": 11.107566635939532,
+        "vInfinityBestCaseKmS": 11.106991975366322,
+        "normalComponentKmS": 0.11298597694039891,
+        "fullBurnKmS": 15.955502353516351,
+        "bestCaseBurnKmS": 15.955378538851576,
+        "planeContributionKmS": 0.0001238146647750682
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 42.56867060510206,
+        "planeChangeInclusive": 42.5690949794717,
+        "planeContribution": 0.0004243743696434876
+      },
+      "osculatingPerihelionKm": 61110369.08546566,
+      "minimumTransferArcRadiusKm": 61110369.08546567,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "jupiter-earth",
+      "departureBody": "jupiter",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2034-04-15",
+      "departureEtSeconds": 1081944000.0,
+      "arrivalEtSeconds": 1138104000.0,
+      "durationDays": 650,
+      "transferAngleDegrees": 131.16395627022334,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          737392672.0530642,
+          -77855183.43420343,
+          -51318929.54256982
+        ],
+        "velocityKmS": [
+          1.4590663536180506,
+          12.502056484096464,
+          5.323176885971698
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -82509749.48251642,
+          111914735.7187191,
+          48510472.56609779
+        ],
+        "velocityKmS": [
+          -25.158260898373182,
+          -15.416943768795784,
+          -6.682350429271402
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -3.7335492925487417,
+          7.394902554902376,
+          3.1609834288018686
+        ],
+        "arrivalKmS": [
+          -26.315744734517178,
+          -26.871384123696973,
+          -10.455674101570516
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 3.233018248352212e-15,
+        "arrival": 1.0658141036401503e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -5.192615646166792,
+          -5.107153929194088,
+          -2.1621934571698294
+        ],
+        "vInfinityFullKmS": 7.597457407022879,
+        "vInfinityBestCaseKmS": 7.596906903295241,
+        "normalComponentKmS": -0.09145793673551506,
+        "fullBurnKmS": 15.314722457071483,
+        "bestCaseBurnKmS": 15.314640308954623,
+        "planeContributionKmS": 8.214811686002577e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -1.1574838361439959,
+          -11.45444035490119,
+          -3.7733236722991137
+        ],
+        "vInfinityFullKmS": 12.115359846527728,
+        "vInfinityBestCaseKmS": 12.065924597756581,
+        "normalComponentKmS": 1.0933470684595386,
+        "fullBurnKmS": 10.435215717384708,
+        "bestCaseBurnKmS": 10.38709099221453,
+        "planeContributionKmS": 0.04812472517017774
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 25.701731301169154,
+        "planeChangeInclusive": 25.74993817445619,
+        "planeContribution": 0.04820687328703599
+      },
+      "osculatingPerihelionKm": 137567091.55971682,
+      "minimumTransferArcRadiusKm": 147261783.15926117,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "mars-jupiter",
+      "departureBody": "mars",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2036-01-15",
+      "departureEtSeconds": 1137240000.0,
+      "arrivalEtSeconds": 1190808000.0,
+      "durationDays": 620,
+      "transferAngleDegrees": 41.394669220100766,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          99816981.01424363,
+          184301509.54541883,
+          81845811.73322856
+        ],
+        "velocityKmS": [
+          -20.800006718112794,
+          11.446888503987118,
+          5.811048325852199
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -201837151.77212265,
+          687751951.6836276,
+          299700106.5462897
+        ],
+        "velocityKmS": [
+          -12.783268719807186,
+          -2.6786630066268646,
+          -0.8369912094667799
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -2.1755264965094803,
+          26.861713571990265,
+          11.762326502433478
+        ],
+        "arrivalKmS": [
+          -4.913722038546761,
+          1.4725433273493194,
+          0.5970425375238444
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.8115356374411762e-14,
+        "arrival": 3.85232991570949e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          18.624480221603314,
+          15.414825068003147,
+          5.951278176581279
+        ],
+        "vInfinityFullKmS": 24.897907689946233,
+        "vInfinityBestCaseKmS": 24.891588335971388,
+        "normalComponentKmS": -0.560925529475166,
+        "fullBurnKmS": 24.26066942631816,
+        "bestCaseBurnKmS": 24.254354434878316,
+        "planeContributionKmS": 0.006314991439843709
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          7.869546681260425,
+          4.151206333976184,
+          1.4340337469906244
+        ],
+        "vInfinityFullKmS": 9.01214357316221,
+        "vInfinityBestCaseKmS": 9.011036427510904,
+        "normalComponentKmS": -0.14125963811526487,
+        "fullBurnKmS": 15.544968848218446,
+        "bestCaseBurnKmS": 15.544773759656863,
+        "planeContributionKmS": 0.00019508856158267918
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 39.79912819453518,
+        "planeChangeInclusive": 39.805638274536605,
+        "planeContribution": 0.006510080001426388
+      },
+      "osculatingPerihelionKm": 45096775.099564925,
+      "minimumTransferArcRadiusKm": 225009362.06697953,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "jupiter-mars",
+      "departureBody": "jupiter",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2038-08-15",
+      "departureEtSeconds": 1218715200.0,
+      "arrivalEtSeconds": 1277467200.0,
+      "durationDays": 680,
+      "transferAngleDegrees": 47.72557248805155,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          -524635565.39946926,
+          542714422.4636328,
+          245390709.52862495
+        ],
+        "velocityKmS": [
+          -9.967445591939699,
+          -7.47839624350106,
+          -2.962792224221874
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -247139637.5571439,
+          1096635.1200873477,
+          7160432.032889589
+        ],
+        "velocityKmS": [
+          0.5221198412839666,
+          -20.136854556453674,
+          -9.250578004617507
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -2.3460692596787944,
+          -4.469556238221584,
+          -1.840373954852236
+        ],
+        "arrivalKmS": [
+          22.434654852650077,
+          -14.739587926386521,
+          -6.886273155784102
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 6.89411847443645e-15,
+        "arrival": 1.9860273225978185e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          7.621376332260905,
+          3.0088400052794766,
+          1.1224182693696378
+        ],
+        "vInfinityFullKmS": 8.270327571912228,
+        "vInfinityBestCaseKmS": 8.270310521447943,
+        "normalComponentKmS": 0.016793616617019724,
+        "fullBurnKmS": 15.419472808979883,
+        "bestCaseBurnKmS": 15.41947004490185,
+        "planeContributionKmS": 2.764078033123951e-06
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          21.91253501136611,
+          5.397266630067152,
+          2.364304848833405
+        ],
+        "vInfinityFullKmS": 22.690958884952376,
+        "vInfinityBestCaseKmS": 22.686785317333097,
+        "normalComponentKmS": 0.4351862633844634,
+        "fullBurnKmS": 22.055391762899884,
+        "bestCaseBurnKmS": 22.05122166322148,
+        "planeContributionKmS": 0.004170099678404426
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 37.470691708123326,
+        "planeChangeInclusive": 37.47486457187976,
+        "planeContribution": 0.00417286375643755
+      },
+      "osculatingPerihelionKm": 62853676.1805593,
+      "minimumTransferArcRadiusKm": 247245778.21950313,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "jupiter-saturn-720",
+      "departureBody": "jupiter",
+      "arrivalBody": "saturn",
+      "departureDateTdb": "2045-01-15",
+      "departureEtSeconds": 1421323200.0,
+      "arrivalEtSeconds": 1483531200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 308.99695102824376,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          549998357.451326,
+          -474265932.15864927,
+          -216649888.87685713
+        ],
+        "velocityKmS": [
+          8.825130623153324,
+          9.358711805178242,
+          3.7963612827547255
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -116164369.06670584,
+          -1386235041.8946939,
+          -567668241.333779
+        ],
+        "velocityKmS": [
+          9.106681796964335,
+          -0.5624177163622894,
+          -0.6247425255325444
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -21.755939134989248,
+          22.080080693649297,
+          9.939954275121615
+        ],
+        "arrivalKmS": [
+          -0.9884760364169123,
+          -27.514181030641847,
+          -11.317267008866821
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.3873790429220374e-14,
+        "arrival": 1.5217752116818806e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -30.581069758142572,
+          12.721368888471055,
+          6.143592992366889
+        ],
+        "vInfinityFullKmS": 33.686477833172184,
+        "vInfinityBestCaseKmS": 33.686442900943305,
+        "normalComponentKmS": -0.04851274355883195,
+        "fullBurnKmS": 24.97581574261504,
+        "bestCaseBurnKmS": 24.97579631560906,
+        "planeContributionKmS": 1.9427005980787726e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -10.095157833381247,
+          -26.951763314279557,
+          -10.692524483334276
+        ],
+        "vInfinityFullKmS": 30.70244024921353,
+        "vInfinityBestCaseKmS": 30.702439635920623,
+        "normalComponentKmS": 0.0061367073919225135,
+        "fullBurnKmS": 21.770311875357123,
+        "bestCaseBurnKmS": 21.770311418867358,
+        "planeContributionKmS": 4.564897650993771e-07
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 46.74610773447642,
+        "planeChangeInclusive": 46.746127617972164,
+        "planeContribution": 1.9883495745887103e-05
+      },
+      "osculatingPerihelionKm": 14180734.01786148,
+      "minimumTransferArcRadiusKm": 14180734.017861478,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "saturn-jupiter-720",
+      "departureBody": "saturn",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2050-01-15",
+      "departureEtSeconds": 1579089600.0,
+      "arrivalEtSeconds": 1641297600.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 235.7911275106961,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          722618968.2484472,
+          -1196651820.9354484,
+          -525510767.2398905
+        ],
+        "velocityKmS": [
+          7.920705811513027,
+          4.424321638295722,
+          1.486124624903854
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -809456623.8583434,
+          61475024.690514065,
+          46042289.739315294
+        ],
+        "velocityKmS": [
+          -1.3704065217883947,
+          -11.426049430152705,
+          -4.8637910858284465
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -12.406746845498748,
+          27.84849629925455,
+          12.120942947859161
+        ],
+        "arrivalKmS": [
+          -34.776867035891314,
+          -3.878387805182838,
+          -0.787858949277801
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.2560739669470201e-14,
+        "arrival": 1.0223701381680905e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -20.327452657011776,
+          23.424174660958826,
+          10.634818322955308
+        ],
+        "vInfinityFullKmS": 32.78714154714355,
+        "vInfinityBestCaseKmS": 32.78705527886825,
+        "normalComponentKmS": 0.07521285039326386,
+        "fullBurnKmS": 23.344645480591367,
+        "bestCaseBurnKmS": 23.34457942988567,
+        "planeContributionKmS": 6.605070569776217e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -33.40646051410292,
+          7.547661624969868,
+          4.075932136550645
+        ],
+        "vInfinityFullKmS": 34.490172844842725,
+        "vInfinityBestCaseKmS": 34.49016307175566,
+        "normalComponentKmS": 0.025964414662870805,
+        "fullBurnKmS": 25.426433848267116,
+        "bestCaseBurnKmS": 25.426428324538534,
+        "planeContributionKmS": 5.5237285820908255e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 48.771007754424204,
+        "planeChangeInclusive": 48.771079328858484,
+        "planeContribution": 7.1574434279853e-05
+      },
+      "osculatingPerihelionKm": 93975149.12681697,
+      "minimumTransferArcRadiusKm": 93975149.126817,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "saturn-uranus-720",
+      "departureBody": "saturn",
+      "arrivalBody": "uranus",
+      "departureDateTdb": "2060-01-15",
+      "departureEtSeconds": 1894622400.0,
+      "arrivalEtSeconds": 1956830400.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 161.99010607047464,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          658207384.2862812,
+          1111310762.7996907,
+          430774647.2333785
+        ],
+        "velocityKmS": [
+          -8.974654739043991,
+          4.170696974367668,
+          2.110047806542046
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -2030976363.9698024,
+          -1752995184.6448963,
+          -739059294.6198089
+        ],
+        "velocityKmS": [
+          4.593958038513794,
+          -4.825990647905114,
+          -2.1782854246250887
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -47.46660371689962,
+          -41.270322085670216,
+          -17.378600864698335
+        ],
+        "arrivalKmS": [
+          -39.871538059101695,
+          -47.01203458165289,
+          -18.944640385654562
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 4.819135301037582e-14,
+        "arrival": 2.040878629308206e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -38.49194897785563,
+          -45.44101906003788,
+          -19.48864867124038
+        ],
+        "vInfinityFullKmS": 62.66038442556514,
+        "vInfinityBestCaseKmS": 62.6220330835865,
+        "normalComponentKmS": -2.1919737310936807,
+        "fullBurnKmS": 48.969706386295464,
+        "bestCaseBurnKmS": 48.93459960558635,
+        "planeContributionKmS": 0.035106780709114105
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -44.465496097615485,
+          -42.186043933747776,
+          -16.766354961029474
+        ],
+        "vInfinityFullKmS": 63.544892042290805,
+        "vInfinityBestCaseKmS": 63.53717204997386,
+        "normalComponentKmS": 0.9904910693254756,
+        "fullBurnKmS": 56.83812694237951,
+        "bestCaseBurnKmS": 56.83051541762,
+        "planeContributionKmS": 0.007611524759511212
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 105.76511502320635,
+        "planeChangeInclusive": 105.80783332867497,
+        "planeContribution": 0.04271830546862532
+      },
+      "osculatingPerihelionKm": 394800754.57152486,
+      "minimumTransferArcRadiusKm": 394800754.5715248,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "uranus-saturn-720",
+      "departureBody": "uranus",
+      "arrivalBody": "saturn",
+      "departureDateTdb": "2070-01-15",
+      "departureEtSeconds": 2210241600.0,
+      "arrivalEtSeconds": 2272449600.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 316.8922510384015,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -555774893.960205,
+          -2571671432.4537435,
+          -1118438674.238027
+        ],
+        "velocityKmS": [
+          6.631613773204305,
+          -1.4621684911821369,
+          -0.7341488994506392
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -1189648773.8734586,
+          -810282286.2745515,
+          -283434979.087574
+        ],
+        "velocityKmS": [
+          5.106051889152012,
+          -7.18132653609812,
+          -3.187540930434431
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          13.184796874695252,
+          59.72562765260421,
+          25.95626629021709
+        ],
+        "arrivalKmS": [
+          -54.10321425585097,
+          -37.44957184884061,
+          -13.15958906239875
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 4.703154237572607e-14,
+        "arrival": 6.204547701064548e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          6.553183101490947,
+          61.18779614378634,
+          26.69041518966773
+        ],
+        "vInfinityFullKmS": 67.07658957260773,
+        "vInfinityBestCaseKmS": 67.07658817964709,
+        "normalComponentKmS": -0.013670043760665607,
+        "fullBurnKmS": 60.322770511337644,
+        "bestCaseBurnKmS": 60.32276913597749,
+        "planeContributionKmS": 1.3753601564303608e-06
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -59.209266145002985,
+          -30.268245312742494,
+          -9.972048131964318
+        ],
+        "vInfinityFullKmS": 67.24095192431743,
+        "vInfinityBestCaseKmS": 67.24094890251007,
+        "normalComponentKmS": -0.020158829257967525,
+        "fullBurnKmS": 53.18634790004865,
+        "bestCaseBurnKmS": 53.186345103790934,
+        "planeContributionKmS": 2.796257717818662e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 113.50911423976842,
+        "planeChangeInclusive": 113.5091184113863,
+        "planeContribution": 4.171617874249023e-06
+      },
+      "osculatingPerihelionKm": 2230077.0854645986,
+      "minimumTransferArcRadiusKm": 2230077.0854645576,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "uranus-neptune-720",
+      "departureBody": "uranus",
+      "arrivalBody": "neptune",
+      "departureDateTdb": "2080-01-15",
+      "departureEtSeconds": 2525774400.0,
+      "arrivalEtSeconds": 2587982400.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 184.55759830199753,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          1499476470.251516,
+          -2323875219.808218,
+          -1038950383.6389518
+        ],
+        "velocityKmS": [
+          5.830266136538607,
+          2.912884151649802,
+          1.1931412124922185
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -2575767267.6264753,
+          3382239625.0951204,
+          1448490690.2492416
+        ],
+        "velocityKmS": [
+          -4.482300157552991,
+          -2.8798715523460894,
+          -1.0669274130179194
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -56.093964700697455,
+          95.54533541341569,
+          43.614853792083515
+        ],
+        "arrivalKmS": [
+          -70.86184781010468,
+          88.0355708665374,
+          37.08492113332402
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.4210854715202004e-14,
+        "arrival": 3.4809342861069267e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -61.92423083723606,
+          92.63245126176588,
+          42.42171257959129
+        ],
+        "vInfinityFullKmS": 119.22660395118274,
+        "vInfinityBestCaseKmS": 119.2232427562754,
+        "normalComponentKmS": 0.8952521490664722,
+        "fullBurnKmS": 112.09943104883817,
+        "bestCaseBurnKmS": 112.09608347258106,
+        "planeContributionKmS": 0.0033475762571129053
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -66.3795476525517,
+          90.91544241888349,
+          38.151848546341945
+        ],
+        "vInfinityFullKmS": 118.85884722763264,
+        "vInfinityBestCaseKmS": 118.85701801696472,
+        "normalComponentKmS": -0.6594182258901924,
+        "fullBurnKmS": 111.16431315292998,
+        "bestCaseBurnKmS": 111.16249273055091,
+        "planeContributionKmS": 0.0018204223790689866
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 223.25857620313195,
+        "planeChangeInclusive": 223.26374420176813,
+        "planeContribution": 0.005167998636181892
+      },
+      "osculatingPerihelionKm": 116408301.84849544,
+      "minimumTransferArcRadiusKm": 116408301.84849542,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "neptune-uranus-720",
+      "departureBody": "neptune",
+      "arrivalBody": "uranus",
+      "departureDateTdb": "2090-01-15",
+      "departureEtSeconds": 2841393600.0,
+      "arrivalEtSeconds": 2903601600.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 205.29992696423446,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -3575402888.539902,
+          2502597850.5994973,
+          1113332782.849798
+        ],
+        "velocityKmS": [
+          -3.3280585989341938,
+          -3.9953944555915055,
+          -1.5524968546116344
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          2938804630.183064,
+          -564766027.3620158,
+          -288860945.10104316
+        ],
+        "velocityKmS": [
+          1.3911274104423235,
+          5.821979798603088,
+          2.530088831471129
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          94.39311629389856,
+          -67.28443501853593,
+          -29.902279880579854
+        ],
+        "arrivalKmS": [
+          117.45797713845668,
+          -21.09542128904739,
+          -10.925284022799495
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 3.197442310920451e-14,
+        "arrival": 2.95110562224397e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          97.72117489283275,
+          -63.28904056294442,
+          -28.34978302596822
+        ],
+        "vInfinityFullKmS": 119.82754639661577,
+        "vInfinityBestCaseKmS": 119.8275458316555,
+        "normalComponentKmS": -0.011635961772885395,
+        "fullBurnKmS": 112.12839571465774,
+        "bestCaseBurnKmS": 112.12839515236833,
+        "planeContributionKmS": 5.622894150292268e-07
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          116.06684972801436,
+          -26.91740108765048,
+          -13.455372854270625
+        ],
+        "vInfinityFullKmS": 119.90457516603091,
+        "vInfinityBestCaseKmS": 119.90457261375633,
+        "normalComponentKmS": -0.024739821925596317,
+        "fullBurnKmS": 112.77467082315397,
+        "bestCaseBurnKmS": 112.77466828110431,
+        "planeContributionKmS": 2.5420496569950046e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 224.90306343347265,
+        "planeChangeInclusive": 224.9030665378117,
+        "planeContribution": 3.104339043602522e-06
+      },
+      "osculatingPerihelionKm": 31194682.570042685,
+      "minimumTransferArcRadiusKm": 31194682.570042394,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "neptune-pluto-720",
+      "departureBody": "neptune",
+      "arrivalBody": "pluto",
+      "departureDateTdb": "2100-01-15",
+      "departureEtSeconds": 3156926400.0,
+      "arrivalEtSeconds": 3219134400.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 231.43068521696821,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -4349020589.219015,
+          1094692763.9236083,
+          556352259.0471671
+        ],
+        "velocityKmS": [
+          -1.5023839796633862,
+          -4.836921203353767,
+          -1.942583218432161
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          5824142069.313633,
+          4444923789.811124,
+          -367879116.15358734
+        ],
+        "velocityKmS": [
+          -1.8117802021386178,
+          2.8753197786500317,
+          1.44602049177279
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          182.75762224431531,
+          -46.33185662667755,
+          -23.400479782151756
+        ],
+        "arrivalKmS": [
+          150.67195982558977,
+          115.23759593810064,
+          -9.501401987575582
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 5.772476473450155e-14,
+        "arrival": 3.182604911552452e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          184.2600062239787,
+          -41.49493542332378,
+          -21.457896563719594
+        ],
+        "vInfinityFullKmS": 190.0895075599539,
+        "vInfinityBestCaseKmS": 190.08947830109324,
+        "normalComponentKmS": 0.10546849755595034,
+        "fullBurnKmS": 182.18048636897458,
+        "bestCaseBurnKmS": 182.18045716531483,
+        "planeContributionKmS": 2.9203659750010047e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          152.48374002772837,
+          112.3622761594506,
+          -10.947422479348372
+        ],
+        "vInfinityFullKmS": 189.72722033360907,
+        "vInfinityBestCaseKmS": 189.72721199927298,
+        "normalComponentKmS": -0.056236116275563575,
+        "fullBurnKmS": 189.6285043459946,
+        "bestCaseBurnKmS": 189.62849601166076,
+        "planeContributionKmS": 8.334333841730768e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 371.8089531769756,
+        "planeChangeInclusive": 371.8089907149692,
+        "planeContribution": 3.7537993591740815e-05
+      },
+      "osculatingPerihelionKm": 4780920.913064654,
+      "minimumTransferArcRadiusKm": 4780920.913064527,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "pluto-neptune-720",
+      "departureBody": "pluto",
+      "arrivalBody": "neptune",
+      "departureDateTdb": "2110-01-15",
+      "departureEtSeconds": 3472459200.0,
+      "arrivalEtSeconds": 3534667200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 145.7551613495321,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          5301549256.303451,
+          5125691899.323215,
+          2233919.9097819813
+        ],
+        "velocityKmS": [
+          -2.302130859060172,
+          2.46977259426202,
+          1.4616952094486138
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -4459647105.680383,
+          -776357624.1499491,
+          -206735259.43216503
+        ],
+        "velocityKmS": [
+          0.9257989216363992,
+          -4.920990587809742,
+          -2.0374524963906544
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -156.95072278740875,
+          -94.53071906679111,
+          -3.38138379193422
+        ],
+        "arrivalKmS": [
+          -156.57526366787295,
+          -95.27215374925676,
+          -3.3172289245214683
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.4238583238573986e-13,
+        "arrival": 1.8712551365580877e-13
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -154.64859192834857,
+          -97.00049166105313,
+          -4.843079001382834
+        ],
+        "vInfinityFullKmS": 182.61636778262937,
+        "vInfinityBestCaseKmS": 181.58328062885323,
+        "normalComponentKmS": -19.39716417891243,
+        "fullBurnKmS": 182.51765379708564,
+        "bestCaseBurnKmS": 181.48456694722194,
+        "planeContributionKmS": 1.0330868498637074
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -157.50106258950933,
+          -90.35116316144702,
+          -1.279776428130814
+        ],
+        "vInfinityFullKmS": 181.58071271243804,
+        "vInfinityBestCaseKmS": 179.18382181512882,
+        "normalComponentKmS": 29.406006680287703,
+        "fullBurnKmS": 173.68849452401022,
+        "bestCaseBurnKmS": 171.2966241505591,
+        "planeContributionKmS": 2.391870373451127
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 352.78119109778106,
+        "planeChangeInclusive": 356.20614832109584,
+        "planeContribution": 3.4249572233147774
+      },
+      "osculatingPerihelionKm": 1657569413.8261454,
+      "minimumTransferArcRadiusKm": 1657569413.826146,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "earth-pluto-fast",
+      "departureBody": "earth",
+      "arrivalBody": "pluto",
+      "departureDateTdb": "2035-01-15",
+      "departureEtSeconds": 1105704000.0,
+      "arrivalEtSeconds": 1167912000.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 207.38089623249797,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -60222038.51979723,
+          123183179.38890842,
+          53394989.084594905
+        ],
+        "velocityKmS": [
+          -27.66382072965266,
+          -11.290068825590668,
+          -4.893524870956929
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          4344436781.267482,
+          -2974163235.1949806,
+          -2237002738.7721014
+        ],
+        "velocityKmS": [
+          3.6978996104637365,
+          3.1875713653436355,
+          -0.12342504665310111
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          19.052397504006223,
+          -94.99158245445135,
+          -32.194273059757045
+        ],
+        "arrivalKmS": [
+          71.06410096751075,
+          -47.87331363605947,
+          -36.379649251341704
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 2.819207582332798e-13,
+        "arrival": 2.1316282072803006e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          46.71621823365888,
+          -83.70151362886068,
+          -27.300748188800114
+        ],
+        "vInfinityFullKmS": 99.66784477194972,
+        "vInfinityBestCaseKmS": 99.32665823024452,
+        "normalComponentKmS": 8.23979649613166,
+        "fullBurnKmS": 97.69958235220975,
+        "bestCaseBurnKmS": 97.3585347905974,
+        "planeContributionKmS": 0.34104756161234207
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          67.36620135704702,
+          -51.06088500140311,
+          -36.2562242046886
+        ],
+        "vInfinityFullKmS": 91.97789330043042,
+        "vInfinityBestCaseKmS": 91.97788927251148,
+        "normalComponentKmS": -0.02722056173476517,
+        "fullBurnKmS": 91.87923195493299,
+        "bestCaseBurnKmS": 91.87922792701869,
+        "planeContributionKmS": 4.0279143007637686e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 189.23776271761608,
+        "planeChangeInclusive": 189.57881430714275,
+        "planeContribution": 0.34105158952667125
+      },
+      "osculatingPerihelionKm": 27006566.775021493,
+      "minimumTransferArcRadiusKm": 27006566.775021493,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "pluto-earth-fast",
+      "departureBody": "pluto",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2045-01-15",
+      "departureEtSeconds": 1421323200.0,
+      "arrivalEtSeconds": 1483531200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 131.3757831823581,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          5185433824.193189,
+          -2109519644.2365801,
+          -2220618209.7203417
+        ],
+        "velocityKmS": [
+          2.9286013031043696,
+          3.622079950041813,
+          0.25171638545000485
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -35306628.12659257,
+          131025820.73843536,
+          56790422.36656358
+        ],
+        "velocityKmS": [
+          -29.401501400528005,
+          -6.664024891016547,
+          -2.8880520870252053
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -82.98500407364891,
+          36.04756655990616,
+          36.35484260848659
+        ],
+        "arrivalKmS": [
+          -96.97755737710327,
+          23.870571733560805,
+          35.96426946708028
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 3.014577520672848e-14,
+        "arrival": 1.843649605650785e-13
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -85.91360537675328,
+          32.42548660986434,
+          36.10312622303659
+        ],
+        "vInfinityFullKmS": 98.67114823389609,
+        "vInfinityBestCaseKmS": 98.67110434094356,
+        "normalComponentKmS": 0.0930695123205112,
+        "fullBurnKmS": 98.57247969406959,
+        "bestCaseBurnKmS": 98.57243580116102,
+        "planeContributionKmS": 4.389290856465777e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -67.57605597657526,
+          30.534596624577354,
+          38.85232155410549
+        ],
+        "vInfinityFullKmS": 83.71611447337062,
+        "vInfinityBestCaseKmS": 80.3488316681439,
+        "normalComponentKmS": 23.50432028548729,
+        "fullBurnKmS": 81.7555606019204,
+        "bestCaseBurnKmS": 78.39029591768207,
+        "planeContributionKmS": 3.3652646842383263
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 176.9627317188431,
+        "planeChangeInclusive": 180.32804029598998,
+        "planeContribution": 3.365308577146891
+      },
+      "osculatingPerihelionKm": 120726370.00979075,
+      "minimumTransferArcRadiusKm": 120726370.00979105,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "venus-jupiter",
+      "departureBody": "venus",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2055-05-15",
+      "departureEtSeconds": 1747224000.0,
+      "arrivalEtSeconds": 1807704000.0,
+      "durationDays": 700,
+      "transferAngleDegrees": 147.0446937876279,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          -107517791.41368754,
+          -5349723.341474117,
+          4392155.312540962
+        ],
+        "velocityKmS": [
+          0.8210208536007951,
+          -32.04555986184528,
+          -14.474531215108216
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          642789559.1687329,
+          -352319327.87813115,
+          -166640504.67441615
+        ],
+        "velocityKmS": [
+          6.603607566735776,
+          10.899160675501559,
+          4.5106332335814985
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -6.868247634577902,
+          -43.34333889176296,
+          -15.427529121285872
+        ],
+        "arrivalKmS": [
+          6.131685549310202,
+          3.831931428917348,
+          1.0378405879023742
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 5.6516349893105065e-14,
+        "arrival": 2.5510982866352577e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -7.689268488178698,
+          -11.297779029917685,
+          -0.9529979061776555
+        ],
+        "vInfinityFullKmS": 13.699374653659367,
+        "vInfinityBestCaseKmS": 13.29130132113935,
+        "normalComponentKmS": 3.318761077872888,
+        "fullBurnKmS": 12.13210753960483,
+        "bestCaseBurnKmS": 11.73112548180122,
+        "planeContributionKmS": 0.40098205780360985
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -0.47192201742557405,
+          -7.067229246584211,
+          -3.4727926456791245
+        ],
+        "vInfinityFullKmS": 7.888518769337453,
+        "vInfinityBestCaseKmS": 7.87741566982821,
+        "normalComponentKmS": -0.41839065349771554,
+        "fullBurnKmS": 15.358969976024255,
+        "bestCaseBurnKmS": 15.357252271551523,
+        "planeContributionKmS": 0.0017177044727318957
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 27.088377753352745,
+        "planeChangeInclusive": 27.491077515629087,
+        "planeContribution": 0.40269976227634174
+      },
+      "osculatingPerihelionKm": 103708426.22717659,
+      "minimumTransferArcRadiusKm": 107740364.01737759,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "saturn-pluto",
+      "departureBody": "saturn",
+      "arrivalBody": "pluto",
+      "departureDateTdb": "2120-07-15",
+      "departureEtSeconds": 3803716800.0,
+      "arrivalEtSeconds": 3865924800.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 327.8527705958548,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          169628076.3886726,
+          1242132051.0452406,
+          506017978.00948524
+        ],
+        "velocityKmS": [
+          -10.110307604539695,
+          0.9437959696006046,
+          0.8269751043201456
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          4270200021.608855,
+          5961280759.455237,
+          573638235.7689332
+        ],
+        "velocityKmS": [
+          -2.9304063517407815,
+          1.738750267186496,
+          1.42214332521578
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -17.670949722856605,
+          -128.08417055367946,
+          -52.082402311849926
+        ],
+        "arrivalKmS": [
+          80.56592729578759,
+          112.52379077814804,
+          10.847940773977628
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 2.95110562224397e-14,
+        "arrival": 2.0175535360778957e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -7.56064211831691,
+          -129.02796652328007,
+          -52.909377416170074
+        ],
+        "vInfinityFullKmS": 139.6595205238106,
+        "vInfinityBestCaseKmS": 139.65949656558874,
+        "normalComponentKmS": 0.08180456580575424,
+        "fullBurnKmS": 122.8719058662843,
+        "bestCaseBurnKmS": 122.87188236092484,
+        "planeContributionKmS": 2.3505359450837204e-05
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          83.49633364752837,
+          110.78504051096155,
+          9.425797448761848
+        ],
+        "vInfinityFullKmS": 139.04606643533594,
+        "vInfinityBestCaseKmS": 139.04606619893212,
+        "normalComponentKmS": 0.00810814688700745,
+        "fullBurnKmS": 138.94736918839382,
+        "bestCaseBurnKmS": 138.94736895199011,
+        "planeContributionKmS": 2.364037072766223e-07
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 261.81925131291496,
+        "planeChangeInclusive": 261.8192750546781,
+        "planeContribution": 2.3741763129692117e-05
+      },
+      "osculatingPerihelionKm": 278924.0934881311,
+      "minimumTransferArcRadiusKm": 278924.0934881423,
+      "clearsNominalSolarRadius": false
+    },
+    {
+      "id": "leap-day-earth-mars",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2000-02-29",
+      "departureEtSeconds": 5054400.0,
+      "arrivalEtSeconds": 30974400.0,
+      "durationDays": 300,
+      "transferAngleDegrees": 19.22727641509752,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          -139005236.7790659,
+          47145875.561271705,
+          20440327.91419171
+        ],
+        "velocityKmS": [
+          -10.813677327212558,
+          -25.737552932103767,
+          -11.158538933005238
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -247101723.16426593,
+          1944435.9080262505,
+          7572205.201589169
+        ],
+        "velocityKmS": [
+          0.43879342246386166,
+          -20.1400036119771,
+          -9.249391174962053
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -30.951868008867347,
+          4.165066874806756,
+          2.3263347997094463
+        ],
+        "arrivalKmS": [
+          15.709903672110254,
+          -3.6860678248204644,
+          -1.7331009303191496
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 6.6018607235733855e-15,
+        "arrival": 4.189529226675416e-15
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -20.13819068165479,
+          29.902619806910522,
+          13.484873732714684
+        ],
+        "vInfinityFullKmS": 38.490975758411004,
+        "vInfinityBestCaseKmS": 38.48801290733983,
+        "normalComponentKmS": 0.4775743701526256,
+        "fullBurnKmS": 36.58692500270424,
+        "bestCaseBurnKmS": 36.58397018879101,
+        "planeContributionKmS": 0.0029548139132344886
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          15.271110249646393,
+          16.453935787156635,
+          7.516290244642903
+        ],
+        "vInfinityFullKmS": 23.673475245228424,
+        "vInfinityBestCaseKmS": 23.670926489396635,
+        "normalComponentKmS": 0.3473748983788898,
+        "fullBurnKmS": 23.037125708099047,
+        "bestCaseBurnKmS": 23.03457889800824,
+        "planeContributionKmS": 0.0025468100908057067
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 59.61854908679925,
+        "planeChangeInclusive": 59.62405071080329,
+        "planeContribution": 0.005501624004040195
+      },
+      "osculatingPerihelionKm": 3315730.4420573898,
+      "minimumTransferArcRadiusKm": 148199178.26925546,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "leap-century-venus-earth",
+      "departureBody": "venus",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2400-02-29",
+      "departureEtSeconds": 12627835200.0,
+      "arrivalEtSeconds": 12644251200.0,
+      "durationDays": 190,
+      "transferAngleDegrees": 355.2006747254478,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          103185773.30345654,
+          -28625084.13219806,
+          -19410676.525589995
+        ],
+        "velocityKmS": [
+          10.7744338154122,
+          30.430911307104388,
+          13.052611850943247
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          140394491.40563214,
+          -51068990.887549825,
+          -22100929.461788025
+        ],
+        "velocityKmS": [
+          10.49952649264895,
+          25.306761919409865,
+          10.943535642147841
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -29.767241936161728,
+          15.999038315631777,
+          2.847660185333779
+        ],
+        "arrivalKmS": [
+          -17.8747496709842,
+          12.19156639859471,
+          0.7912297310291891
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.6339163984034125e-13,
+        "arrival": 1.187405194489865e-13
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -40.541675751573926,
+          -14.431872991472611,
+          -10.204951665609467
+        ],
+        "vInfinityFullKmS": 44.22722543055555,
+        "vInfinityBestCaseKmS": 43.860595216665736,
+        "normalComponentKmS": -5.682926756960535,
+        "fullBurnKmS": 42.498233312860975,
+        "bestCaseBurnKmS": 42.1322155467836,
+        "planeContributionKmS": 0.3660177660773769
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -28.37427616363315,
+          -13.115195520815156,
+          -10.152305911118653
+        ],
+        "vInfinityFullKmS": 32.86604960551641,
+        "vInfinityBestCaseKmS": 32.607435425738814,
+        "normalComponentKmS": -4.114896308358029,
+        "fullBurnKmS": 30.979854204458498,
+        "bestCaseBurnKmS": 30.72220828202893,
+        "planeContributionKmS": 0.2576459224295675
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 72.85442382881253,
+        "planeChangeInclusive": 73.47808751731947,
+        "planeContribution": 0.6236636885069373
+      },
+      "osculatingPerihelionKm": 2947521.464869084,
+      "minimumTransferArcRadiusKm": 2947521.464869084,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "lower-coverage-boundary",
+      "departureBody": "mercury",
+      "arrivalBody": "pluto",
+      "departureDateTdb": "1549-12-31",
+      "departureEtSeconds": -14200747200.0,
+      "arrivalEtSeconds": -14138539200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 204.46443467975084,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          -32052976.179494053,
+          31770269.282021664,
+          20311680.642408278
+        ],
+        "velocityKmS": [
+          -46.732733952742336,
+          -28.043283306187035,
+          -10.051819224038923
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          5412000471.167278,
+          -1803524887.7909067,
+          -2192428637.097915
+        ],
+        "velocityKmS": [
+          2.6472638373315394,
+          3.710196998696501,
+          0.3564589484591061
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          32.366715737332065,
+          -108.00496993109148,
+          -46.8886437421881
+        ],
+        "arrivalKmS": [
+          86.89452546855088,
+          -28.507547008457212,
+          -35.04518317529281
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 1.8545845987340524e-12,
+        "arrival": 1.7763568394002505e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          79.09944969007441,
+          -79.96168662490444,
+          -36.83682451814918
+        ],
+        "vInfinityFullKmS": 118.35347865505666,
+        "vInfinityBestCaseKmS": 117.70155892678198,
+        "normalComponentKmS": 12.405197941113947,
+        "fullBurnKmS": 117.88595899861333,
+        "bestCaseBurnKmS": 117.23404958065309,
+        "planeContributionKmS": 0.6519094179602405
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          84.24726163121935,
+          -32.21774400715371,
+          -35.40164212375192
+        ],
+        "vInfinityFullKmS": 96.89613194719291,
+        "vInfinityBestCaseKmS": 96.89613079030768,
+        "normalComponentKmS": 0.014973156197214621,
+        "fullBurnKmS": 96.79746521842428,
+        "bestCaseBurnKmS": 96.79746406154025,
+        "planeContributionKmS": 1.1568840250220092e-06
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 214.03151364219335,
+        "planeChangeInclusive": 214.6834242170376,
+        "planeContribution": 0.6519105748442655
+      },
+      "osculatingPerihelionKm": 16764077.918301627,
+      "minimumTransferArcRadiusKm": 16764077.918301627,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "lower-era-reverse",
+      "departureBody": "pluto",
+      "arrivalBody": "venus",
+      "departureDateTdb": "1551-12-31",
+      "departureEtSeconds": -14137675200.0,
+      "arrivalEtSeconds": -14075467200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 205.07939996207185,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          5414286569.922007,
+          -1800318955.7842848,
+          -2192120211.3184175
+        ],
+        "velocityKmS": [
+          2.644633028547696,
+          3.710942197294395,
+          0.3574897528724125
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          -107480496.08420035,
+          -263422.40244359785,
+          6719763.858908692
+        ],
+        "velocityKmS": [
+          -0.9967682114807576,
+          -32.11934918729795,
+          -14.33883171544437
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -87.32254280708493,
+          29.47622436383022,
+          35.80498127557029
+        ],
+        "arrivalKmS": [
+          -106.9484199405634,
+          -22.445646604036078,
+          -15.9866226991594
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 2.2748467065386707e-14,
+        "arrival": 1.4875013196082589e-12
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -89.96717583563263,
+          25.765282166535826,
+          35.44749152269788
+        ],
+        "vInfinityFullKmS": 100.07230959767335,
+        "vInfinityBestCaseKmS": 100.07189725982323,
+        "normalComponentKmS": 0.2872751850896833,
+        "fullBurnKmS": 99.97363967360913,
+        "bestCaseBurnKmS": 99.97322733616066,
+        "planeContributionKmS": 0.00041233744846636
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          -105.95165172908264,
+          9.673702583261871,
+          -1.64779098371503
+        ],
+        "vInfinityFullKmS": 106.4051137911907,
+        "vInfinityBestCaseKmS": 105.77173285405841,
+        "normalComponentKmS": -11.59261704560026,
+        "fullBurnKmS": 104.63325636784943,
+        "bestCaseBurnKmS": 104.0000581730812,
+        "planeContributionKmS": 0.6331981947682266
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 203.97328550924186,
+        "planeChangeInclusive": 204.60689604145855,
+        "planeContribution": 0.633610532216693
+      },
+      "osculatingPerihelionKm": 23548580.43253388,
+      "minimumTransferArcRadiusKm": 23548580.432534106,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "upper-era-outward",
+      "departureBody": "earth",
+      "arrivalBody": "neptune",
+      "departureDateTdb": "2648-01-25",
+      "departureEtSeconds": 20450923200.0,
+      "arrivalEtSeconds": 20513131200.0,
+      "durationDays": 720,
+      "transferAngleDegrees": 168.74653984914,
+      "transferAngleClass": "short",
+      "departureState": {
+        "positionKm": [
+          -62101351.16862603,
+          122493041.38186313,
+          52906579.99634152
+        ],
+        "velocityKmS": [
+          -27.47990619294492,
+          -11.657949255057783,
+          -5.029023819347277
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          1072915516.9682523,
+          -4055004274.911748,
+          -1686449404.3590252
+        ],
+        "velocityKmS": [
+          5.248709651528202,
+          1.2824857374059133,
+          0.39432657054328457
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -15.426141906217161,
+          -77.51610276211899,
+          -29.863089122865237
+        ],
+        "arrivalKmS": [
+          18.975855514453137,
+          -65.46995020816654,
+          -27.3377886425191
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 2.1147451702289197e-12,
+        "arrival": 9.546162148797352e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          12.053764286727759,
+          -65.8581535070612,
+          -24.83406530351796
+        ],
+        "vInfinityFullKmS": 71.40952608958433,
+        "vInfinityBestCaseKmS": 71.33270088994166,
+        "normalComponentKmS": 3.311525341159566,
+        "fullBurnKmS": 69.45727027390096,
+        "bestCaseBurnKmS": 69.3805058583933,
+        "planeContributionKmS": 0.0767644155076539
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          13.727145862924935,
+          -66.75243594557244,
+          -27.732115213062386
+        ],
+        "vInfinityFullKmS": 73.57575995122534,
+        "vInfinityBestCaseKmS": 73.57573294474463,
+        "normalComponentKmS": -0.06304001867916398,
+        "fullBurnKmS": 66.23081821232168,
+        "bestCaseBurnKmS": 66.23079154057581,
+        "planeContributionKmS": 2.6671745871453822e-05
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 135.6112973989691,
+        "planeChangeInclusive": 135.68808848622263,
+        "planeContribution": 0.07679108725352535
+      },
+      "osculatingPerihelionKm": 77180093.88033564,
+      "minimumTransferArcRadiusKm": 77180093.88033566,
+      "clearsNominalSolarRadius": true
+    },
+    {
+      "id": "upper-arrival-boundary",
+      "departureBody": "mars",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2649-01-25",
+      "departureEtSeconds": 20482545600.0,
+      "arrivalEtSeconds": 20514081600.0,
+      "durationDays": 365,
+      "transferAngleDegrees": 283.8444426392556,
+      "transferAngleClass": "long",
+      "departureState": {
+        "positionKm": [
+          176595683.80373454,
+          112421115.87006038,
+          47090198.83434578
+        ],
+        "velocityKmS": [
+          -12.936389919582162,
+          19.93848112418631,
+          9.479153044182603
+        ]
+      },
+      "arrivalState": {
+        "positionKm": [
+          565815197.3070488,
+          -455999037.1250421,
+          -208843992.61164564
+        ],
+        "velocityKmS": [
+          8.499352273351752,
+          9.645311396107378,
+          3.925725080234079
+        ]
+      },
+      "transferVelocity": {
+        "departureKmS": [
+          -35.61892394300627,
+          -6.892178075453085,
+          -2.5420104343395797
+        ],
+        "arrivalKmS": [
+          18.017087925509422,
+          -9.594271232081764,
+          -4.479141687617071
+        ]
+      },
+      "independentSolverAgreementKmS": {
+        "departure": 2.5074332323337074e-14,
+        "arrival": 1.5713480306226774e-14
+      },
+      "departure": {
+        "vInfinityVectorKmS": [
+          -22.68253402342411,
+          -26.830659199639395,
+          -12.021163478522183
+        ],
+        "vInfinityFullKmS": 37.13340806050991,
+        "vInfinityBestCaseKmS": 37.13249454426638,
+        "normalComponentKmS": -0.2604670965211877,
+        "fullBurnKmS": 36.49050599867537,
+        "bestCaseBurnKmS": 36.48959276604518,
+        "planeContributionKmS": 0.0009132326301894977
+      },
+      "arrival": {
+        "vInfinityVectorKmS": [
+          9.51773565215767,
+          -19.23958262818914,
+          -8.40486676785115
+        ],
+        "vInfinityFullKmS": 23.051911353217527,
+        "vInfinityBestCaseKmS": 23.051841352608957,
+        "normalComponentKmS": 0.056809248779918775,
+        "fullBurnKmS": 19.771538822432298,
+        "bestCaseBurnKmS": 19.771509678562595,
+        "planeContributionKmS": 2.9143869703318614e-05
+      },
+      "totalsKmS": {
+        "bestCaseAlignment": 56.26110244460777,
+        "planeChangeInclusive": 56.262044821107665,
+        "planeContribution": 0.0009423764998928164
+      },
+      "osculatingPerihelionKm": 34572743.635669835,
+      "minimumTransferArcRadiusKm": 34572743.63566985,
+      "clearsNominalSolarRadius": true
+    }
+  ]
+}

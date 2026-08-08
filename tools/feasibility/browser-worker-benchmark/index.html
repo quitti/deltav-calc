@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phase 0 browser worker benchmark</title>
+    <style>
+      :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #10131a; color: #eef2ff; }
+      body { max-width: 70rem; margin: 2rem auto; padding: 0 1rem; }
+      button { font: inherit; margin-right: .5rem; padding: .5rem .8rem; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #171c27; padding: 1rem; border-radius: .5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Phase 0 browser worker benchmark</h1>
+    <p>Workload: <strong data-testid="workload"></strong></p>
+    <p>Status: <strong data-testid="status" data-state="idle">idle</strong></p>
+    <p><button data-testid="run" type="button">Run again</button><button data-testid="cancel" type="button">Cancel worker</button></p>
+    <pre data-testid="output" aria-live="polite"></pre>
+    <script type="module" src="./main.mjs"></script>
+  </body>
+</html>

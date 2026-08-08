@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase-0-duration-search-references",
+  "generatedOn": "2026-08-08",
+  "model": {
+    "coarseStepDays": 1,
+    "refinementToleranceSeconds": 1,
+    "tieLimitKmS": 1e-09,
+    "minimumDurationDays": 1,
+    "primarySolver": "LambertHub Gooding 1990",
+    "crossCheckSolver": "LambertHub Izzo 2015"
+  },
+  "provenance": {
+    "kernelSha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "lskSha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "generatorSha256": "7522cd83bc4de77ec3485067ffb0a12d58d2acc6bc716a716b8c88608d42d3b0",
+    "fixedGeneratorSha256": "18059c7c6949a6ae4a492f49949303c9431cad2e654665bf2933869102995dc7",
+    "packages": {
+      "lamberthub": "1.0.0",
+      "numpy": "2.4.6",
+      "spiceypy": "7.0.0"
+    }
+  },
+  "summary": {
+    "caseCount": 6,
+    "maximumSolverDisagreementKmS": 1.068038150406654e-12,
+    "coverageShortenedCaseCount": 1
+  },
+  "cases": [
+    {
+      "id": "earth-mars-default",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2030-01-15",
+      "departureEtSeconds": 947937600.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": true,
+      "availableArrivalCoverageDays": 226460.0,
+      "nominalHohmannDays": 235.1350262195456,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 3,
+        "invalidEvaluationCount": 16,
+        "durationDays": 720.0,
+        "arrivalEtSeconds": 1010145600.0,
+        "arrivalDateTdb": "2032-01-05 00:00:00.000000",
+        "objectiveKmS": 16.61637615759858,
+        "transferAngleDegrees": 252.98130979817998,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -33.882441667118876,
+          -11.242527476217866,
+          -3.9932336001648747
+        ],
+        "arrivalTransferVelocityKmS": [
+          -14.204514099339786,
+          21.552340675318437,
+          9.421011249688515
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -6.280812564227752,
+            0.17255835859446478,
+            0.9547157578394319
+          ],
+          "vInfinityFullKmS": 6.355302119675266,
+          "vInfinityBestCaseKmS": 6.303819357346109,
+          "normalComponentKmS": 0.8072958208100753,
+          "fullBurnKmS": 4.952577670902281,
+          "bestCaseBurnKmS": 4.905608637338295,
+          "planeContributionKmS": 0.04696903356398607
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            -11.999011259060437,
+            -2.150495557044181,
+            -1.5104237221543801
+          ],
+          "vInfinityFullKmS": 12.28341492242172,
+          "vInfinityBestCaseKmS": 12.259249782162778,
+          "normalComponentKmS": -0.7701148842311951,
+          "fullBurnKmS": 11.6637984866963,
+          "bestCaseBurnKmS": 11.63970178327581,
+          "planeContributionKmS": 0.024096703420489973
+        },
+        "minimumTransferArcRadiusKm": 147150016.9433748,
+        "independentSolverAgreementKmS": {
+          "departure": 7.229248575812844e-15,
+          "arrival": 9.565974336450906e-15
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 3,
+        "invalidEvaluationCount": 16,
+        "durationDays": 720.0,
+        "arrivalEtSeconds": 1010145600.0,
+        "arrivalDateTdb": "2032-01-05 00:00:00.000000",
+        "objectiveKmS": 16.61637615759858,
+        "transferAngleDegrees": 252.98130979817998,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -33.882441667118876,
+          -11.242527476217866,
+          -3.9932336001648747
+        ],
+        "arrivalTransferVelocityKmS": [
+          -14.204514099339786,
+          21.552340675318437,
+          9.421011249688515
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -6.280812564227752,
+            0.17255835859446478,
+            0.9547157578394319
+          ],
+          "vInfinityFullKmS": 6.355302119675266,
+          "vInfinityBestCaseKmS": 6.303819357346109,
+          "normalComponentKmS": 0.8072958208100753,
+          "fullBurnKmS": 4.952577670902281,
+          "bestCaseBurnKmS": 4.905608637338295,
+          "planeContributionKmS": 0.04696903356398607
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            -11.999011259060437,
+            -2.150495557044181,
+            -1.5104237221543801
+          ],
+          "vInfinityFullKmS": 12.28341492242172,
+          "vInfinityBestCaseKmS": 12.259249782162778,
+          "normalComponentKmS": -0.7701148842311951,
+          "fullBurnKmS": 11.6637984866963,
+          "bestCaseBurnKmS": 11.63970178327581,
+          "planeContributionKmS": 0.024096703420489973
+        },
+        "minimumTransferArcRadiusKm": 147150016.9433748,
+        "independentSolverAgreementKmS": {
+          "departure": 7.229248575812844e-15,
+          "arrival": 9.565974336450906e-15
+        }
+      }
+    },
+    {
+      "id": "earth-jupiter-default",
+      "departureBody": "earth",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2032-09-15",
+      "departureEtSeconds": 1032091200.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": true,
+      "availableArrivalCoverageDays": 225486.0,
+      "nominalHohmannDays": 978.2823117558523,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 2,
+        "invalidEvaluationCount": 183,
+        "durationDays": 720.0,
+        "arrivalEtSeconds": 1094299200.0,
+        "arrivalDateTdb": "2034-09-05 00:00:00.000000",
+        "objectiveKmS": 59.037120408790734,
+        "transferAngleDegrees": 13.760530768547609,
+        "transferAngleClass": "short",
+        "departureTransferVelocityKmS": [
+          37.51526509272159,
+          0.6129077750632979,
+          -0.3073319419975109
+        ],
+        "arrivalTransferVelocityKmS": [
+          -0.7959577644501609,
+          0.9870683582889145,
+          0.33180373645397954
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            33.986896283817586,
+            -26.36620421148599,
+            -12.001845930280949
+          ],
+          "vInfinityFullKmS": 44.65792370076061,
+          "vInfinityBestCaseKmS": 44.65483202991082,
+          "normalComponentKmS": -0.5254765869258033,
+          "fullBurnKmS": 42.73944771499208,
+          "bestCaseBurnKmS": 42.73636228088175,
+          "planeContributionKmS": 0.0030854341103321303
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            0.7175447828113922,
+            -11.51584006453144,
+            -5.064086131456844
+          ],
+          "vInfinityFullKmS": 12.600571862182322,
+          "vInfinityBestCaseKmS": 12.60016162399906,
+          "normalComponentKmS": -0.1016774464777992,
+          "fullBurnKmS": 16.297672693798653,
+          "bestCaseBurnKmS": 16.2975730846767,
+          "planeContributionKmS": 9.960912195339233e-05
+        },
+        "minimumTransferArcRadiusKm": 150449423.16588405,
+        "independentSolverAgreementKmS": {
+          "departure": 3.232103113669062e-14,
+          "arrival": 4.3298697960381105e-15
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 1956.5646235117047,
+        "coarseEvaluationCount": 1957,
+        "refinementSeedCount": 2,
+        "invalidEvaluationCount": 183,
+        "durationDays": 1956.5646235117047,
+        "arrivalEtSeconds": 1201138383.4714112,
+        "arrivalDateTdb": "2038-01-23 13:33:03.471411",
+        "objectiveKmS": 36.60924152901387,
+        "transferAngleDegrees": 122.67577156674767,
+        "transferAngleClass": "short",
+        "departureTransferVelocityKmS": [
+          26.091016680130284,
+          26.53884235969165,
+          11.7427449440504
+        ],
+        "arrivalTransferVelocityKmS": [
+          -2.3781423475283097,
+          -8.769686886274688,
+          -3.8741509617650767
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            22.562647871226282,
+            -0.4402696268576385,
+            0.04823095576696268
+          ],
+          "vInfinityFullKmS": 22.566994539157832,
+          "vInfinityBestCaseKmS": 22.565926915798983,
+          "normalComponentKmS": 0.21951073139709062,
+          "fullBurnKmS": 20.736355139128055,
+          "bestCaseBurnKmS": 20.735295875909593,
+          "planeContributionKmS": 0.0010592632184618367
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            9.635363511170205,
+            -4.152305555332152,
+            -2.1874448087376246
+          ],
+          "vInfinityFullKmS": 10.71759236995444,
+          "vInfinityBestCaseKmS": 10.716411509006324,
+          "normalComponentKmS": -0.15909298583683928,
+          "fullBurnKmS": 15.872886389885814,
+          "bestCaseBurnKmS": 15.87264051049874,
+          "planeContributionKmS": 0.0002458793870729892
+        },
+        "minimumTransferArcRadiusKm": 150449423.16588467,
+        "independentSolverAgreementKmS": {
+          "departure": 3.940150075155706e-14,
+          "arrival": 5.687116766346677e-15
+        }
+      }
+    },
+    {
+      "id": "venus-pluto-default",
+      "departureBody": "venus",
+      "arrivalBody": "pluto",
+      "departureDateTdb": "2040-06-15",
+      "departureEtSeconds": 1276603200.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": true,
+      "availableArrivalCoverageDays": 222656.0,
+      "nominalHohmannDays": 16231.060397179825,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 1,
+        "invalidEvaluationCount": 141,
+        "durationDays": 720.0,
+        "arrivalEtSeconds": 1338811200.0,
+        "arrivalDateTdb": "2042-06-05 00:00:00.000000",
+        "objectiveKmS": 199.52801590120777,
+        "transferAngleDegrees": 234.6309928139373,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -12.407132771463932,
+          -98.9944847450924,
+          -40.3019332515669
+        ],
+        "arrivalTransferVelocityKmS": [
+          79.84680480695566,
+          -38.511087601783835,
+          -36.03112442098712
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            22.65640713668792,
+            -95.92453979283243,
+            -41.13827330446698
+          ],
+          "vInfinityFullKmS": 106.80443646816866,
+          "vInfinityBestCaseKmS": 106.75790446579964,
+          "normalComponentKmS": 3.152377413044661,
+          "fullBurnKmS": 105.03246494621322,
+          "bestCaseBurnKmS": 104.98594619553253,
+          "planeContributionKmS": 0.04651875068068989
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            76.65680519702859,
+            -42.001653062670364,
+            -36.161594443576725
+          ],
+          "vInfinityFullKmS": 94.59421523388116,
+          "vInfinityBestCaseKmS": 94.594204851437,
+          "normalComponentKmS": 0.044319727059146885,
+          "fullBurnKmS": 94.49555095499453,
+          "bestCaseBurnKmS": 94.49554057256168,
+          "planeContributionKmS": 1.0382432847677592e-05
+        },
+        "minimumTransferArcRadiusKm": 12136244.556262255,
+        "independentSolverAgreementKmS": {
+          "departure": 6.575496230004361e-13,
+          "arrival": 1.0048591735576161e-14
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 32462.12079435965,
+        "coarseEvaluationCount": 32463,
+        "refinementSeedCount": 2,
+        "invalidEvaluationCount": 141,
+        "durationDays": 10589.2349552112,
+        "arrivalEtSeconds": 2191513100.1302476,
+        "arrivalDateTdb": "2069-06-12 05:38:20.130247",
+        "objectiveKmS": 39.65234455394401,
+        "transferAngleDegrees": 267.11294092298346,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -30.17331314606852,
+          -38.52569671002905,
+          -7.06220808102967
+        ],
+        "arrivalTransferVelocityKmS": [
+          3.9816360272409828,
+          1.0217802913126812,
+          -0.8216507902212831
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            4.8902267620833335,
+            -35.4557517577691,
+            -7.898548133929749
+          ],
+          "vInfinityFullKmS": 36.65258126131293,
+          "vInfinityBestCaseKmS": 35.85240129546042,
+          "normalComponentKmS": 7.6168913912708405,
+          "fullBurnKmS": 34.93872280230817,
+          "bestCaseBurnKmS": 34.140513679987976,
+          "planeContributionKmS": 0.7982091223201948
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            3.371245591116388,
+            -2.884160438031002,
+            -1.8590054095752677
+          ],
+          "vInfinityFullKmS": 4.810361668394069,
+          "vInfinityBestCaseKmS": 4.8100593477071225,
+          "normalComponentKmS": 0.053930068517546115,
+          "fullBurnKmS": 4.7136217516358405,
+          "bestCaseBurnKmS": 4.71331955832631,
+          "planeContributionKmS": 0.0003021933095306295
+        },
+        "minimumTransferArcRadiusKm": 50539548.72371864,
+        "independentSolverAgreementKmS": {
+          "departure": 2.7673706932711606e-13,
+          "arrival": 4.440892098500626e-15
+        }
+      }
+    },
+    {
+      "id": "pluto-venus-default",
+      "departureBody": "pluto",
+      "arrivalBody": "venus",
+      "departureDateTdb": "2040-06-15",
+      "departureEtSeconds": 1276603200.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": true,
+      "availableArrivalCoverageDays": 222656.0,
+      "nominalHohmannDays": 16231.060397179825,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 7,
+        "invalidEvaluationCount": 211,
+        "durationDays": 660.0363158224326,
+        "arrivalEtSeconds": 1333630337.6870582,
+        "arrivalDateTdb": "2042-04-06 00:52:17.687058",
+        "objectiveKmS": 181.16631313921016,
+        "transferAngleDegrees": 105.60338226822294,
+        "transferAngleClass": "short",
+        "departureTransferVelocityKmS": [
+          -81.50850660946979,
+          47.35685333816168,
+          39.76416781265502
+        ],
+        "arrivalTransferVelocityKmS": [
+          -97.91908623665202,
+          41.23184780925415,
+          39.93963721805988
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -84.88313500133472,
+            43.97369187583973,
+            39.72652962608794
+          ],
+          "vInfinityFullKmS": 103.52308602905224,
+          "vInfinityBestCaseKmS": 103.52235831821142,
+          "normalComponentKmS": 0.3881613252171263,
+          "fullBurnKmS": 103.424412855669,
+          "bestCaseBurnKmS": 103.42368514549058,
+          "planeContributionKmS": 0.0007277101784239903
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            -64.67694817059083,
+            31.778675940891944,
+            33.58279359499251
+          ],
+          "vInfinityFullKmS": 79.50343322688263,
+          "vInfinityBestCaseKmS": 78.2913913219646,
+          "normalComponentKmS": 13.829459126531098,
+          "fullBurnKmS": 77.74190028354114,
+          "bestCaseBurnKmS": 76.53049045890344,
+          "planeContributionKmS": 1.2114098246376983
+        },
+        "minimumTransferArcRadiusKm": 106175126.37696575,
+        "independentSolverAgreementKmS": {
+          "departure": 2.6586074758753436e-14,
+          "arrival": 1.068038150406654e-12
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 32462.12079435965,
+        "coarseEvaluationCount": 32463,
+        "refinementSeedCount": 291,
+        "invalidEvaluationCount": 1090,
+        "durationDays": 29710.478558844807,
+        "arrivalEtSeconds": 3843588547.4841914,
+        "arrivalDateTdb": "2121-10-19 11:29:07.484191",
+        "objectiveKmS": 21.47499307148695,
+        "transferAngleDegrees": 210.23068531447595,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          2.5329533830808733,
+          -0.5361751286046944,
+          -0.5279236144673654
+        ],
+        "arrivalTransferVelocityKmS": [
+          -15.093003553721799,
+          -37.34073302242191,
+          -28.36281611546357
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -0.8416750087840636,
+            -3.9193365909266435,
+            -0.5655618010344461
+          ],
+          "vInfinityFullKmS": 4.04839181455766,
+          "vInfinityBestCaseKmS": 4.031481577180068,
+          "normalComponentKmS": 0.3696384409597847,
+          "fullBurnKmS": 3.952033293144651,
+          "bestCaseBurnKmS": 3.935133153888917,
+          "planeContributionKmS": 0.016900139255733748
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            -11.763832847524526,
+            -5.3169656399945495,
+            -14.153226848776775
+          ],
+          "vInfinityFullKmS": 19.156505869137916,
+          "vInfinityBestCaseKmS": 15.409191178138025,
+          "normalComponentKmS": -11.381060774370232,
+          "fullBurnKmS": 17.522959778342297,
+          "bestCaseBurnKmS": 13.816206312569046,
+          "planeContributionKmS": 3.706753465773252
+        },
+        "minimumTransferArcRadiusKm": 107679139.44164151,
+        "independentSolverAgreementKmS": {
+          "departure": 1.0877919644084146e-15,
+          "arrival": 5.997592070572312e-13
+        }
+      }
+    },
+    {
+      "id": "earth-venus-best-case",
+      "departureBody": "earth",
+      "arrivalBody": "venus",
+      "departureDateTdb": "2028-02-15",
+      "departureEtSeconds": 887457600.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": false,
+      "availableArrivalCoverageDays": 227160.0,
+      "nominalHohmannDays": 144.12830124239,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 7,
+        "invalidEvaluationCount": 41,
+        "durationDays": 163.67544596425785,
+        "arrivalEtSeconds": 901599158.5313119,
+        "arrivalDateTdb": "2028-07-27 16:12:38.531311",
+        "objectiveKmS": 3.798537309004046,
+        "transferAngleDegrees": 195.05721389633217,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -16.527913867784576,
+          -22.05614831864394,
+          -2.732722073299574
+        ],
+        "arrivalTransferVelocityKmS": [
+          11.81429166463257,
+          35.072006044487935,
+          6.266947637949859
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            0.8610410174107557,
+            0.5515739695150756,
+            7.067086129533211
+          ],
+          "vInfinityFullKmS": 7.140681468862133,
+          "vInfinityBestCaseKmS": 3.426714551491904,
+          "normalComponentKmS": 6.264739357893887,
+          "fullBurnKmS": 5.6762721649169805,
+          "bestCaseBurnKmS": 2.4423774173264587,
+          "planeContributionKmS": 3.2338947475905218
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            0.08885750048255048,
+            4.908438502934672,
+            -6.564277823490817
+          ],
+          "vInfinityFullKmS": 8.196975511519899,
+          "vInfinityBestCaseKmS": 1.8652677781910596,
+          "normalComponentKmS": -7.981928567213508,
+          "fullBurnKmS": 6.78176358029416,
+          "bestCaseBurnKmS": 1.356159891677587,
+          "planeContributionKmS": 5.425603688616573
+        },
+        "minimumTransferArcRadiusKm": 108851404.51729429,
+        "independentSolverAgreementKmS": {
+          "departure": 2.905646888066043e-14,
+          "arrival": 3.5214902285927624e-14
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 720.0,
+        "coarseEvaluationCount": 720,
+        "refinementSeedCount": 7,
+        "invalidEvaluationCount": 41,
+        "durationDays": 163.67544596425785,
+        "arrivalEtSeconds": 901599158.5313119,
+        "arrivalDateTdb": "2028-07-27 16:12:38.531311",
+        "objectiveKmS": 3.798537309004046,
+        "transferAngleDegrees": 195.05721389633217,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -16.527913867784576,
+          -22.05614831864394,
+          -2.732722073299574
+        ],
+        "arrivalTransferVelocityKmS": [
+          11.81429166463257,
+          35.072006044487935,
+          6.266947637949859
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            0.8610410174107557,
+            0.5515739695150756,
+            7.067086129533211
+          ],
+          "vInfinityFullKmS": 7.140681468862133,
+          "vInfinityBestCaseKmS": 3.426714551491904,
+          "normalComponentKmS": 6.264739357893887,
+          "fullBurnKmS": 5.6762721649169805,
+          "bestCaseBurnKmS": 2.4423774173264587,
+          "planeContributionKmS": 3.2338947475905218
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            0.08885750048255048,
+            4.908438502934672,
+            -6.564277823490817
+          ],
+          "vInfinityFullKmS": 8.196975511519899,
+          "vInfinityBestCaseKmS": 1.8652677781910596,
+          "normalComponentKmS": -7.981928567213508,
+          "fullBurnKmS": 6.78176358029416,
+          "bestCaseBurnKmS": 1.356159891677587,
+          "planeContributionKmS": 5.425603688616573
+        },
+        "minimumTransferArcRadiusKm": 108851404.51729429,
+        "independentSolverAgreementKmS": {
+          "departure": 2.905646888066043e-14,
+          "arrival": 3.5214902285927624e-14
+        }
+      }
+    },
+    {
+      "id": "upper-boundary-shortened",
+      "departureBody": "mars",
+      "arrivalBody": "jupiter",
+      "departureDateTdb": "2649-01-25",
+      "departureEtSeconds": 20482545600.0,
+      "configuredMaximumDays": 720,
+      "planeChangeInclusive": true,
+      "availableArrivalCoverageDays": 365.0,
+      "nominalHohmannDays": 1098.9989644344078,
+      "primary": {
+        "status": "ok",
+        "horizonDays": 365.0,
+        "coarseEvaluationCount": 365,
+        "refinementSeedCount": 1,
+        "invalidEvaluationCount": 32,
+        "durationDays": 365.0,
+        "arrivalEtSeconds": 20514081600.0,
+        "arrivalDateTdb": "2650-01-25 00:00:00.000000",
+        "objectiveKmS": 56.262044821107665,
+        "transferAngleDegrees": 283.8444426392556,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -35.61892394300627,
+          -6.892178075453085,
+          -2.5420104343395797
+        ],
+        "arrivalTransferVelocityKmS": [
+          18.017087925509422,
+          -9.594271232081764,
+          -4.479141687617071
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -22.68253402342411,
+            -26.830659199639395,
+            -12.021163478522183
+          ],
+          "vInfinityFullKmS": 37.13340806050991,
+          "vInfinityBestCaseKmS": 37.13249454426638,
+          "normalComponentKmS": -0.2604670965211877,
+          "fullBurnKmS": 36.49050599867537,
+          "bestCaseBurnKmS": 36.48959276604518,
+          "planeContributionKmS": 0.0009132326301894977
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            9.51773565215767,
+            -19.23958262818914,
+            -8.40486676785115
+          ],
+          "vInfinityFullKmS": 23.051911353217527,
+          "vInfinityBestCaseKmS": 23.051841352608957,
+          "normalComponentKmS": 0.056809248779918775,
+          "fullBurnKmS": 19.771538822432298,
+          "bestCaseBurnKmS": 19.771509678562595,
+          "planeContributionKmS": 2.9143869703318614e-05
+        },
+        "minimumTransferArcRadiusKm": 34572743.63566985,
+        "independentSolverAgreementKmS": {
+          "departure": 2.5074332323337074e-14,
+          "arrival": 1.5713480306226774e-14
+        }
+      },
+      "lowDeltaV": {
+        "status": "ok",
+        "horizonDays": 365.0,
+        "coarseEvaluationCount": 365,
+        "refinementSeedCount": 1,
+        "invalidEvaluationCount": 32,
+        "durationDays": 365.0,
+        "arrivalEtSeconds": 20514081600.0,
+        "arrivalDateTdb": "2650-01-25 00:00:00.000000",
+        "objectiveKmS": 56.262044821107665,
+        "transferAngleDegrees": 283.8444426392556,
+        "transferAngleClass": "long",
+        "departureTransferVelocityKmS": [
+          -35.61892394300627,
+          -6.892178075453085,
+          -2.5420104343395797
+        ],
+        "arrivalTransferVelocityKmS": [
+          18.017087925509422,
+          -9.594271232081764,
+          -4.479141687617071
+        ],
+        "departure": {
+          "vInfinityVectorKmS": [
+            -22.68253402342411,
+            -26.830659199639395,
+            -12.021163478522183
+          ],
+          "vInfinityFullKmS": 37.13340806050991,
+          "vInfinityBestCaseKmS": 37.13249454426638,
+          "normalComponentKmS": -0.2604670965211877,
+          "fullBurnKmS": 36.49050599867537,
+          "bestCaseBurnKmS": 36.48959276604518,
+          "planeContributionKmS": 0.0009132326301894977
+        },
+        "arrival": {
+          "vInfinityVectorKmS": [
+            9.51773565215767,
+            -19.23958262818914,
+            -8.40486676785115
+          ],
+          "vInfinityFullKmS": 23.051911353217527,
+          "vInfinityBestCaseKmS": 23.051841352608957,
+          "normalComponentKmS": 0.056809248779918775,
+          "fullBurnKmS": 19.771538822432298,
+          "bestCaseBurnKmS": 19.771509678562595,
+          "planeContributionKmS": 2.9143869703318614e-05
+        },
+        "minimumTransferArcRadiusKm": 34572743.63566985,
+        "independentSolverAgreementKmS": {
+          "departure": 2.5074332323337074e-14,
+          "arrival": 1.5713480306226774e-14
+        }
+      }
+    }
+  ]
+}

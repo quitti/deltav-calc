@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase-0-idealized-hohmann-opportunity-references",
+  "generatedOn": "2026-08-08",
+  "model": {
+    "frame": "ECLIPJ2000 heliocentric geometric barycenter positions",
+    "nominalRadii": "osculating semimajor axes at selected date",
+    "phaseConvention": "signed prograde destination longitude minus departure longitude",
+    "searchHorizon": "one nominal synodic period clipped to DE442 coverage",
+    "coarseStepDays": 1,
+    "refinementToleranceSeconds": 1,
+    "phaseMatchLimitDegrees": 0.0001,
+    "qualifier": "idealized circular, coplanar comparison"
+  },
+  "provenance": {
+    "kernelSha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "lskSha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "generatorSha256": "bc85dee969aca4f83b35929167a40db0aa784444c05eee6f2b031a21f8e4d95e",
+    "packages": {
+      "numpy": "2.4.6",
+      "spiceypy": "7.0.0"
+    }
+  },
+  "summary": {
+    "caseCount": 9,
+    "maximumAbsolutePhaseResidualDegrees": 48.938124990073156,
+    "coverageClippedCaseCount": 1,
+    "unavailableCaseCount": 1
+  },
+  "cases": [
+    {
+      "id": "earth-mars-outward",
+      "status": "ok",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "selectedDateTdb": "2030-01-15",
+      "selectedEtSeconds": 947937600.0,
+      "departureOsculatingSemimajorAxisKm": 149596782.24434608,
+      "arrivalOsculatingSemimajorAxisKm": 227932728.79803407,
+      "nominalTransferDays": 258.85805163904195,
+      "requiredDeparturePhaseDegrees": 44.342491919505626,
+      "nominalSynodicDays": 779.9685965295915,
+      "searchHorizonDays": 779.9685965295915,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 781,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 981637749.7527736,
+      "opportunityDateTdb": "2031-02-09 01:09:09.752773",
+      "daysFromSelectedDate": 390.0480295459917,
+      "actualDeparturePhaseDegrees": 44.34249238992803,
+      "absolutePhaseResidualDegrees": 4.7042240827229425e-07,
+      "departurePositionEclipJ2000Km": [
+        -112451756.2119814,
+        95569492.75931124,
+        -6060.968097915262
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        -245651726.09262046,
+        -17101148.94039249,
+        5663488.487889428
+      ]
+    },
+    {
+      "id": "mars-earth-inward",
+      "status": "ok",
+      "departureBody": "mars",
+      "arrivalBody": "earth",
+      "selectedDateTdb": "2030-01-15",
+      "selectedEtSeconds": 947937600.0,
+      "departureOsculatingSemimajorAxisKm": 227932728.79803407,
+      "arrivalOsculatingSemimajorAxisKm": 149596782.24434608,
+      "nominalTransferDays": 258.85805163904195,
+      "requiredDeparturePhaseDegrees": -75.13526526801668,
+      "nominalSynodicDays": 779.9685965295915,
+      "searchHorizonDays": 779.9685965295915,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 781,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 977026835.1262059,
+      "opportunityDateTdb": "2030-12-17 16:20:35.126205",
+      "daysFromSelectedDate": 336.68096210886443,
+      "actualDeparturePhaseDegrees": -75.13526501742827,
+      "absolutePhaseResidualDegrees": 2.5058842268789967e-07,
+      "departurePositionEclipJ2000Km": [
+        -234720067.19386247,
+        83255343.21790159,
+        7498845.628905558
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        11972449.737148099,
+        146724659.57955793,
+        -10345.720512634725
+      ]
+    },
+    {
+      "id": "earth-jupiter-outward",
+      "status": "ok",
+      "departureBody": "earth",
+      "arrivalBody": "jupiter",
+      "selectedDateTdb": "2032-09-15",
+      "selectedEtSeconds": 1032091200.0,
+      "departureOsculatingSemimajorAxisKm": 149597541.90538716,
+      "arrivalOsculatingSemimajorAxisKm": 779140686.8126525,
+      "nominalTransferDays": 998.7925704019041,
+      "requiredDeparturePhaseDegrees": 97.17838986809181,
+      "nominalSynodicDays": 398.80836695479496,
+      "searchHorizonDays": 398.80836695479496,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 400,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 1052171633.1241333,
+      "opportunityDateTdb": "2033-05-05 09:53:53.124133",
+      "daysFromSelectedDate": 232.41242041821047,
+      "actualDeparturePhaseDegrees": 97.1783905278586,
+      "absolutePhaseResidualDegrees": 6.597667824581811e-07,
+      "departurePositionEclipJ2000Km": [
+        -107126662.4780018,
+        -106250515.66107829,
+        8883.61496669193
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        593933945.0171922,
+        -464982159.5463194,
+        -11354815.642904652
+      ]
+    },
+    {
+      "id": "jupiter-earth-inward",
+      "status": "ok",
+      "departureBody": "jupiter",
+      "arrivalBody": "earth",
+      "selectedDateTdb": "2032-09-15",
+      "selectedEtSeconds": 1032091200.0,
+      "departureOsculatingSemimajorAxisKm": 779140686.8126525,
+      "arrivalOsculatingSemimajorAxisKm": 149597541.90538716,
+      "nominalTransferDays": 998.7925704019041,
+      "requiredDeparturePhaseDegrees": -84.42086214921181,
+      "nominalSynodicDays": 398.80836695479496,
+      "searchHorizonDays": 398.80836695479496,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 400,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 1053428277.6654392,
+      "opportunityDateTdb": "2033-05-19 22:57:57.665439",
+      "daysFromSelectedDate": 246.95691742406564,
+      "actualDeparturePhaseDegrees": -84.42086231438489,
+      "absolutePhaseResidualDegrees": 1.6517307460651238e-07,
+      "departurePositionEclipJ2000Km": [
+        603719916.6161016,
+        -451161574.173285,
+        -11631194.943981022
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        -78393921.00749768,
+        -129485941.27524945,
+        10436.114686414796
+      ]
+    },
+    {
+      "id": "venus-mercury-inward",
+      "status": "ok",
+      "departureBody": "venus",
+      "arrivalBody": "mercury",
+      "selectedDateTdb": "2040-06-15",
+      "selectedEtSeconds": 1276603200.0,
+      "departureOsculatingSemimajorAxisKm": 108208440.43906987,
+      "arrivalOsculatingSemimajorAxisKm": 57909227.478905186,
+      "nominalTransferDays": 75.55427767803415,
+      "requiredDeparturePhaseDegrees": -129.19295707500493,
+      "nominalSynodicDays": 144.567348242202,
+      "searchHorizonDays": 144.567348242202,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 146,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 1280145151.4482949,
+      "opportunityDateTdb": "2040-07-25 23:52:31.448294",
+      "daysFromSelectedDate": 40.99480842933914,
+      "actualDeparturePhaseDegrees": -129.19295943757365,
+      "absolutePhaseResidualDegrees": 2.3625687128210625e-06,
+      "departurePositionEclipJ2000Km": [
+        -101093082.0649512,
+        36205581.51472018,
+        6330545.881718745
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        41575913.926740184,
+        25082679.46491556,
+        -1761365.4528063012
+      ]
+    },
+    {
+      "id": "mercury-venus-outward",
+      "status": "ok",
+      "departureBody": "mercury",
+      "arrivalBody": "venus",
+      "selectedDateTdb": "2040-06-15",
+      "selectedEtSeconds": 1276603200.0,
+      "departureOsculatingSemimajorAxisKm": 57909227.478905186,
+      "arrivalOsculatingSemimajorAxisKm": 108208440.43906987,
+      "nominalTransferDays": 75.55427767803415,
+      "requiredDeparturePhaseDegrees": 58.95146346540182,
+      "nominalSynodicDays": 144.567348242202,
+      "searchHorizonDays": 144.567348242202,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 146,
+      "refinementSeedCount": 3,
+      "opportunityEtSeconds": 1281504539.6257262,
+      "opportunityDateTdb": "2040-08-10 17:28:59.625726",
+      "daysFromSelectedDate": 56.72846789034847,
+      "actualDeparturePhaseDegrees": 58.95146311794164,
+      "absolutePhaseResidualDegrees": 3.474601796207935e-07,
+      "departurePositionEclipJ2000Km": [
+        -29125501.566635273,
+        38863319.21757437,
+        5847045.518980051
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        -107057528.03603926,
+        -10875656.047550302,
+        6025952.746873592
+      ]
+    },
+    {
+      "id": "neptune-pluto-outward",
+      "status": "ok",
+      "departureBody": "neptune",
+      "arrivalBody": "pluto",
+      "selectedDateTdb": "2100-01-15",
+      "selectedEtSeconds": 3156926400.0,
+      "departureOsculatingSemimajorAxisKm": 4528198229.841097,
+      "arrivalOsculatingSemimajorAxisKm": 5883822493.646282,
+      "nominalTransferDays": 37491.93499792311,
+      "requiredDeparturePhaseDegrees": 30.190034492282145,
+      "nominalSynodicDays": 187245.9916770137,
+      "searchHorizonDays": 187245.9916770137,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 187247,
+      "refinementSeedCount": 5,
+      "opportunityEtSeconds": 11422700661.288631,
+      "opportunityDateTdb": "2361-12-21 16:24:21.288631",
+      "daysFromSelectedDate": 95668.68357972954,
+      "actualDeparturePhaseDegrees": 30.19003449354635,
+      "absolutePhaseResidualDegrees": 1.2642068747881187e-09,
+      "departurePositionEclipJ2000Km": [
+        4308611586.440617,
+        1155787480.619794,
+        -123174936.9310701
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        5009300359.791802,
+        5045476479.756046,
+        -1988500616.8314579
+      ]
+    },
+    {
+      "id": "pluto-neptune-inward",
+      "status": "ok",
+      "departureBody": "pluto",
+      "arrivalBody": "neptune",
+      "selectedDateTdb": "2100-01-15",
+      "selectedEtSeconds": 3156926400.0,
+      "departureOsculatingSemimajorAxisKm": 5883822493.646282,
+      "arrivalOsculatingSemimajorAxisKm": 4528198229.841097,
+      "nominalTransferDays": 37491.93499792311,
+      "requiredDeparturePhaseDegrees": -41.89213121054302,
+      "nominalSynodicDays": 187245.9916770137,
+      "searchHorizonDays": 187245.9916770137,
+      "searchWasCoverageClipped": false,
+      "coarseEvaluationCount": 187247,
+      "refinementSeedCount": 5,
+      "opportunityEtSeconds": 11134387187.974876,
+      "opportunityDateTdb": "2352-11-01 17:19:47.974876",
+      "daysFromSelectedDate": 92331.72208304255,
+      "actualDeparturePhaseDegrees": -41.89213121384731,
+      "absolutePhaseResidualDegrees": 3.3042909807911732e-09,
+      "departurePositionEclipJ2000Km": [
+        5660757150.948689,
+        4214056651.1252265,
+        -2087687495.538175
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        4453769842.210704,
+        -407433480.24100107,
+        -94334490.7079444
+      ]
+    },
+    {
+      "id": "coverage-clipped-unavailable",
+      "status": "no-opportunity-within-coverage",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "selectedDateTdb": "2650-01-01",
+      "selectedEtSeconds": 20512008000.0,
+      "departureOsculatingSemimajorAxisKm": 149599539.9775496,
+      "arrivalOsculatingSemimajorAxisKm": 227934626.67420015,
+      "nominalTransferDays": 258.86283992307295,
+      "requiredDeparturePhaseDegrees": 44.34167690174166,
+      "nominalSynodicDays": 780.0035918907647,
+      "searchHorizonDays": 24.0,
+      "searchWasCoverageClipped": true,
+      "coarseEvaluationCount": 25,
+      "refinementSeedCount": 2,
+      "opportunityEtSeconds": 20514081599.6817,
+      "opportunityDateTdb": "2650-01-24 23:59:59.681701",
+      "daysFromSelectedDate": 23.999996315985307,
+      "actualDeparturePhaseDegrees": 93.27980189181481,
+      "absolutePhaseResidualDegrees": 48.938124990073156,
+      "departurePositionEclipJ2000Km": [
+        -63248859.81305457,
+        132889344.36712603,
+        -183533.22821494058
+      ],
+      "arrivalPositionEclipJ2000Km": [
+        -210901142.51834872,
+        -115618032.38244815,
+        2440246.598400311
+      ]
+    }
+  ]
+}

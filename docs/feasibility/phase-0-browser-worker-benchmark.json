@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-08-08",
+  "status": "complete-with-untested-engines",
+  "environment": {
+    "os": "Windows 10 compatible user agent",
+    "browserSurface": "Codex in-app browser",
+    "engine": "Chromium/Blink",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+  },
+  "asset": {
+    "compressedBytes": 11469714,
+    "decodedBytes": 12584088,
+    "brotliSha256": "92e804a361db3428fdfc9951f346ad7d812b6036fcea459c4d44dd0d1a6ecb17"
+  },
+  "load": {
+    "representativeFetchAndBrotliDecodeMs": 131.8,
+    "representativeParseMs": 0.2
+  },
+  "fixedValidation": {
+    "departurePositionErrorKm": 0.002031332415769691,
+    "arrivalPositionErrorKm": 0.0027204214038067695,
+    "departureLambertErrorKmS": 2.0707733832394786e-10,
+    "arrivalLambertErrorKmS": 3.608855702548367e-10
+  },
+  "solverValidation": {
+    "solver": "zero-revolution Izzo 2015 browser feasibility port",
+    "fixedCaseCount": 30,
+    "failureCount": 0,
+    "maximumDepartureVelocityDifferenceKmS": 2.1355237509959577e-12,
+    "maximumArrivalVelocityDifferenceKmS": 1.494701632325471e-12,
+    "maximumTransferArcRadiusDifferenceKm": 0.000014215707778930664,
+    "rejectedAlternative": {
+      "solver": "Vallado universal-variable feasibility port",
+      "failedFixedCases": 9,
+      "reason": "non-convergence or invalid intermediate geometry"
+    }
+  },
+  "workloads": {
+    "primary720": {
+      "samplesMs": [13.2, 7.9, 7.4, 7.0, 7.1],
+      "medianMs": 7.4,
+      "evaluations": 914,
+      "coarseEvaluations": 720,
+      "refinementSeeds": 7,
+      "solarRejections": 41,
+      "winnerDurationDays": 163.67544141056527,
+      "winnerDeltaVkmS": 3.798537281147519,
+      "referenceDurationDifferenceSeconds": 0.39344,
+      "referenceDeltaVDifferenceKmS": 2.7856527e-8
+    },
+    "expandedPluto": {
+      "samplesMs": [307.7, 286.3, 282.2, 282.6, 274.4],
+      "medianMs": 282.6,
+      "evaluations": 40603,
+      "coarseEvaluations": 32463,
+      "refinementSeeds": 291,
+      "solarRejections": 1090,
+      "winnerDurationDays": 29710.478558844807,
+      "winnerDeltaVkmS": 21.47499310619979,
+      "referenceDurationDifferenceSeconds": 0.0,
+      "referenceDeltaVDifferenceKmS": 3.471284e-8
+    },
+    "manual365": {
+      "samplesMs": [1956.8, 1923.0, 1910.3, 1902.2, 1930.4],
+      "medianMs": 1923.0,
+      "candidateDepartureDates": 365,
+      "evaluations": 298981,
+      "solarRejections": 1798,
+      "winnerOffsetDays": 346,
+      "winnerDurationDays": 283.8132950919504,
+      "winnerDeltaVkmS": 5.276892330934059,
+      "referenceDurationDifferenceSeconds": 0.39344,
+      "referenceDeltaVDifferenceKmS": 5.137924e-9
+    }
+  },
+  "cancellation": {
+    "method": "terminate and replace Web Worker",
+    "reportedTerminationMs": 0,
+    "note": "below the browser performance timer resolution in this run"
+  },
+  "engineStatus": {
+    "Chromium/Blink": "passed",
+    "Firefox/Gecko": "not tested",
+    "Safari/WebKit": "not tested"
+  },
+  "releaseRisk": "Cross-engine compatibility remains unverified and must be checked before production release."
+}

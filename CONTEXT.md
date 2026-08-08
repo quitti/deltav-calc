@@ -25,7 +25,7 @@ The idealized circular endpoint orbit used to convert hyperbolic-excess velocity
 _Avoid_: Geostationary orbit, synchronous orbit, realistic parking orbit
 
 **Departure date**:
-The UTC date on which a transfer begins, evaluated at 12:00 UTC. It defaults to the 15th day of the selected month.
+A proleptic Gregorian calendar date on which a transfer begins, evaluated at 00:00 TDB. It defaults to the 15th day of the selected month.
 _Avoid_: Launch window when referring to one date
 
 **Maximum transfer duration**:
@@ -45,12 +45,20 @@ The first departure date on or after the selected date whose ephemeris geometry 
 _Avoid_: Guaranteed launch window, next optimal transfer
 
 **Plane-change-inclusive**:
-A calculation assumption that includes the modeled delta-v required to align endpoint orbit planes with the transfer geometry. It is the default.
+A calculation assumption that retains the complete three-dimensional hyperbolic-excess velocity, including its component normal to the endpoint barycenter's instantaneous heliocentric orbital plane. It is the default.
 _Avoid_: Realistic when other model simplifications remain
 
 **Best-case alignment**:
-An optimistic calculation assumption that does not add endpoint plane-change delta-v.
+A calculation assumption that removes the component of hyperbolic-excess velocity normal to the endpoint barycenter's instantaneous heliocentric orbital plane before computing the reference-orbit burn. It is an optimistic comparison.
 _Avoid_: No plane change when the actual geometry has not been modeled
+
+**Transfer-angle class**:
+A descriptive label for the single zero-revolution prograde solution. It is short when the prograde endpoint angle is at most 180 degrees and long otherwise.
+_Avoid_: Branch, low path, high path
+
+**Solar clearance**:
+The requirement that the minimum heliocentric radius along the actually flown Lambert arc exceed the IAU nominal solar radius of 695,700 km. Perihelion on an unflown part of the same conic does not violate this requirement.
+_Avoid_: Rejecting a transfer solely from its full-conic perihelion
 
 **Best-day search**:
 A manual action that evaluates exactly 365 candidate departure dates: the selected date plus the following 364 calendar dates. Leap years do not expand the candidate set. The winning date is applied only through a separate **Use this date** action.

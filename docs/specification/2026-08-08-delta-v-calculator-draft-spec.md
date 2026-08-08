@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 1.0 — preliminary decisions approved; scientific/data feasibility pending
+Status: Draft 2.3 — Phase 1 in progress; interactive Chromium shell validated
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -52,13 +52,37 @@ The headline result includes both departure and arrival capture. The details pan
 
 The 100,000 km value is orbital radius measured from the selected endpoint barycenter, not altitude above a physical surface. It is a deliberately uniform reference-orbit convention, not a claim that this orbit is practical, stable, outside an atmosphere or ring system, or representative of real mission staging around every endpoint.
 
+### Endpoint plane-mismatch model
+
+At each endpoint epoch, derive the instantaneous heliocentric orbital-plane unit normal of that endpoint barycenter:
+
+```text
+n = normalize(r_body × v_body)
+```
+
+Let `v∞` be the three-dimensional hyperbolic-excess velocity vector from the Lambert transfer relative to the endpoint barycenter. Define:
+
+```text
+v∞,full = magnitude(v∞)
+v∞,best = magnitude(v∞ - dot(v∞, n) n)
+burn(speed) = sqrt(speed² + 2μ/r₀) - sqrt(μ/r₀)
+```
+
+where `μ` is the endpoint system `GM` and `r₀` is the 100,000 km reference-orbit radius.
+
+- **Plane-change-inclusive**, the default, uses `burn(v∞,full)`.
+- **Best-case alignment** uses `burn(v∞,best)`.
+- The displayed plane-change contribution is `burn(v∞,full) - burn(v∞,best)` at departure plus the equivalent difference at arrival.
+
+This is a deterministic simplified 3D plane-mismatch penalty. It is not a finite B-plane, hyperbolic-periapsis orientation, or launch-site targeting model, and the interface must say so in calculation details.
+
 Custom endpoint orbits are deliberately deferred until the baseline works. A later advanced toggle may replace either endpoint's 100,000 km default with another circular-orbit value or named orbit model. These controls stay hidden by default, and their settings must become shareable URL state when introduced.
 
-The preliminary product decision gate is closed. Phase 0 must now validate the scientific-data size, accuracy, memory, and performance assumptions before the full implementation plan is finalized.
+The preliminary product decision gate is closed. Phase 0 validated the scientific-data size, accuracy, memory, and performance assumptions, and Draft 2.0 finalizes the full implementation plan from that evidence.
 
 The v1 endpoint list is decided: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto. Pluto is not optional or deferred. The Moon and other bodies remain possible later additions.
 
-No scientific result should be labeled final until this decision is resolved and the approved validation gates pass.
+No scientific result should be labeled final until the approved Phase 0 validation gates pass.
 
 ## User experience
 
@@ -93,7 +117,7 @@ No scientific result should be labeled final until this decision is resolved and
 - Month slider: integer range 1–12 with a visible current-month label, arrow-key support, and January/December endpoints.
 - Changing either month control synchronously updates the other control, normalized state, calculation, and URL exactly once. Neither control owns a separate value.
 - Day: defaults to 15 and is validated against the selected month/year.
-- A supplied day represents `12:00:00 UTC` to avoid timezone-dependent URLs and date-boundary surprises.
+- A supplied date represents `00:00:00 TDB` on the proleptic Gregorian calendar. Browser timezone and future leap-second assumptions must never affect the calculation.
 - If `day` is omitted from a URL, normalize it to 15 rather than starting a search.
 - **Find best day in next 365 days** is a manual button near the departure-date controls, not a toggle and not an automatically recalculated setting.
 - Pressing it evaluates exactly 365 candidate departure dates: the currently selected date and the following 364 calendar dates. Leap years do not add a candidate.
@@ -135,7 +159,7 @@ The Solar System view must mirror the bodies' relative heliocentric positions fo
 - Compress radial distance with one documented monotonic transform so Mercury remains selectable and Pluto remains visible. Do not independently place or reorder bodies for layout convenience.
 - Draw body glyphs and label offsets for legibility rather than physical size. Leader lines and collision avoidance may move labels, never the underlying position anchors.
 - Keep **Not to scale** visible because radii, body sizes, label positions, and transfer-curve presentation are transformed.
-- When a day is supplied, the effective view epoch is that date at `12:00:00 UTC`. When day is omitted, it is the optimizer's selected best departure day for that month.
+- The effective view epoch is the selected proleptic Gregorian date at `00:00:00 TDB`. If `day` is omitted from a URL, it normalizes to day 15; omission never starts an optimization.
 - While a new calculation is pending, retain and visibly mark the previous settled view as stale; update all body positions together only when the new effective epoch is known.
 - Month slider/dropdown changes therefore update the relative positions after the corresponding calculation settles.
 - The labeled body anchors form one departure-epoch snapshot. The transfer curve begins at the departure body's snapshot anchor and ends at a separately styled and explicitly labeled destination-at-arrival marker derived from the solver's arrival epoch. Keep the destination body's departure-epoch anchor visible so orbital motion during transit is not hidden or misrepresented.
@@ -153,7 +177,7 @@ Keep advanced controls collapsed by default:
 - Primary transfer: minimize total departure-plus-plane-change-plus-capture delta-v among direct transfers whose duration does not exceed the effective configured maximum, 720 days by default.
 - Low-delta-v comparison: off by default. Turning it on displays a separate minimum-delta-v result using an expanded horizon equal to the greater of the configured maximum duration or twice the nominal Hohmann transfer time, clipped to DE442 coverage. Clearly mark when its duration exceeds the primary limit.
 - Best-day search is initiated by the **Find best day in next 365 days** button beside the departure controls. It is not a Settings toggle.
-- Data and method: DE442 identifier/version, coefficient build version, transfer model, reference frame, UTC/TDB conversion note, and limitations.
+- Data and method: DE442 identifier/version, coefficient build version, transfer model, reference frame, proleptic-Gregorian/TDB date convention, and limitations.
 
 A later **Custom parking orbits** toggle may reveal independent departure and arrival orbit controls. It is not part of the initial UI or implementation gate.
 
@@ -184,12 +208,16 @@ The same normalized state object must drive parsing, form controls, calculation,
 
 For the selected ordered route, compute the first idealized Hohmann departure opportunity on or after the selected departure date:
 
-- Derive the nominal Hohmann transfer time and required departure phase relationship from the selected endpoint barycenters and the Sun's `GM`.
-- Search forward through at most one synodic period, bounded by DE442 coverage, using ephemeris-derived heliocentric geometry; refine the closest match to the ideal phase relationship.
+- Transform each endpoint's selected-date heliocentric state into `ECLIPJ2000` and derive its osculating semimajor axis about the Sun. Treat those two axes as the fixed circular radii for this idealized comparison.
+- Let `tH = π sqrt((((a1 + a2) / 2)^3) / GM_sun)` and let the destination's nominal mean motion be `n2 = sqrt(GM_sun / a2^3)`. The required signed prograde departure phase is `wrap(π - n2 tH)` for both outward and inward routes.
+- Measure actual phase as the signed `ECLIPJ2000` destination longitude minus departure longitude. Search from the selected date through one nominal synodic period, clipped to DE442 coverage, with a one-day coarse scan and bounded refinement to one second.
+- If coverage ends before a phase match can be refined, report that no idealized opportunity is available within the data range rather than wrapping or extrapolating.
 - Support both outward and inward transfers and preserve route direction.
 - Display the refined center date, days from the selected departure date, nominal Hohmann flight time, and a concise “idealized circular, coplanar comparison” qualifier.
 - Do not present the center date as a guaranteed practical launch interval. Defining an actual window width requires a future tolerance such as an allowed delta-v or phase-angle penalty.
 - Keep this result derived-only: it adds no URL parameter and updates whenever route or departure date changes.
+
+Phase 0 reference cases must include inward and outward inner/outer routes, Pluto, synodic wrap, and a DE442-coverage-clipped unavailable result. Opportunity fixtures use direct DE442 states independently of the production reader.
 
 ## Scientific data and calculation design
 
@@ -198,7 +226,7 @@ For the selected ordered route, compute the first idealized Hohmann departure op
 - Endpoint state vectors: a reproducible subset derived from NASA/JPL DE442. Use system barycenters for Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto; the center/barycenter distinction for Mercury and Venus is immaterial in this model because they have no natural satellites. Use the Earth-Moon barycenter for Earth consistently with this agreed simplification.
 - State-vector format/conventions: NAIF SPICE SPK, whose segments provide position and velocity for a target relative to a center over a finite interval.
 - Endpoint system gravitational parameters: values pinned from the DE442 technical comments or other versioned JPL/NAIF constants, recorded with source URLs and kernel/version hashes.
-- Time: parse civil UTC, convert deterministically to the ephemeris time scale, and document leap-second behavior. The browser timezone must never affect a calculation.
+- Time: parse the selected proleptic Gregorian calendar date directly as `00:00:00 TDB`. Do not route calculation dates through UTC or the browser timezone.
 
 Primary references:
 
@@ -217,21 +245,24 @@ Do not ship the full DE442 kernel directly. Add a deterministic build tool that 
 - maximum measured position/velocity residual per body against the source kernel;
 - generated artifact hashes and schema version.
 
-Each emitted asset must remain below Cloudflare's 25 MiB individual static-asset limit. Load the manifest first and lazily fetch only the time chunk needed for the selected transfer window. Cache immutable data assets by content hash.
+Each emitted asset must remain below Cloudflare's 25 MiB individual static-asset limit. Phase 0 selects one full-coverage data asset referenced by a small manifest and cached immutably by content hash. Coarse time-range assets are rejected for v1 because the validated full asset fits the size and browser-performance budgets without date-dependent asset selection.
 
 ### Solver rules
 
 - Use SI-derived units internally with explicit types/conversion helpers; expose `km`, `s`, and `km/s` at boundaries.
 - Use heliocentric geometric barycenter states in a named inertial reference frame.
-- Evaluate both valid short-way and long-way zero-revolution prograde Lambert branches where defined.
-- Derive the initial time-of-flight window from the endpoints' orbital scales, then perform a documented coarse scan and bounded refinement.
+- Evaluate the single zero-revolution prograde Lambert solution. Record whether its prograde transfer angle is geometrically short (`≤ 180°`) or long (`> 180°`); do not treat a zero-revolution low/high-path flag as a second solution.
+- Phase 0 selects the zero-revolution Izzo 2015 formulation as the browser solver baseline. Its feasibility port matches all 30 independent fixed fixtures; a Vallado universal-variable candidate is rejected after failing 9 outer/long cases.
+- Search integer flight durations from 1 day through the effective horizon, including both endpoints. Refine every valid coarse local minimum and valid search endpoint inside adjacent one-day intervals with bounded minimization to a one-second flight-time tolerance.
+- Select the smallest unrounded total delta-v for the active endpoint-plane mode. Treat totals within `1e-9 km/s` as tied, then choose the shorter duration; for a manual best-day search, break any remaining tie with the earlier departure date.
+- Reject a candidate when its minimum heliocentric radius along the actually flown Lambert arc is less than or equal to the IAU nominal solar radius of 695,700 km. Do not reject it solely because perihelion on an unflown part of the osculating conic is below that radius.
 - Treat solver convergence, collision/periapsis constraints, ephemeris coverage, and non-finite values as typed failures.
 - Calculation results include: total delta-v, departure/capture burns, `v∞` values, departure/arrival epochs, flight duration, branch, iteration/error metadata, and model version.
 - Endpoint-orbit results include barycentric radius, circular speed, system `GM`, and machine-readable assumption warnings.
 - The visualization consumes calculated state but never performs a separate approximation that can change the numeric result.
 - The visualization derives every body anchor from ephemeris state at the effective departure epoch, then applies only the documented common projection and radial display transform.
 
-The exact search refinement method, plane-change geometry, and acceptable perihelion constraints remain draft decisions.
+The endpoint plane-mismatch, deterministic search refinement, and flown-arc solar-clearance rules are approved and must be covered by independent fixtures. Phase 0 browser timing may replace the exhaustive refinement implementation only with an equivalent pruning strategy that is proven to select the same fixtures.
 
 ## Transfer duration and future transit thrust
 
@@ -256,7 +287,7 @@ The future UI should compare ballistic and powered options rather than silently 
 
 1. **Ephemeris reproduction:** generated browser coefficients are compared against the source DE442 kernel at segment boundaries and randomized interior epochs. Approved gate: position error ≤ 1 km and velocity error ≤ 1 mm/s for every supported barycenter across the packaged span. Tighten if the extraction method readily supports it.
 2. **Solver correctness:** universal-variable propagation and Lambert fixtures cover near-collinear, inner-to-outer, outer-to-inner, and long-duration cases. Compare independent reference fixtures; the approved delta-v tolerance is ≤ 0.0001 km/s before display rounding.
-3. **End-to-end reference cases:** at least 30 versioned route/date cases at both DE442 coverage boundaries, contemporary dates, all endpoint bodies, leap years, manual 365-day best-day searches, 720-day/custom duration limits, primary/low-delta-v horizons, Hohmann opportunities, plane-change modes, and both transfer branches. Fixtures must record their independent generator and source hashes.
+3. **End-to-end reference cases:** at least 30 versioned route/date cases at both DE442 coverage boundaries, contemporary dates, all endpoint bodies, leap years, manual 365-day best-day searches, 720-day/custom duration limits, primary/low-delta-v horizons, Hohmann opportunities, plane-change modes, and both short- and long-angle prograde geometries where they naturally occur. Fixtures must record their independent generator and source hashes.
 
 Rounding tests must prove that standard display uses exactly two decimal places and extended display does not imply more accuracy than the model's validated error budget.
 
@@ -279,7 +310,7 @@ Every default must be centralized in one versioned state schema shared by initia
 
 ## Pre-implementation decision gate — closed
 
-All preliminary product decisions are approved. Phase 0 retains a measured implementation choice—not a product decision—between one full immutable ephemeris asset and a few coarse time-range assets.
+All preliminary product decisions and the Phase 0 feasibility choices are approved.
 
 ### Approved precision contract
 
@@ -299,9 +330,13 @@ All preliminary product decisions are approved. Phase 0 retains a measured imple
 
 ### Approved client-data caching
 
-Prefer one content-hashed, compressed DE442-derived data asset and ordinary immutable HTTP caching if the feasibility build keeps it at or below 15 MiB and memory use is acceptable. This is simpler than date-chunk selection and covers every calculation after one download.
+Use one content-hashed, compressed DE442-derived data asset plus a small versioned manifest. This is simpler than date-chunk selection and covers every calculation after one download.
 
-Do not require Cache Storage or a service worker in v1 merely to duplicate HTTP caching. Browser-managed caches are best-effort and may be evicted, so the app must always be able to fetch the immutable asset again. If the feasibility artifact exceeds the size or memory budget, split it into a small number of coarse, content-hashed time ranges; do not create hundreds of tiny date chunks.
+Phase 0 produced a passing full-coverage candidate: 11,469,714 bytes Brotli-compressed, 12,581,568 decoded coefficient bytes, and sampled errors below the approved 1 km and 1 mm/s gates. Chromium fetched and decoded it in roughly 132 ms in the feasibility harness. These measurements approve the single-asset approach for v1. Evidence: `docs/feasibility/phase-0-browser-data-spike.md`, `docs/feasibility/phase-0-browser-worker-benchmark.md`, and `docs/feasibility/phase-0-final-decision.md`.
+
+Use ordinary immutable HTTP caching for the content-hashed asset. Do not require Cache Storage or a service worker in v1 merely to duplicate HTTP caching. Browser-managed caches are best-effort and may be evicted, so the app must always be able to fetch the immutable asset again. The manifest must be revalidated and identify the asset URL, schema version, byte length, and SHA-256 hash. A load, decode, integrity, or storage failure must show a retryable error rather than silently switching to approximate data.
+
+The production reader must avoid unnecessary copies: transfer the decoded `ArrayBuffer` into the calculation worker and construct typed-array views over that buffer. The data pipeline and release build must verify the deployed content encoding, MIME type, manifest/hash agreement, and immutable cache headers. The raw and compressed candidates both remain below Cloudflare's per-file limit; the exact transport encoding is a build/deployment concern, not a reason to introduce date chunks.
 
 ### Browser support
 
@@ -380,11 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 0 — Scientific and data feasibility gate, not started
-- Last completed checkpoint: Draft 1.0 closes the preliminary product decision gate and approves the worker/client-cache architecture
-- Last known good commit: None recorded
-- Active blockers: None; the single-asset versus coarse-range packaging choice is an expected Phase 0 measurement outcome
-- Next resume step: Start Phase 0, Task 1 — record exact DE442 source kernels, coverage, bodies, frame, time scale, hashes, and licensing metadata
+- Current phase: Phase 1 — Task 4 fixture result and orbit-view refinement
+- Last completed checkpoint: Phase 1 Task 3 implements semantic route/date/settings controls, native searchable body inputs, labeled map selection, synchronized month inputs, URL replacement, persistent dark/light themes, and responsive layouts; 7 Chromium browser flows pass and an app-browser inspection reports no console warnings or errors
+- Last known good commit: `36eb134`
+- Active blockers: None for Phase 1. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
+- Last verified commands: `npm test -- --run` passes 15 tests, `npm run typecheck` passes, `npm run build` passes, and `npm run test:browser -- --project=chromium` passes 7 flows on 2026-08-08
+- Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
+- Next resume step: Phase 1, Task 4 — replace the engine-not-connected placeholder with a clearly marked deterministic fixture result and refine the labeled orbit-view placeholder against `docs/ui/ui-mockup-v2.png`
 
 ## Phase Map
 
@@ -413,15 +450,15 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Inventory exact DE442 target IDs, barycenters, `GM` values, full official coverage, source hashes, and license/provenance for every endpoint.
-- [ ] Task 2: Produce the smallest deterministic full-coverage browser subset and measure compressed bytes, decoded memory, parse time, and random-access cost.
-- [ ] Task 3: Generate and independently verify representative inner-, outer-, Pluto-, Hohmann-opportunity-, plane-change-, primary/low-delta-v-, 720-day-boundary-, coverage-boundary-, and no-solution cases.
-- [ ] Task 4: Benchmark fixed-date, low-delta-v, and manual 365-day best-day searches in a Web Worker on representative Chromium, Firefox, and WebKit environments.
-- [ ] Task 5: Decide one full immutable asset versus coarse chunks from measured size/performance, then update the specification and write the full implementation plan.
+- [x] Task 1: Inventory exact DE442 target IDs, barycenters, `GM` values, full official coverage, source hashes, and license/provenance for every endpoint. Evidence: `docs/feasibility/phase-0-source-inventory.md` and `tools/feasibility/source-manifest.json`.
+- [x] Task 2: Produce a compact deterministic full-coverage browser subset and measure compressed bytes, decoded memory, parse time, and random-access cost. Evidence: `docs/feasibility/phase-0-browser-data-spike.md`.
+- [x] Task 3: Generate and independently verify representative inner-, outer-, Pluto-, Hohmann-opportunity-, plane-change-, primary/low-delta-v-, 720-day-boundary-, coverage-boundary-, and no-solution cases. Evidence: `docs/feasibility/phase-0-transfer-reference-spike.md` and five versioned files under `tests/fixtures/`.
+- [x] Task 4: Benchmark fixed-date, low-delta-v, and manual 365-day best-day searches in a Web Worker. Chromium passes; Firefox/Gecko and Safari/WebKit are explicitly not tested by project decision and remain pre-release risks. Evidence: `docs/feasibility/phase-0-browser-worker-benchmark.md`.
+- [x] Task 5: Select one full immutable asset from measured size/performance, update the specification, and finalize this full phased implementation plan. Evidence: `docs/feasibility/phase-0-final-decision.md`.
 
 **Acceptance gate:** Exact sources, full DE442 coverage, and barycenter semantics are proven; reference transfer and Hohmann-opportunity calculations meet approved tolerances; data fits the selected Cloudflare/browser strategy; searches remain responsive through worker progress/cancellation; no unresolved calculation term remains.
 
-**Checkpoint:** Commit suggestion `docs: validate delta-v feasibility`. Record commands, source hashes, artifact sizes, worst-case errors, browser timings, failed cases, selected cache strategy, and `Next resume step: write the full implementation plan`.
+**Checkpoint:** Commit suggestion `docs: validate delta-v feasibility`. Record commands, source hashes, artifact sizes, worst-case errors, browser timings, failed cases, selected cache strategy, and `Next resume step: Phase 1, Task 1`.
 
 ### Phase 1 — Testable product shell
 
@@ -435,9 +472,9 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Initialize the minimal TypeScript/Vite project and pin Node/package-manager versions. Run `npm test -- --run` and confirm the intentionally empty baseline succeeds.
-- [ ] Task 2: Write failing default-state and URL-state tests for canonical round trips, omitted/default values, invalid values, unknown keys, model version, maximum duration, plane change, low-delta-v, and precision. Verify that best-day progress/results are excluded from URL state. Implement the centralized defaults and URL state; rerun focused tests and expect all cases to pass.
-- [ ] Task 3: Write failing browser tests for dark first-visit default, persisted light-theme selection without URL mutation, keyboard route selection, map-based destination selection, active endpoint replacement, Pluto selection, swapping, synchronized month slider/dropdown input, date validation, optional day, details disclosure, narrow layout, and URL replacement. Implement semantic controls and responsive CSS until tests pass.
+- [x] Task 1: Initialize the minimal TypeScript/Vite project and pin Node/package-manager versions. `npm test -- --run`, `npm run typecheck`, and `npm run build` pass with the intentionally empty baseline on Node 24.13.1 and npm 11.9.0.
+- [x] Task 2: Write failing default-state and URL-state tests for canonical round trips, omitted/default values, invalid values, unknown keys, model version, maximum duration, plane change, low-delta-v, and precision. Verify that best-day progress/results are excluded from URL state. The 13 focused tests and strict typecheck pass.
+- [x] Task 3: Write failing browser tests for dark first-visit default, persisted light-theme selection without URL mutation, keyboard route selection, map-based destination selection, active endpoint replacement, Pluto selection, swapping, synchronized month slider/dropdown input, date validation, optional day, details disclosure, narrow layout, and URL replacement. Seven Chromium flows pass; Firefox/Gecko and Safari/WebKit remain explicitly not tested.
 - [ ] Task 4: Add a clearly marked fixture result card and interactive labeled orbit-view placeholder matching `docs/ui/ui-mockup-v2.png`; add screenshot baselines only after behavior tests are stable.
 - [ ] Task 5: Run `npm test -- --run`, `npm run typecheck`, `npm run build`, and `npm run test:browser`. Expected: all pass; `dist/` is generated and untracked.
 
@@ -458,7 +495,7 @@ The framework choice is provisional until the first implementation phase confirm
 **Tasks:**
 
 - [ ] Task 1: Pin source kernels/constants by URL, version, license/provenance, and SHA-256. Add a build manifest before downloading or generating artifacts.
-- [ ] Task 2: Write failing manifest/schema and known-epoch reader tests. Include UTC/TDB conversion fixtures at leap-day and range boundaries.
+- [ ] Task 2: Write failing manifest/schema and known-epoch reader tests. Include proleptic-Gregorian-to-TDB fixtures at leap-day and range boundaries.
 - [ ] Task 3: Implement deterministic extraction/chunking. Generate artifacts twice and assert identical hashes.
 - [ ] Task 4: Compare boundary and randomized epochs against SPICE source values; emit a machine-readable and human-readable residual report.
 - [ ] Task 5: Run `npm run data:verify`, unit tests, typecheck, and build. Assert coverage, every residual gate, manifest integrity, and each static file below 25 MiB.
@@ -480,7 +517,7 @@ The framework choice is provisional until the first implementation phase confirm
 **Tasks:**
 
 - [ ] Task 1: Add failing unit tests for vector/unit primitives, Stumpff functions or chosen equivalent, 100,000 km reference-orbit conversion, best-case versus plane-change-inclusive burns, and typed failures.
-- [ ] Task 2: Add independent Lambert and Hohmann-opportunity fixtures including near-collinear geometry, short/long branches, inward/outward routes, synodic wrap, coverage exhaustion, and long transfers. Implement the solvers until focused tests pass.
+- [ ] Task 2: Add independent Lambert and Hohmann-opportunity fixtures including near-collinear geometry, naturally occurring short/long prograde transfer angles, inward/outward routes, synodic wrap, coverage exhaustion, and long transfers. Implement the solvers until focused tests pass.
 - [ ] Task 3: Add failing search tests for fixed-day, exactly 365 best-day candidates, DE442 boundary shortening, low-delta-v comparison, 720-day/default and custom duration limits, deterministic tie-breaking, worker progress/cancellation, and arrival-coverage rejection. Implement the approved searches and bounded refinement.
 - [ ] Task 4: Generate at least 30 end-to-end fixtures independently from production TypeScript; record tool/kernel versions and hashes.
 - [ ] Task 5: Run unit/property/reference suites repeatedly with fixed seeds; benchmark representative mobile-class execution budgets.
@@ -602,3 +639,6 @@ The framework choice is provisional until the first implementation phase confirm
 - [x] The 100,000 km endpoint-orbit value defined as barycentric orbital radius, not altitude.
 - [x] Two-decimal standard display, four-decimal **More digits** display, and numerical validation gates approved.
 - [x] Draft 1.0 closes the pre-implementation decision gate before Phase 0 begins.
+- [x] Phase 0 closes with Chromium passed, Firefox/Gecko and Safari/WebKit explicitly not tested, and their compatibility retained as a pre-release risk.
+- [x] One full immutable ephemeris asset plus a small revalidated manifest selected for v1; coarse date chunks rejected.
+- [x] Draft 2.0 finalizes the full phased implementation plan and advances the resume point to Phase 1, Task 1.

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase-0-no-valid-transfer-references",
+  "generatedOn": "2026-08-08",
+  "provenance": {
+    "kernelSha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+    "lskSha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "generatorSha256": "b098e44794708cd54975d74071ea43908dcb23a6fb666f675c252c189c94f86c",
+    "packages": {
+      "lamberthub": "1.0.0",
+      "numpy": "2.4.6",
+      "spiceypy": "7.0.0"
+    }
+  },
+  "summary": {
+    "caseCount": 2,
+    "reasons": [
+      "solar-intersection",
+      "arrival-coverage-exhausted"
+    ]
+  },
+  "cases": [
+    {
+      "id": "all-candidates-fail-solar-clearance",
+      "status": "no-valid-transfer",
+      "reason": "solar-intersection",
+      "departureBody": "saturn",
+      "arrivalBody": "earth",
+      "departureDateTdb": "2079-01-15",
+      "configuredMaximumDays": 1,
+      "candidateDurationDays": [
+        1
+      ],
+      "rejectedCandidate": {
+        "minimumTransferArcRadiusKm": 40585.95046997749,
+        "solarClearanceThresholdKm": 695700.0,
+        "departureTransferVelocityKmS": [
+          -7720.948221912509,
+          15994.64461851651,
+          6941.838163220578
+        ],
+        "arrivalTransferVelocityKmS": [
+          -8030.388794851073,
+          15869.842929134968,
+          6877.018474594607
+        ],
+        "independentSolverAgreementKmS": {
+          "departure": 8.335656630071462e-12,
+          "arrival": 5.8036880122176867e-11
+        }
+      }
+    },
+    {
+      "id": "arrival-coverage-exhausted",
+      "status": "no-valid-transfer",
+      "reason": "arrival-coverage-exhausted",
+      "departureBody": "earth",
+      "arrivalBody": "mars",
+      "departureDateTdb": "2650-01-25",
+      "departureEtSeconds": 20514081600.0,
+      "configuredMaximumDays": 720,
+      "effectiveMaximumDays": 0.0,
+      "minimumSupportedDurationDays": 1,
+      "candidateDurationDays": []
+    }
+  ]
+}
