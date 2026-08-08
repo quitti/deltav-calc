@@ -1,0 +1,150 @@
+{
+  "asset": {
+    "bytes": 12584088,
+    "payloadSha256": "49c9d7d1bc06236c20b0746894639ee3bc77e29a32779dbb8dc5de635074d189",
+    "sha256": "08c49dc10bab022af2a22f8651d2d5dba292f3cd4deb79f2b8fd468cb7c76e94",
+    "url": "/ephemeris/de442-browser-v1.08c49dc10bab022af2a22f8651d2d5dba292f3cd4deb79f2b8fd468cb7c76e94.bin"
+  },
+  "bodies": [
+    {
+      "degree": 14,
+      "gmKm3S2": 22031.868551,
+      "id": "mercury",
+      "leadingCount": 226008,
+      "leadingOffsetBytes": 0,
+      "remainingCount": 904032,
+      "remainingOffsetBytes": 1808064,
+      "segmentCount": 25112,
+      "segmentSpanSeconds": 1382400.0,
+      "targetId": 1
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 324858.592,
+      "id": "venus",
+      "leadingCount": 56502,
+      "leadingOffsetBytes": 5424192,
+      "remainingCount": 188340,
+      "remainingOffsetBytes": 5876208,
+      "segmentCount": 6278,
+      "segmentSpanSeconds": 5529600.0,
+      "targetId": 2
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 403503.235648,
+      "id": "earth",
+      "leadingCount": 113004,
+      "leadingOffsetBytes": 6629568,
+      "remainingCount": 376680,
+      "remainingOffsetBytes": 7533600,
+      "segmentCount": 12556,
+      "segmentSpanSeconds": 2764800.0,
+      "targetId": 3
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 42828.375816,
+      "id": "mars",
+      "leadingCount": 56502,
+      "leadingOffsetBytes": 9040320,
+      "remainingCount": 188340,
+      "remainingOffsetBytes": 9492336,
+      "segmentCount": 6278,
+      "segmentSpanSeconds": 5529600.0,
+      "targetId": 4
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 126712764.1,
+      "id": "jupiter",
+      "leadingCount": 28251,
+      "leadingOffsetBytes": 10245696,
+      "remainingCount": 94170,
+      "remainingOffsetBytes": 10471704,
+      "segmentCount": 3139,
+      "segmentSpanSeconds": 11059200.0,
+      "targetId": 5
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 37940584.8418,
+      "id": "saturn",
+      "leadingCount": 14130,
+      "leadingOffsetBytes": 10848384,
+      "remainingCount": 47100,
+      "remainingOffsetBytes": 10961424,
+      "segmentCount": 1570,
+      "segmentSpanSeconds": 22111355.923566878,
+      "targetId": 6
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 5794556.4,
+      "id": "uranus",
+      "leadingCount": 3537,
+      "leadingOffsetBytes": 11149824,
+      "remainingCount": 11790,
+      "remainingOffsetBytes": 11178120,
+      "segmentCount": 393,
+      "segmentSpanSeconds": 88332897.70992367,
+      "targetId": 7
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 6836527.10058,
+      "id": "neptune",
+      "leadingCount": 3537,
+      "leadingOffsetBytes": 11225280,
+      "remainingCount": 11790,
+      "remainingOffsetBytes": 11253576,
+      "segmentCount": 393,
+      "segmentSpanSeconds": 88332897.70992367,
+      "targetId": 8
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 975.5,
+      "id": "pluto",
+      "leadingCount": 3537,
+      "leadingOffsetBytes": 11300736,
+      "remainingCount": 11790,
+      "remainingOffsetBytes": 11329032,
+      "segmentCount": 393,
+      "segmentSpanSeconds": 88332897.70992367,
+      "targetId": 9
+    },
+    {
+      "degree": 12,
+      "gmKm3S2": 132712440041.25331,
+      "id": "sun",
+      "leadingCount": 56502,
+      "leadingOffsetBytes": 11376192,
+      "remainingCount": 188340,
+      "remainingOffsetBytes": 11828208,
+      "segmentCount": 6278,
+      "segmentSpanSeconds": 5529600.0,
+      "targetId": 10
+    }
+  ],
+  "coverage": {
+    "endCalendarTdb": "2650-01-25T00:00:00 TDB",
+    "endEtSeconds": 20514081600,
+    "startCalendarTdb": "1549-12-31T00:00:00 TDB",
+    "startEtSeconds": -14200747200
+  },
+  "datasetId": "de442-browser-v1",
+  "format": "deltav-chebyshev-position-v1",
+  "frame": {
+    "center": "SOLAR SYSTEM BARYCENTER",
+    "name": "J2000",
+    "positionUnit": "km",
+    "timeScale": "TDB",
+    "velocityUnit": "km/s"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "name": "de442.bsp",
+    "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388"
+  }
+}

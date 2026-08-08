@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "datasetId": "de442-browser-v1",
   "producer": "Delta-v Calculator project",
-  "status": "pinned-inputs-no-production-output-generated",
+  "status": "production-output-generated-and-validated",
   "sources": [
     {
       "name": "de442.bsp",

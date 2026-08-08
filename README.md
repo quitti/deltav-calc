@@ -20,7 +20,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phase 0 feasibility and the Phase 1 interactive shell are complete: the project now has shareable state, endpoint/date controls, labeled orbit-view selection, persistent dark/light themes, an explicitly static Earth-to-Mars fixture preview, and validated responsive behavior. Phase 2 ephemeris-data implementation is next. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The fixture is not calculated from the controls; there is no working calculator or verified deployment yet.
+The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–2 are complete: the project now has the accessible interactive shell and a reproducible, browser-readable DE442 subset covering every supported endpoint across the full source range. Transfer calculations are the next implementation phase. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The visible Earth-to-Mars result is still a clearly marked static fixture; there is no working calculator or verified deployment yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -28,6 +28,7 @@ The preliminary product decisions, UI direction, scientific model, and phased im
 - [Phase 0 transfer-reference spike](docs/feasibility/phase-0-transfer-reference-spike.md)
 - [Phase 0 browser-worker benchmark](docs/feasibility/phase-0-browser-worker-benchmark.md)
 - [Phase 0 final decision](docs/feasibility/phase-0-final-decision.md)
+- [DE442 browser-asset residual report](docs/data/de442-browser-v1-residuals.md)
 - [Current UI mockup](docs/ui/ui-mockup-v2.png)
 
 ## Data and licensing
@@ -44,7 +45,7 @@ The current licensing plan follows these published NAIF rules:
 - Redistribution of the unmodified SPICE Toolkit as a mirror is restricted; bundling relevant Toolkit components in a customer-built tool is covered separately by the NAIF rules.
 - NASA/JPL/NAIF acknowledgement is encouraged, and their software and related material are supplied without warranty.
 
-Before the first data-bearing release, add `THIRD_PARTY_NOTICES.md` containing the exact kernel and constants filenames, download URLs, versions, SHA-256 hashes, transformations, output filenames, acknowledgements, and applicable disclaimers. Generated-data manifests must carry the same provenance. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
+The data-bearing repository includes [third-party notices](THIRD_PARTY_NOTICES.md) with exact input filenames, download URLs, hashes, transformations, output details, acknowledgements, and disclaimers. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
 
 Phase 0 reference-generation tools currently use, but do not copy into the deployed calculator, LambertHub 1.0.0 (Apache-2.0), SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). Their versions and generator/source hashes are embedded in the checked-in fixtures. A release dependency review must cover production packages separately.
 
@@ -61,7 +62,7 @@ The disposable browser benchmark contains an attributed JavaScript adaptation of
 - [SpiceyPy 7.0.0 package metadata and MIT license](https://pypi.org/project/spiceypy/7.0.0/)
 - [NumPy 2.4.6 package metadata and license expression](https://pypi.org/project/numpy/2.4.6/)
 
-The production inputs and derived-output contract are pinned in [`tools/ephemeris/build-manifest.json`](tools/ephemeris/build-manifest.json). No production ephemeris asset has been generated or added yet. The build must verify every pinned hash and generate the detailed `THIRD_PARTY_NOTICES.md` entry before a data-bearing release rather than assuming these general notes cover every future dependency.
+The production inputs and derived-output contract are pinned in [`tools/ephemeris/build-manifest.json`](tools/ephemeris/build-manifest.json). The generated asset is content-addressed, verified by `npm run data:verify`, and accompanied by machine-readable and human-readable residual reports. Regeneration requires the pinned local source kernel and the Python scientific dependencies listed in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 This project is an educational estimation tool, not mission-planning software.
 

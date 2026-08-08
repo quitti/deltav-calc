@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 2.6 — Phase 2 in progress; production data inputs pinned
+Status: Draft 2.7 — Phase 2 complete; Phase 3 transfer engine next
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -415,13 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 2 — Task 2 manifest/schema and known-epoch reader tests
-- Last completed checkpoint: Phase 2 Task 1 pins three source artifacts and hashes, targets 1–10, DE442 system `GM` values, exact coverage, coefficient layout, validation gates/seed, provenance rules, and content-hashed output paths in `tools/ephemeris/build-manifest.json`; no production data was downloaded or generated
-- Last known good commit: `ea1efe5`
-- Active blockers: None for Phase 1. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
-- Last verified commands: Phase 1's full local suite passes; the production build manifest parses and matches all Phase 0 source byte counts and SHA-256 hashes on 2026-08-08
+- Current phase: Phase 3 — Task 1 transfer primitives and typed failures
+- Last completed checkpoint: Phase 2 generated the complete deterministic DE442 browser subset twice with identical hashes, validated it against SPICE, and added the runtime reader, provenance, residual reports, and independent repository verifier
+- Last known good commit: `1c80005` (Phase 1 boundary; Phase 2 commit pending)
+- Active blockers: None. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
+- Last verified commands: `npm run data:verify`, 27 unit tests, strict typecheck, and the production Vite build pass on 2026-08-08; generated asset SHA-256 is `08c49dc10bab022af2a22f8651d2d5dba292f3cd4deb79f2b8fd468cb7c76e94`
 - Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
-- Next resume step: Phase 2, Task 2 — write failing TypeScript manifest/schema, exact-boundary, leap-day, calendar-to-TDB, and known-epoch reader tests before implementing the production reader
+- Next resume step: Phase 3, Task 1 — write failing vector/unit, endpoint-orbit, plane-mode, and typed-failure tests before promoting the validated transfer engine
 
 ## Phase Map
 
@@ -495,10 +495,10 @@ The framework choice is provisional until the first implementation phase confirm
 **Tasks:**
 
 - [x] Task 1: Pin source kernels/constants by URL, version, license/provenance, and SHA-256. `tools/ephemeris/build-manifest.json` records the verified inputs and complete derived-output contract before any production artifact is generated.
-- [ ] Task 2: Write failing manifest/schema and known-epoch reader tests. Include proleptic-Gregorian-to-TDB fixtures at leap-day and range boundaries.
-- [ ] Task 3: Implement deterministic extraction/chunking. Generate artifacts twice and assert identical hashes.
-- [ ] Task 4: Compare boundary and randomized epochs against SPICE source values; emit a machine-readable and human-readable residual report.
-- [ ] Task 5: Run `npm run data:verify`, unit tests, typecheck, and build. Assert coverage, every residual gate, manifest integrity, and each static file below 25 MiB.
+- [x] Task 2: Added manifest/schema, synthetic known-state reader, exact-boundary, leap-day, and proleptic-Gregorian-to-TDB tests. The reader returns typed heliocentric J2000 position/velocity states and typed format/range failures.
+- [x] Task 3: Implemented pinned deterministic extraction and generated the full asset twice with byte-identical asset and payload hashes. The published content-addressed asset is 12,584,088 bytes with SHA-256 `08c49dc10bab022af2a22f8651d2d5dba292f3cd4deb79f2b8fd468cb7c76e94`.
+- [x] Task 4: Compared every segment plus 5,000 fixed-seed randomized heliocentric epochs per endpoint and both coverage boundaries against direct SPICE states. Machine and human residual reports record a 0.152287618 km worst position error and 0.000000521203 km/s worst velocity error, both within gate.
+- [x] Task 5: `npm run data:verify`, 27 unit tests, strict typecheck, and production build pass. Verification asserts exact coverage, all ten data bodies including the Sun, file/payload hashes, binary layout, residual gates, and the 25 MiB static-file ceiling.
 
 **Acceptance gate:** All supported bodies cover every possible departure and arrival epoch; residuals meet the approved budget; hashes and provenance are recorded; offline reads return typed state vectors.
 
