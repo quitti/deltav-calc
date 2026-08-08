@@ -2,7 +2,7 @@
 
 Delta-v Calculator is a browser-based educational tool for exploring estimated transfers between Solar System bodies. It is simple to use, keeps shareable calculation state in the URL, and builds to static assets for Cloudflare Workers.
 
-The initial version is planned to include:
+The current local release candidate includes:
 
 - Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto;
 - year, synchronized month slider/dropdown, and optional day selection;
@@ -10,6 +10,8 @@ The initial version is planned to include:
 - visible delta-v, transfer duration, arrival date, and calculation details;
 - the next idealized Hohmann transfer opportunity for the selected route;
 - a manually initiated search for the best departure day across exactly 365 candidate dates;
+- an optional low-delta-v transfer search with a configurable maximum duration of 720 days by default;
+- selectable conservative plane-change and optimistic best-case alignment assumptions;
 - a date-faithful Solar System view using JPL ephemeris positions, with distances transformed for readability;
 - a dark theme by default with an optional light theme; and
 - shareable calculation state in the page URL.
@@ -20,7 +22,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-Phases 0–5 are complete locally. The release candidate combines the accessible URL-backed interface, reproducible browser-readable DE442 data, validated transfer engine, Web Worker calculations, manual best-day search, Hohmann opportunity, calculation details, a date-faithful labeled Solar System view, and Cloudflare static-asset hardening. Chromium passes the current automated browser and local Worker suites. Firefox/Gecko and Safari/WebKit were not tested and remain explicit compatibility risks. There is no remote deployment or remote verification yet.
+Phases 0–5 are complete locally. The release candidate combines the accessible URL-backed interface, reproducible browser-readable DE442 data, validated transfer engine, Web Worker calculations, manual best-day search, Hohmann opportunity, calculation details, a date-faithful labeled Solar System view, and Cloudflare static-asset hardening. The verified checkpoint passes 119 unit/reference tests and 23 Chromium browser flows against a local Wrangler origin. Firefox/Gecko and Safari/WebKit were not tested and remain explicit compatibility risks. There is no remote deployment or remote verification yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -32,14 +34,17 @@ Phases 0–5 are complete locally. The release candidate combines the accessible
 - [Phase 3 transfer-engine validation](docs/validation/phase-3-transfer-engine.md)
 - [Phase 4 calculation-experience validation](docs/validation/phase-4-calculation-experience.md)
 - [Phase 5 release-candidate checklist](docs/validation/phase-5-release-candidate.md)
-- [Current UI mockup](docs/ui/ui-mockup-v2.png)
+- [Original UI mockup used as a design reference](docs/ui/ui-mockup-v2.png)
+- [Validated calculated-result screenshot](tests/browser/app-shell.spec.ts-snapshots/calculated-result-dark-chromium-win32.png)
+- [Validated Solar System view screenshot](tests/browser/app-shell.spec.ts-snapshots/ephemeris-orbit-view-dark-chromium-win32.png)
 
 ## Local development and release checks
 
-Use the pinned Node.js and npm versions from `package.json`:
+Use Node.js 24.13.1 and npm 11.9.0, as pinned in `package.json`, then install the Chromium test browser:
 
 ```powershell
-npm install
+npm ci
+npx playwright install chromium
 npm run dev
 ```
 
@@ -93,9 +98,9 @@ The builder performs two independent deterministic builds, validates residual li
 
 The project's original source code and project-authored documentation are licensed under the [MIT License](LICENSE).
 
-The MIT License does **not** relicense NASA/JPL/NAIF ephemeris kernels, SPICE components, planetary constants, or other third-party material. Those inputs remain subject to their source terms. Generated ephemeris chunks will be identified as derived data and will retain machine-readable provenance rather than being presented as original MIT-licensed data.
+The MIT License does **not** relicense NASA/JPL/NAIF ephemeris kernels, SPICE components, planetary constants, or other third-party material. Those inputs remain subject to their source terms. The generated ephemeris asset is identified as derived data and retains machine-readable provenance rather than being presented as original MIT-licensed data.
 
-The current licensing plan follows these published NAIF rules:
+The current data distribution follows these published NAIF rules:
 
 - SPICE kernels on the NAIF server may be downloaded and used by anyone.
 - Commercial use of SPICE components is allowed without licensing fees.
@@ -105,7 +110,7 @@ The current licensing plan follows these published NAIF rules:
 
 The data-bearing repository includes [third-party notices](THIRD_PARTY_NOTICES.md) with exact input filenames, download URLs, hashes, transformations, output details, acknowledgements, and disclaimers. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
 
-Phase 0 reference-generation tools use, but do not copy into the deployed calculator, LambertHub 1.0.0, SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). LambertHub 1.0.0 has conflicting published metadata: its package classifier says Apache, while its bundled license and README badge say GPL-3.0, so this project conservatively treats the development dependency as GPL-3.0. Their versions and generator/source hashes are embedded in the checked-in fixtures. A release dependency review must cover production packages separately.
+Phase 0 reference-generation tools use, but do not copy into the browser calculator, LambertHub 1.0.0, SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). LambertHub 1.0.0 has conflicting published metadata: its package classifier says Apache, while its bundled license and README badge say GPL-3.0, so this project conservatively treats the development dependency as GPL-3.0. Their versions and generator/source hashes are embedded in the checked-in fixtures. The npm packages are pinned development, build, and test tooling rather than browser runtime dependencies; dependency licensing and security should be rechecked before each public release.
 
 The production and disposable-browser Izzo ports are based directly on poliastro 0.17.0's MIT-licensed implementation. Exact archive/source hashes and the required copyright/license notice are recorded in `THIRD_PARTY_NOTICES.md`; no LambertHub code is deployed in the browser.
 
@@ -116,7 +121,7 @@ The production and disposable-browser Izzo ports are based directly on poliastro
 - [NAIF SPK required reading](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html)
 - [JPL DE442 technical comments and coverage](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442_tech-comments.txt)
 - [JPL DE440 and DE441 planetary and lunar ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html)
-- [LambertHub 1.0.0 package metadata and Apache license](https://pypi.org/project/lamberthub/1.0.0/)
+- [LambertHub 1.0.0 package metadata with conflicting license signals](https://pypi.org/project/lamberthub/1.0.0/)
 - [SpiceyPy 7.0.0 package metadata and MIT license](https://pypi.org/project/spiceypy/7.0.0/)
 - [NumPy 2.4.6 package metadata and license expression](https://pypi.org/project/numpy/2.4.6/)
 
