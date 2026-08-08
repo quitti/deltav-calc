@@ -20,6 +20,24 @@ These packages are used to generate or independently validate data and reference
 
 - SpiceyPy 7.0.0, MIT License: <https://pypi.org/project/spiceypy/7.0.0/>.
 - NumPy 2.4.6, BSD-led multi-license expression: <https://pypi.org/project/numpy/2.4.6/>.
-- LambertHub 1.0.0, Apache License 2.0: <https://pypi.org/project/lamberthub/1.0.0/>.
+- LambertHub 1.0.0 is used only by independent Python reference generators. Its distribution metadata is contradictory: the package classifier says Apache Software License, while the bundled `LICENSE` and README badge identify GNU GPL v3. This project conservatively treats that development dependency as GPL-3.0 and does not copy or deploy it: <https://pypi.org/project/lamberthub/1.0.0/>.
 
-The Phase 0 disposable browser benchmark contains an attributed JavaScript adaptation of LambertHub's Izzo implementation, which credits the poliastro team. If that code is promoted into the production browser application, its exact upstream revision and full applicable notices must be recorded here before release.
+## poliastro Izzo implementation
+
+`src/orbital/lambert.ts` and the Phase 0 disposable browser benchmark contain a TypeScript/JavaScript port of the zero-revolution portion of poliastro 0.17.0's Izzo implementation and its hypergeometric helper:
+
+- Official release archive: <https://github.com/poliastro/poliastro/archive/refs/tags/v0.17.0.zip>, SHA-256 `18e52604b092a1d0e93ff2d2e368d719ca54cd7b4299d232a59dcc81c90fd8b8`.
+- `src/poliastro/core/iod.py`, SHA-256 `433bb5196490cd336888d8492d513884553ff33e8d79a3a3af5d433a14f665d2`.
+- `src/poliastro/_math/special.py`, SHA-256 `11dbef7a3f70d7d96738fbe302c832402f967310416843e1b8c533ef18dd6148`.
+
+The port removes Python, NumPy, Numba, unit-wrapper, and multi-revolution code; uses the project's typed vector primitives and failures; and retains only the approved zero-revolution prograde branch. It was modified for this project in 2026.
+
+> The MIT License (MIT)
+>
+> Copyright (c) 2012-2021 Juan Luis Cano Rodríguez and the poliastro development team
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

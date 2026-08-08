@@ -1,0 +1,5 @@
+export const SUN_GM_KM3_S2 = 132712440041.25331;
+export const REFERENCE_ORBIT_RADIUS_KM = 100000;
+export const NOMINAL_SOLAR_RADIUS_KM = 695700;
+export const SECONDS_PER_DAY = 86400;
+export const TRANSFER_MODEL_VERSION = "lambert-bary100k-v1";

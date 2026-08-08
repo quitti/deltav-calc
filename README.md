@@ -20,7 +20,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–2 are complete: the project now has the accessible interactive shell and a reproducible, browser-readable DE442 subset covering every supported endpoint across the full source range. Transfer calculations are the next implementation phase. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The visible Earth-to-Mars result is still a clearly marked static fixture; there is no working calculator or verified deployment yet.
+The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–3 are complete: the project now has the accessible interactive shell, a reproducible browser-readable DE442 subset, and a validated transfer engine matching independent fixed, optimized-duration, best-day, and Hohmann-opportunity references. Product integration is next. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The visible Earth-to-Mars result is still a clearly marked static fixture until Phase 4 connects the worker; there is no verified deployment yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -29,6 +29,7 @@ The preliminary product decisions, UI direction, scientific model, and phased im
 - [Phase 0 browser-worker benchmark](docs/feasibility/phase-0-browser-worker-benchmark.md)
 - [Phase 0 final decision](docs/feasibility/phase-0-final-decision.md)
 - [DE442 browser-asset residual report](docs/data/de442-browser-v1-residuals.md)
+- [Phase 3 transfer-engine validation](docs/validation/phase-3-transfer-engine.md)
 - [Current UI mockup](docs/ui/ui-mockup-v2.png)
 
 ## Data and licensing
@@ -47,9 +48,9 @@ The current licensing plan follows these published NAIF rules:
 
 The data-bearing repository includes [third-party notices](THIRD_PARTY_NOTICES.md) with exact input filenames, download URLs, hashes, transformations, output details, acknowledgements, and disclaimers. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
 
-Phase 0 reference-generation tools currently use, but do not copy into the deployed calculator, LambertHub 1.0.0 (Apache-2.0), SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). Their versions and generator/source hashes are embedded in the checked-in fixtures. A release dependency review must cover production packages separately.
+Phase 0 reference-generation tools use, but do not copy into the deployed calculator, LambertHub 1.0.0, SpiceyPy 7.0.0 (MIT), and NumPy 2.4.6 (multi-license expression led by BSD-3-Clause). LambertHub 1.0.0 has conflicting published metadata: its package classifier says Apache, while its bundled license and README badge say GPL-3.0, so this project conservatively treats the development dependency as GPL-3.0. Their versions and generator/source hashes are embedded in the checked-in fixtures. A release dependency review must cover production packages separately.
 
-The disposable browser benchmark contains an attributed JavaScript adaptation of LambertHub's Apache-2.0 Izzo implementation, which in turn credits the poliastro team. If that implementation graduates into production, its exact upstream commit, notices, and applicable license text must be added to `THIRD_PARTY_NOTICES.md` before release.
+The production and disposable-browser Izzo ports are based directly on poliastro 0.17.0's MIT-licensed implementation. Exact archive/source hashes and the required copyright/license notice are recorded in `THIRD_PARTY_NOTICES.md`; no LambertHub code is deployed in the browser.
 
 ### Data and policy sources
 

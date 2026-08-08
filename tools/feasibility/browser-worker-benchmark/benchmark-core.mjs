@@ -101,8 +101,8 @@ export function lambertVallado(r1, r2, tof, relativeTolerance = 1e-7) {
   };
 }
 
-// Zero-revolution subset of Izzo 2015, adapted for this feasibility benchmark
-// from LambertHub 1.0.0 (Apache-2.0), which credits the poliastro team.
+// Zero-revolution subset of Izzo 2015, ported from the MIT-licensed
+// poliastro 0.17.0 implementation. See THIRD_PARTY_NOTICES.md.
 function izzoY(x, ll) {
   return Math.sqrt(1 - ll ** 2 * (1 - x ** 2));
 }

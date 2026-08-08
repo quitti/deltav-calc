@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 2.7 — Phase 2 complete; Phase 3 transfer engine next
+Status: Draft 2.8 — Phase 3 complete; Phase 4 product integration next
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -415,13 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 3 — Task 1 transfer primitives and typed failures
-- Last completed checkpoint: Phase 2 generated the complete deterministic DE442 browser subset twice with identical hashes, validated it against SPICE, and added the runtime reader, provenance, residual reports, and independent repository verifier
-- Last known good commit: `1c80005` (Phase 1 boundary; Phase 2 commit pending)
+- Current phase: Phase 4 — Task 1 worker/data/result state integration
+- Last completed checkpoint: Phase 3 added the validated zero-revolution Izzo engine, endpoint burns and plane modes, solar clearance, duration/low-delta-v/best-day/Hohmann searches, deterministic tie rules, typed failures, and a cancellable worker protocol
+- Last known good commit: `56dbed6` (Phase 2 boundary; Phase 3 boundary is this checkpoint)
 - Active blockers: None. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
-- Last verified commands: `npm run data:verify`, 27 unit tests, strict typecheck, and the production Vite build pass on 2026-08-08; generated asset SHA-256 is `08c49dc10bab022af2a22f8651d2d5dba292f3cd4deb79f2b8fd468cb7c76e94`
+- Last verified commands: 114 tests passed three consecutive fixed-input runs before final boundary additions; Phase 3's final full suite, `npm run data:verify`, strict typecheck, and production build pass on 2026-08-08. See `docs/validation/phase-3-transfer-engine.md`.
 - Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
-- Next resume step: Phase 3, Task 1 — write failing vector/unit, endpoint-orbit, plane-mode, and typed-failure tests before promoting the validated transfer engine
+- Next resume step: Phase 4, Task 1 — replace the fixture state with explicit ephemeris loading, calculation, stale-result, progress, error, and cancellation state
 
 ## Phase Map
 
@@ -516,11 +516,11 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Add failing unit tests for vector/unit primitives, Stumpff functions or chosen equivalent, 100,000 km reference-orbit conversion, best-case versus plane-change-inclusive burns, and typed failures.
-- [ ] Task 2: Add independent Lambert and Hohmann-opportunity fixtures including near-collinear geometry, naturally occurring short/long prograde transfer angles, inward/outward routes, synodic wrap, coverage exhaustion, and long transfers. Implement the solvers until focused tests pass.
-- [ ] Task 3: Add failing search tests for fixed-day, exactly 365 best-day candidates, DE442 boundary shortening, low-delta-v comparison, 720-day/default and custom duration limits, deterministic tie-breaking, worker progress/cancellation, and arrival-coverage rejection. Implement the approved searches and bounded refinement.
-- [ ] Task 4: Generate at least 30 end-to-end fixtures independently from production TypeScript; record tool/kernel versions and hashes.
-- [ ] Task 5: Run unit/property/reference suites repeatedly with fixed seeds; benchmark representative mobile-class execution budgets.
+- [x] Task 1: Added vector/unit primitives, 100,000 km reference-orbit conversion, best-case versus plane-change-inclusive endpoint burns, solar-clearance evaluation, and typed failure tests.
+- [x] Task 2: The MIT-attributed production Izzo port matches 30 independent fixed fixtures across naturally occurring short/long prograde angles and long inner/outer/Pluto routes; nine independent Hohmann cases cover inward/outward, synodic wrap, and coverage exhaustion.
+- [x] Task 3: Added primary/expanded duration, exactly-365-date, shortened-boundary, 720-day/custom-limit, deterministic tie, progress/cancellation, and arrival-coverage tests. Six duration and two exhaustive best-day reference winners pass.
+- [x] Task 4: Retained the 30 independently generated direct-state fixtures plus versioned duration, best-day, Hohmann, and no-valid-transfer sets. Every file records generator/kernel/package provenance and hashes.
+- [x] Task 5: Repeated the full fixed-input suite three times, asserted identical repeated serialization, and retained the measured Chromium worker budgets: 7.4 ms primary, 282.6 ms extreme expanded, and 1,923.0 ms manual 365-day medians. Gecko and WebKit remain not tested.
 
 **Acceptance gate:** Every reference case meets the approved numerical tolerance; no non-finite result escapes; repeated inputs are bitwise/deterministically serialized; performance target is met or the plan records a concrete optimization blocker.
 
