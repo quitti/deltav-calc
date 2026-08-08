@@ -6,13 +6,22 @@ import {
   isCelestialBodyId,
   type CelestialBodyId,
 } from "./domain/bodies";
-import { REFERENCE_FIXTURE } from "./demo/reference-fixture";
+import { calendarDateFromEtSeconds, calendarDateTdbToEtSeconds } from "./domain/time";
 import type { CalculationState } from "./state/defaults";
 import { persistTheme, readStoredTheme, type Theme } from "./state/theme";
 import {
   parseCalculationState,
   serializeCalculationState,
 } from "./state/url-state";
+import { renderResultCard } from "./ui/result-card";
+import { renderCalculationDetails } from "./ui/details-panel";
+import { OrbitView } from "./ui/orbit-view";
+import type {
+  BestDayRequest,
+  CalculateRequest,
+  CalculationExperienceResult,
+  CalculationWorkerResponse,
+} from "./worker/protocol";
 
 const MONTH_NAMES = [
   "January",
@@ -52,6 +61,12 @@ const initial = parseCalculationState(window.location.search, sessionNow);
 let calculationState = initial.state;
 let activeEndpoint: "from" | "to" = "to";
 let theme: Theme = readStoredTheme(getStorage());
+let calculationWorker: Worker | null = null;
+let activeCalculationRequestId = "";
+let activeBestDayRequestId = "";
+let settledResult: CalculationExperienceResult | null = null;
+let calculationError = "";
+let requestSequence = 0;
 
 document.documentElement.dataset.theme = theme;
 
@@ -127,20 +142,7 @@ app.innerHTML = `
       </fieldset>
     </form>
 
-    <aside class="result-card" data-testid="result-card" aria-labelledby="result-title">
-      <p class="eyebrow">Static reference fixture</p>
-      <h2 id="result-title">Earth to Mars</h2>
-      <p class="placeholder-value" data-testid="fixture-value"></p>
-      <p class="fixture-warning"><strong>Preview only.</strong> Not calculated from the current controls.</p>
-      <p class="current-selection">Current selection: <strong id="current-selection"></strong></p>
-      <dl>
-        <div><dt>Departure</dt><dd>${REFERENCE_FIXTURE.departureDateTdb} TDB</dd></div>
-        <div><dt>Arrival</dt><dd>${REFERENCE_FIXTURE.arrivalDateTdb} TDB</dd></div>
-        <div><dt>Duration</dt><dd>${REFERENCE_FIXTURE.durationDays} days</dd></div>
-        <div><dt>Burns</dt><dd><span id="fixture-departure-burn"></span> + <span id="fixture-arrival-burn"></span> km/s</dd></div>
-      </dl>
-      <p class="fixture-source">Fixture <code>${REFERENCE_FIXTURE.id}</code> from the checked-in independent Phase 0 references.</p>
-    </aside>
+    <aside class="result-card" data-testid="result-card" aria-labelledby="result-title" aria-live="polite"></aside>
   </section>
 
   <section class="orbit-card" data-testid="solar-system-view" aria-labelledby="orbit-title">
@@ -149,7 +151,7 @@ app.innerHTML = `
         <p class="eyebrow">Interactive endpoint selection</p>
         <h2 id="orbit-title">Solar System</h2>
       </div>
-      <span class="scale-note">Illustrative positions · Not to scale</span>
+      <span class="scale-note">DE442 departure positions · Not to scale</span>
     </div>
     <p id="map-instruction">Selecting a body will replace the active <strong id="active-endpoint">To</strong> endpoint.</p>
     <div class="orbit-stage" data-testid="orbit-stage" aria-describedby="map-instruction">
@@ -159,15 +161,12 @@ app.innerHTML = `
       <span class="orbit-ring orbit-ring--4" aria-hidden="true"></span>
       <span class="orbit-ring orbit-ring--5" aria-hidden="true"></span>
       <span class="sun" role="img" aria-label="Sun"><span>Sun</span></span>
-      <svg class="route-overlay" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
-        <line data-testid="route-line" id="route-line" />
-      </svg>
       ${bodyButtons}
     </div>
     <div class="orbit-legend" aria-label="Endpoint legend">
       <span><i class="legend-key legend-key--from"></i> From</span>
       <span><i class="legend-key legend-key--to"></i> To</span>
-      <span>Positions are illustrative until the DE442 reader is connected.</span>
+      <span>Directions and radial ordering use the settled departure epoch.</span>
     </div>
   </section>
 
@@ -184,6 +183,7 @@ app.innerHTML = `
       </label>
     </div>
     <p class="details-note">Plane change is included by default. Turning it off shows an optimistic best-case alignment. More digits changes display formatting, not model accuracy.</p>
+    <div id="calculation-details" class="calculation-details"></div>
   </details>
 `;
 
@@ -217,11 +217,14 @@ const moreDigitsInput = requireElement<HTMLInputElement>("#more-digits");
 const planeChangeInput = requireElement<HTMLInputElement>("#plane-change");
 const lowDeltaVInput = requireElement<HTMLInputElement>("#low-delta-v");
 const activeEndpointLabel = requireElement<HTMLElement>("#active-endpoint");
-const fixtureValue = requireElement<HTMLElement>("[data-testid='fixture-value']");
-const fixtureDepartureBurn = requireElement<HTMLElement>("#fixture-departure-burn");
-const fixtureArrivalBurn = requireElement<HTMLElement>("#fixture-arrival-burn");
-const currentSelection = requireElement<HTMLElement>("#current-selection");
-const routeLine = requireElement<SVGLineElement>("#route-line");
+const resultCard = requireElement<HTMLElement>("[data-testid='result-card']");
+const calculationDetails = requireElement<HTMLElement>("#calculation-details");
+const bestDayButton = requireElement<HTMLButtonElement>("#best-day");
+const bestDayResult = document.createElement("div");
+bestDayResult.id = "best-day-result";
+bestDayResult.className = "best-day-result";
+bestDayButton.after(bestDayResult);
+const orbitView = new OrbitView(requireElement<HTMLElement>("[data-testid='orbit-stage']"));
 
 function setStatus(message: string): void {
   status.textContent = message;
@@ -251,21 +254,6 @@ function syncControls(): void {
   lightThemeInput.checked = theme === "light";
   activeEndpointLabel.textContent = activeEndpoint === "from" ? "From" : "To";
 
-  const digits = calculationState.precision === "extended" ? 4 : 2;
-  fixtureValue.textContent = `${REFERENCE_FIXTURE.totalDeltaVkmS.toFixed(digits)} km/s`;
-  fixtureDepartureBurn.textContent = REFERENCE_FIXTURE.departureBurnKmS.toFixed(
-    digits,
-  );
-  fixtureArrivalBurn.textContent = REFERENCE_FIXTURE.arrivalBurnKmS.toFixed(digits);
-  currentSelection.textContent = `${bodyLabel(calculationState.from)} to ${bodyLabel(calculationState.to)}`;
-
-  const fromCoordinates = BODY_COORDINATES[calculationState.from];
-  const toCoordinates = BODY_COORDINATES[calculationState.to];
-  routeLine.setAttribute("x1", String(fromCoordinates.x));
-  routeLine.setAttribute("y1", String(fromCoordinates.y));
-  routeLine.setAttribute("x2", String(toCoordinates.x));
-  routeLine.setAttribute("y2", String(toCoordinates.y));
-
   document.querySelectorAll<HTMLButtonElement>("[data-body]").forEach((button) => {
     const id = button.dataset.body;
     const isFrom = id === calculationState.from;
@@ -292,6 +280,121 @@ function commitCalculation(next: CalculationState): void {
   }
   writeCanonicalUrl();
   syncControls();
+  bestDayResult.replaceChildren();
+  startCalculation();
+}
+
+function nextRequestId(prefix: string): string {
+  requestSequence += 1;
+  return `${prefix}-${requestSequence}`;
+}
+
+function searchInput() {
+  return {
+    departureBody: calculationState.from,
+    arrivalBody: calculationState.to,
+    departureEtSeconds: calendarDateTdbToEtSeconds({
+      year: calculationState.year,
+      month: calculationState.month,
+      day: calculationState.day,
+    }),
+    configuredMaximumDays: calculationState.maxDays,
+    planeMode: calculationState.planeChange
+      ? "plane-change-inclusive" as const
+      : "best-case-alignment" as const,
+  };
+}
+
+function renderCalculationSurface(
+  phase: "loading" | "ready" | "error",
+  stale: boolean,
+): void {
+  renderResultCard(
+    resultCard,
+    calculationState,
+    settledResult,
+    phase,
+    stale,
+    calculationError,
+  );
+  renderCalculationDetails(calculationDetails, calculationState, settledResult);
+}
+
+function startCalculation(): void {
+  calculationWorker?.terminate();
+  calculationWorker = new Worker(
+    new URL("./worker/calculation-worker.ts", import.meta.url),
+    { type: "module" },
+  );
+  activeCalculationRequestId = nextRequestId("calculation");
+  activeBestDayRequestId = "";
+  calculationError = "";
+  bestDayButton.disabled = true;
+  renderCalculationSurface("loading", settledResult !== null);
+  setStatus(settledResult === null ? "Loading DE442 data and calculating transfer." : "Inputs changed. Recalculating transfer.");
+
+  calculationWorker.addEventListener("message", (event: MessageEvent<CalculationWorkerResponse>) => {
+    const response = event.data;
+    if (response.type === "loading") return;
+    if (response.type === "progress" && response.requestId === activeBestDayRequestId) {
+      setStatus(`Searching departure dates: ${response.completed} of ${response.total}.`);
+      bestDayButton.textContent = `Searching… ${response.completed}/${response.total}`;
+      return;
+    }
+    if (response.type === "calculation-result" && response.requestId === activeCalculationRequestId) {
+      settledResult = response.result;
+      calculationError = "";
+      renderCalculationSurface("ready", false);
+      orbitView.render(response.result, calculationState);
+      bestDayButton.disabled = false;
+      bestDayButton.textContent = "Find best day in next 365 days";
+      setStatus("Transfer calculation complete.");
+      return;
+    }
+    if (response.type === "best-day-result" && response.requestId === activeBestDayRequestId) {
+      bestDayButton.disabled = false;
+      bestDayButton.textContent = "Find best day in next 365 days";
+      const winner = response.result.winner;
+      if (winner === null) {
+        bestDayResult.textContent = "No valid departure was found in the covered candidate dates.";
+      } else {
+        const date = calendarDateFromEtSeconds(winner.departureEtSeconds);
+        bestDayResult.innerHTML = `
+          <p><strong>Best candidate:</strong> ${formatCalendarDate(date)}, ${winner.objectiveKmS.toFixed(calculationState.precision === "extended" ? 4 : 2)} km/s over ${winner.durationDays.toFixed(1)} days.</p>
+          <button class="secondary-button use-best-day" type="button" data-et="${winner.departureEtSeconds}">Use this date</button>
+        `;
+      }
+      setStatus(`Best-day search complete across ${response.result.candidateCount} candidate dates.`);
+      return;
+    }
+    if (response.type === "error") {
+      if (response.requestId === activeBestDayRequestId) {
+        bestDayButton.disabled = false;
+        bestDayButton.textContent = "Find best day in next 365 days";
+        bestDayResult.textContent = `Best-day search failed: ${response.message}`;
+      } else if (response.requestId === activeCalculationRequestId) {
+        calculationError = response.message;
+        renderCalculationSurface("error", settledResult !== null);
+      }
+      setStatus(`Calculation error: ${response.message}`);
+    }
+  });
+  calculationWorker.addEventListener("error", () => {
+    calculationError = "The calculation worker could not be loaded.";
+    renderCalculationSurface("error", settledResult !== null);
+    setStatus(calculationError);
+  });
+  const request: CalculateRequest = {
+    type: "calculate",
+    requestId: activeCalculationRequestId,
+    input: searchInput(),
+    includeLowDeltaV: calculationState.lowDeltaV,
+  };
+  calculationWorker.postMessage(request);
+}
+
+function formatCalendarDate(date: { year: number; month: number; day: number }): string {
+  return `${String(date.year).padStart(4, "0")}-${String(date.month).padStart(2, "0")}-${String(date.day).padStart(2, "0")} TDB`;
 }
 
 function bodyIdFromInput(value: string): CelestialBodyId | null {
@@ -393,15 +496,42 @@ lightThemeInput.addEventListener("change", () => {
   persistTheme(theme, getStorage());
   setStatus(`${theme === "light" ? "Light" : "Dark"} theme selected.`);
 });
-requireElement<HTMLButtonElement>("#best-day").addEventListener("click", () => {
-  setStatus("Best-day search will be connected with the calculation engine.");
+bestDayButton.addEventListener("click", () => {
+  if (calculationWorker === null || settledResult === null) return;
+  activeBestDayRequestId = nextRequestId("best-day");
+  bestDayButton.disabled = true;
+  bestDayButton.textContent = "Searching… 0/365";
+  bestDayResult.textContent = "Searching exactly 365 candidate dates when coverage permits.";
+  const request: BestDayRequest = {
+    type: "best-day",
+    requestId: activeBestDayRequestId,
+    input: searchInput(),
+  };
+  calculationWorker.postMessage(request);
+});
+bestDayResult.addEventListener("click", (event) => {
+  const button = (event.target as Element).closest<HTMLButtonElement>("[data-et]");
+  if (button === null) return;
+  const date = calendarDateFromEtSeconds(Number(button.dataset.et));
+  commitCalculation({
+    ...calculationState,
+    year: date.year,
+    month: date.month,
+    day: date.day,
+  });
+});
+resultCard.addEventListener("click", (event) => {
+  if ((event.target as Element).closest("[data-retry-calculation]") !== null) {
+    startCalculation();
+  }
 });
 requireElement<HTMLFormElement>("form").addEventListener("submit", (event) => {
   event.preventDefault();
 });
 
+writeCanonicalUrl();
+syncControls();
+startCalculation();
 if (initial.hadInvalidValues) {
   setStatus("Some shared settings were invalid and have been restored.");
 }
-writeCanonicalUrl();
-syncControls();

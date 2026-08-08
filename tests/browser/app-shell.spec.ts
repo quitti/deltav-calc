@@ -138,52 +138,50 @@ test("retains essential controls at 200 percent text scaling", async ({ page }) 
   expect(overflowingElements).toEqual([]);
 });
 
-test("labels the deterministic result fixture and formats it without implying a live calculation", async ({
+test("renders and formats a real deterministic calculation", async ({
   page,
 }) => {
+  await page.goto("/?from=earth&to=mars&year=2030&month=1&day=15&maxDays=720&model=lambert-bary100k-v1");
   const result = page.getByTestId("result-card");
 
-  await expect(result).toContainText("Static reference fixture");
+  await expect(result).toContainText("Calculated DE442 estimate", { timeout: 15_000 });
   await expect(result).toContainText("Earth to Mars");
   await expect(result).toContainText("2030-01-15");
   await expect(result).toContainText("2032-01-05");
-  await expect(result).toContainText("720 days");
-  await expect(result).toContainText("Not calculated from the current controls");
-  await expect(page.getByTestId("fixture-value")).toHaveText("16.62 km/s");
+  await expect(result).toContainText("720.0 days");
+  await expect(page.getByTestId("calculated-value")).toHaveText("16.62 km/s");
 
   await page.locator("summary", { hasText: "Settings and calculation details" }).click();
   await page.getByRole("checkbox", { name: "More digits" }).check();
-  await expect(page.getByTestId("fixture-value")).toHaveText("16.6164 km/s");
+  await expect(page.getByTestId("calculated-value")).toHaveText("16.6164 km/s", { timeout: 15_000 });
 });
 
-test("shows an explicitly illustrative orbit placeholder with an updating route line", async ({
+test("shows date-faithful DE442 anchors with a text equivalent", async ({
   page,
 }) => {
   const orbitStage = page.getByTestId("orbit-stage");
-  const routeLine = page.getByTestId("route-line");
 
   await expect(orbitStage).toBeVisible();
   await expect(page.getByRole("img", { name: "Sun" })).toBeVisible();
   await expect(page.getByTestId("solar-system-view")).toContainText(
-    "Illustrative positions",
+    "DE442 departure positions",
   );
   expect(await orbitStage.locator(".orbit-ring").count()).toBe(5);
-  expect(await routeLine.getAttribute("x2")).toBe("39");
-
-  await page.getByRole("combobox", { name: "To" }).focus();
-  await page.getByRole("button", { name: "Select Pluto" }).click();
-  expect(await routeLine.getAttribute("x2")).toBe("87");
+  await expect(page.getByTestId("orbit-text-summary")).toContainText("Earth", { timeout: 15_000 });
+  await expect(orbitStage.locator("canvas.transfer-canvas")).toBeVisible();
 });
 
 test("keeps the stable fixture and orbit panels visually reviewable", async ({
   page,
 }) => {
+  await page.goto("/?from=earth&to=mars&year=2030&month=1&day=15&maxDays=720&model=lambert-bary100k-v1");
+  await expect(page.getByTestId("result-card")).toContainText("Calculated DE442 estimate", { timeout: 15_000 });
   await expect(page.getByTestId("result-card")).toHaveScreenshot(
-    "fixture-result-dark.png",
+    "calculated-result-dark.png",
     { animations: "disabled" },
   );
   await expect(page.getByTestId("solar-system-view")).toHaveScreenshot(
-    "orbit-view-dark.png",
+    "ephemeris-orbit-view-dark.png",
     { animations: "disabled" },
   );
 });

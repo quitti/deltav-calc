@@ -55,3 +55,20 @@ export function calendarDateTdbToEtSeconds(date: CalendarDate): number {
     daysSinceUnixEpoch(date) - UNIX_DAYS_AT_J2000_MIDNIGHT;
   return daysFromJ2000Midnight * SECONDS_PER_DAY - SECONDS_PER_DAY / 2;
 }
+
+export function formatEtSecondsAsTdb(etSeconds: number): string {
+  if (!Number.isFinite(etSeconds)) throw new RangeError("TDB epoch must be finite");
+  const j2000NoonUnixSeconds = 946_728_000;
+  const iso = new Date((j2000NoonUnixSeconds + etSeconds) * 1000).toISOString();
+  return `${iso.slice(0, 10)} ${iso.slice(11, 19)} TDB`;
+}
+
+export function calendarDateFromEtSeconds(etSeconds: number): CalendarDate {
+  if (!Number.isFinite(etSeconds)) throw new RangeError("TDB epoch must be finite");
+  const date = new Date((946_728_000 + etSeconds) * 1000);
+  return {
+    year: date.getUTCFullYear(),
+    month: date.getUTCMonth() + 1,
+    day: date.getUTCDate(),
+  };
+}

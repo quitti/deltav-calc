@@ -280,9 +280,46 @@ legend {
 .result-card {
   display: flex;
   flex-direction: column;
+  min-height: 22rem;
   background:
     linear-gradient(145deg, rgb(14 165 233 / 12%), transparent 55%),
     var(--surface);
+}
+
+.result-card.is-stale {
+  border-color: var(--departure);
+}
+
+.result-state {
+  margin: auto 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.stale-note {
+  padding: 0.7rem;
+  border-left: 3px solid var(--departure);
+  background: color-mix(in srgb, var(--departure) 9%, transparent);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.comparison-result {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface-raised);
+}
+
+.comparison-result h3,
+.comparison-result p {
+  margin: 0;
+}
+
+.comparison-result h3 {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
 }
 
 .placeholder-value {
@@ -424,6 +461,15 @@ legend {
   pointer-events: none;
 }
 
+.transfer-canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .route-overlay line {
   stroke: var(--accent);
   stroke-width: 0.45;
@@ -537,6 +583,67 @@ legend {
   padding: 1.25rem;
 }
 
+.calculation-details {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.calculation-details h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.details-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.details-list div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1.7fr);
+  gap: 0.75rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-list dt {
+  color: var(--muted);
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+.details-note-inline,
+.best-day-result {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.best-day-result {
+  margin-top: 0.75rem;
+}
+
+.best-day-result .secondary-button {
+  margin-top: 0.35rem;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 .toggle {
   display: flex;
   align-items: center;
@@ -623,16 +730,6 @@ legend {
   .route-overlay {
     display: none;
   }
-
-  .orbit-stage [data-body="mercury"] { --body-x: 70% !important; --body-y: 43% !important; }
-  .orbit-stage [data-body="venus"] { --body-x: 35% !important; --body-y: 36% !important; }
-  .orbit-stage [data-body="earth"] { --body-x: 57% !important; --body-y: 19% !important; }
-  .orbit-stage [data-body="mars"] { --body-x: 23% !important; --body-y: 52% !important; }
-  .orbit-stage [data-body="jupiter"] { --body-x: 75% !important; --body-y: 63% !important; }
-  .orbit-stage [data-body="saturn"] { --body-x: 24% !important; --body-y: 19% !important; }
-  .orbit-stage [data-body="uranus"] { --body-x: 82% !important; --body-y: 29% !important; }
-  .orbit-stage [data-body="neptune"] { --body-x: 17% !important; --body-y: 73% !important; }
-  .orbit-stage [data-body="pluto"] { --body-x: 82% !important; --body-y: 82% !important; }
 
   .settings-grid {
     grid-template-columns: 1fr;

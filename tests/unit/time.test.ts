@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  calendarDateFromEtSeconds,
   calendarDateTdbToEtSeconds,
   isValidProlepticGregorianDate,
 } from "../../src/domain/time";
@@ -43,5 +44,18 @@ describe("proleptic Gregorian TDB dates", () => {
     expect(() =>
       calendarDateTdbToEtSeconds({ year: 2030, month: 1.5, day: 1 }),
     ).toThrow("Invalid proleptic Gregorian date");
+  });
+});
+
+describe("calendarDateFromEtSeconds", () => {
+  it("round-trips supported historical, leap-day, J2000, and future dates", () => {
+    for (const date of [
+      { year: 1549, month: 12, day: 31 },
+      { year: 2000, month: 1, day: 1 },
+      { year: 2028, month: 2, day: 29 },
+      { year: 2650, month: 1, day: 25 },
+    ]) {
+      expect(calendarDateFromEtSeconds(calendarDateTdbToEtSeconds(date))).toEqual(date);
+    }
   });
 });

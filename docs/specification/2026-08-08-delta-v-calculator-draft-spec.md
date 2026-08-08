@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 2.8 — Phase 3 complete; Phase 4 product integration next
+Status: Draft 2.9 — Phase 4 complete; Phase 5 Cloudflare hardening next
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -415,13 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 4 — Task 1 worker/data/result state integration
-- Last completed checkpoint: Phase 3 added the validated zero-revolution Izzo engine, endpoint burns and plane modes, solar clearance, duration/low-delta-v/best-day/Hohmann searches, deterministic tie rules, typed failures, and a cancellable worker protocol
-- Last known good commit: `56dbed6` (Phase 2 boundary; Phase 3 boundary is this checkpoint)
+- Current phase: Phase 5 — Task 1 Cloudflare asset/configuration audit
+- Last completed checkpoint: Phase 4 connected verified DE442 loading and the transfer worker to real results, details, best-day actions, Hohmann opportunity, and a date-faithful accessible Canvas/DOM Solar System view
+- Last known good commit: `019066a` (Phase 3 boundary; Phase 4 boundary is this checkpoint)
 - Active blockers: None. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
-- Last verified commands: 114 tests passed three consecutive fixed-input runs before final boundary additions; Phase 3's final full suite, `npm run data:verify`, strict typecheck, and production build pass on 2026-08-08. See `docs/validation/phase-3-transfer-engine.md`.
+- Last verified commands: 119 tests, strict typecheck, production build, and 21 Chromium browser flows pass on 2026-08-08. Firefox/Gecko and Safari/WebKit remain not tested. See `docs/validation/phase-4-calculation-experience.md`.
 - Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
-- Next resume step: Phase 4, Task 1 — replace the fixture state with explicit ephemeris loading, calculation, stale-result, progress, error, and cancellation state
+- Next resume step: Phase 5, Task 1 — audit Wrangler/static-asset configuration, immutable and short-cache headers, SPA fallback, and per-file platform limits
 
 ## Phase Map
 
@@ -538,11 +538,11 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Add failing browser flows for fixed-day, manual 365-day best-day search and **Use this date**, primary/low-delta-v, plane-change/best-case, default/custom duration, stale/loading/error states, extended precision, and restored URLs.
-- [ ] Task 2: Wire cancellable ephemeris loading and transfer search. Keep the last result visibly stale until replacement completes.
-- [ ] Task 3: Render burn breakdown, assumptions, chosen departure/arrival, duration, branch, model/data versions, and limitations in the details panel.
-- [ ] Task 4: Write failing date-position fixtures, then render all body anchors from the calculation ephemeris at the effective departure epoch using the documented common projection/radial transform. Render the selected transfer in Canvas 2D with text equivalent, reduced-motion behavior, resize handling, collision-managed labels, and “Not to scale.”
-- [ ] Task 5: Run unit, browser, automated accessibility, dark/light contrast, mobile viewport, 200% zoom, date-position, and visual-regression suites.
+- [x] Task 1: Added live Chromium flows for fixed-day, manual 365-day search and **Use this date**, primary/low-delta-v, plane-change/best-case, default/custom duration, stale/loading/error/retry states, extended precision, cancellation, and restored URLs.
+- [x] Task 2: Wired content-hash-verified DE442 loading and transfer search through a replaceable module worker. The last result remains visibly stale until replacement; manual search yields progress and cancellation.
+- [x] Task 3: The result/details surfaces render burn and v-infinity breakdowns, assumptions, chosen epochs/duration, branch/iterations, solar clearance, effective horizon, model/data versions, Hohmann opportunity, and limitations.
+- [x] Task 4: Fixed ECLIPJ2000 reference and projection tests pass. Every body anchor uses the settled departure snapshot and one monotonic logarithmic transform; Canvas renders the selected departure/arrival presentation with text equivalent, reduced-motion behavior, resize handling, collision-adjusted labels, and visible **Not to scale** disclosure.
+- [x] Task 5: 119 unit/reference tests and 21 Chromium flows pass, including named-control/unique-ID checks, both-theme contrast, 320 px, 200% text scaling, reduced motion, date-position changes, and reviewed visual baselines. Gecko and WebKit remain not tested.
 
 **Acceptance gate:** Real results drive every surface; URL restore is deterministic; every body anchor matches ephemeris-derived direction and radial ordering for fixed reference dates; visualization and text agree; keyboard/screen-reader flows work; both themes pass contrast checks; standard and extended display formatting pass boundary cases.
 

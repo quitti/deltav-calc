@@ -1,6 +1,8 @@
 /// <reference lib="webworker" />
 import { parseEphemerisAsset, type EphemerisReader } from "../ephemeris/reader";
 import { TransferFailure } from "../orbital/failures";
+import { CELESTIAL_BODY_IDS } from "../domain/bodies";
+import { findNextHohmannOpportunity, toEclipticJ2000 } from "../orbital/hohmann-opportunity";
 import { calculateTransferOptions, searchBestDepartureDayAsync } from "../orbital/transfer-search";
 import {
   isCalculationWorkerRequest,
@@ -61,8 +63,31 @@ self.addEventListener("message", (event: MessageEvent<unknown>) => {
       const reader = await readerForRequest(request.requestId);
       if (cancelled.has(request.requestId)) throw new TransferFailure("cancelled", "Calculation cancelled");
       if (request.type === "calculate") {
-        const result = calculateTransferOptions(reader, request.input, request.includeLowDeltaV);
-        post({ type: "calculation-result", requestId: request.requestId, result });
+        const transfers = calculateTransferOptions(reader, request.input, request.includeLowDeltaV);
+        const hohmann = findNextHohmannOpportunity(reader, {
+          departureBody: request.input.departureBody,
+          arrivalBody: request.input.arrivalBody,
+          selectedEtSeconds: request.input.departureEtSeconds,
+        });
+        const departurePositionsEclipticKm = Object.fromEntries(
+          CELESTIAL_BODY_IDS.map((body) => [
+            body,
+            toEclipticJ2000(reader.stateAt(body, request.input.departureEtSeconds).positionKm),
+          ]),
+        ) as Record<(typeof CELESTIAL_BODY_IDS)[number], readonly [number, number, number]>;
+        const arrivalPositionEclipticKm = transfers.primary.best === null
+          ? null
+          : toEclipticJ2000(
+              reader.stateAt(
+                request.input.arrivalBody,
+                transfers.primary.best.transfer.arrivalEtSeconds,
+              ).positionKm,
+            );
+        post({
+          type: "calculation-result",
+          requestId: request.requestId,
+          result: { transfers, hohmann, departurePositionsEclipticKm, arrivalPositionEclipticKm },
+        });
       } else {
         const result = await searchBestDepartureDayAsync(
           reader,

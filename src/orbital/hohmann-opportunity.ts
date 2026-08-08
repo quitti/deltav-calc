@@ -30,7 +30,7 @@ export interface HohmannOpportunityResult {
   qualifier: "idealized circular, coplanar comparison";
 }
 
-function toEcliptic(vector: Vector3): Vector3 {
+export function toEclipticJ2000(vector: Vector3): Vector3 {
   const cosine = Math.cos(J2000_OBLIQUITY_RADIANS);
   const sine = Math.sin(J2000_OBLIQUITY_RADIANS);
   return [
@@ -43,8 +43,8 @@ function toEcliptic(vector: Vector3): Vector3 {
 function eclipticState(reader: EphemerisReader, body: CelestialBodyId, et: number): StateVector {
   const state = reader.stateAt(body, et);
   return {
-    positionKm: [...toEcliptic(state.positionKm)],
-    velocityKmS: [...toEcliptic(state.velocityKmS)],
+    positionKm: [...toEclipticJ2000(state.positionKm)],
+    velocityKmS: [...toEclipticJ2000(state.velocityKmS)],
   };
 }
 

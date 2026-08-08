@@ -20,7 +20,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–3 are complete: the project now has the accessible interactive shell, a reproducible browser-readable DE442 subset, and a validated transfer engine matching independent fixed, optimized-duration, best-day, and Hohmann-opportunity references. Product integration is next. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The visible Earth-to-Mars result is still a clearly marked static fixture until Phase 4 connects the worker; there is no verified deployment yet.
+The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–4 are complete: the page now combines the accessible URL-backed shell, reproducible browser-readable DE442 data, validated transfer engine, real worker-driven results, manual best-day search, Hohmann opportunity, calculation details, and date-faithful labeled Solar System view. Cloudflare hardening is next. Chromium passes the current automated browser suite; Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. There is no verified deployment yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -30,6 +30,7 @@ The preliminary product decisions, UI direction, scientific model, and phased im
 - [Phase 0 final decision](docs/feasibility/phase-0-final-decision.md)
 - [DE442 browser-asset residual report](docs/data/de442-browser-v1-residuals.md)
 - [Phase 3 transfer-engine validation](docs/validation/phase-3-transfer-engine.md)
+- [Phase 4 calculation-experience validation](docs/validation/phase-4-calculation-experience.md)
 - [Current UI mockup](docs/ui/ui-mockup-v2.png)
 
 ## Data and licensing
