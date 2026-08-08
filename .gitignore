@@ -4,3 +4,5 @@ coverage/
 playwright-report/
 test-results/
 debug.log
+.wrangler/
+.wrangler-dry-run/

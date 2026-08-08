@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 2.9 — Phase 4 complete; Phase 5 Cloudflare hardening next
+Status: Draft 3.0 — Phase 5 local release candidate complete; remote deployment not run
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -415,13 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 5 — Task 1 Cloudflare asset/configuration audit
-- Last completed checkpoint: Phase 4 connected verified DE442 loading and the transfer worker to real results, details, best-day actions, Hohmann opportunity, and a date-faithful accessible Canvas/DOM Solar System view
-- Last known good commit: `019066a` (Phase 3 boundary; Phase 4 boundary is this checkpoint)
-- Active blockers: None. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
-- Last verified commands: 119 tests, strict typecheck, production build, and 21 Chromium browser flows pass on 2026-08-08. Firefox/Gecko and Safari/WebKit remain not tested. See `docs/validation/phase-4-calculation-experience.md`.
+- Current phase: Phase 5 complete locally; remote preview deployment requires separate authorization
+- Last completed checkpoint: Phase 5 added size/hash/configuration gates, pinned Wrangler packaging, hardened static headers, SPA fallback, a local Worker smoke suite, and release documentation
+- Last known good commit: `224d607` (Phase 4 boundary; Phase 5 boundary is this checkpoint)
+- Active blockers: Remote deployment is not authorized. Firefox/Gecko and Safari/WebKit were not tested and remain explicit compatibility risks.
+- Last verified commands: 119 unit/reference tests, ephemeris verification, strict typecheck, production build, release verifier, Wrangler dry-run packaging, and 23 Chromium browser flows against the local Worker origin pass on 2026-08-08. See `docs/validation/phase-5-release-candidate.md`.
 - Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
-- Next resume step: Phase 5, Task 1 — audit Wrangler/static-asset configuration, immutable and short-cache headers, SPA fallback, and per-file platform limits
+- Next resume step: authorize a Cloudflare preview deployment and verify its actual URL, or explicitly begin post-v1 Phase 6 custom parking-orbit design
 
 ## Phase Map
 
@@ -560,11 +560,11 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Add failing build checks for bundle budgets, per-asset 25 MiB maximum, content hashes, SPA fallback, and cache rules.
-- [ ] Task 2: Run a production build and local Wrangler preview; execute browser smoke tests against the local Worker origin.
-- [ ] Task 3: Perform manual checks on current Chrome/Firefox/Safari-equivalent engines, keyboard-only use, 320 px width, reduced motion, high contrast, slow network, and corrupted URL state. Record pass/skip/defer per item.
-- [ ] Task 4: Document local development, data regeneration, scientific limitations, test commands, and deployment commands in `README.md`.
-- [ ] Task 5: If deployment is separately authorized, deploy a preview and run smoke/reference checks against its actual URL. Do not claim remote verification otherwise.
+- [x] Task 1: Added release build checks for application bundle budgets, the per-file 25 MiB maximum, 20,000-file maximum, content hashes, SPA fallback, ephemeris integrity, cache rules, and security headers.
+- [x] Task 2: Production build and Wrangler dry run pass; local Wrangler responses and 23 Chromium browser flows pass against the Worker origin.
+- [x] Task 3: Recorded each outcome in `docs/validation/phase-5-release-candidate.md`. Chromium, keyboard, narrow width, text scaling, reduced motion, automated forced colors, slow ephemeris loading, and corrupted URL handling pass. Firefox/Gecko and Safari/WebKit remain not tested; a human Windows High Contrast visual review is deferred.
+- [x] Task 4: Documented local development, data regeneration, scientific limitations, test commands, and deployment commands in `README.md`.
+- [x] Task 5: Remote deployment was not separately authorized and was not run. No remote verification or deployment URL is claimed.
 
 **Acceptance gate:** Production build and local Worker smoke pass; assets fit platform limits; provenance is published; manual outcomes are recorded; remote status is stated precisely.
 

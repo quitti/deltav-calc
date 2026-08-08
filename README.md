@@ -1,6 +1,6 @@
 # Delta-v Calculator
 
-Delta-v Calculator is a planned browser-based tool for exploring estimated transfers between Solar System bodies. It is intended to be simple to use, easy to share through URL parameters, and deployable as static assets on Cloudflare Workers.
+Delta-v Calculator is a browser-based educational tool for exploring estimated transfers between Solar System bodies. It is simple to use, keeps shareable calculation state in the URL, and builds to static assets for Cloudflare Workers.
 
 The initial version is planned to include:
 
@@ -20,7 +20,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phases 0–4 are complete: the page now combines the accessible URL-backed shell, reproducible browser-readable DE442 data, validated transfer engine, real worker-driven results, manual best-day search, Hohmann opportunity, calculation details, and date-faithful labeled Solar System view. Cloudflare hardening is next. Chromium passes the current automated browser suite; Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. There is no verified deployment yet.
+Phases 0–5 are complete locally. The release candidate combines the accessible URL-backed interface, reproducible browser-readable DE442 data, validated transfer engine, Web Worker calculations, manual best-day search, Hohmann opportunity, calculation details, a date-faithful labeled Solar System view, and Cloudflare static-asset hardening. Chromium passes the current automated browser and local Worker suites. Firefox/Gecko and Safari/WebKit were not tested and remain explicit compatibility risks. There is no remote deployment or remote verification yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -31,7 +31,63 @@ The preliminary product decisions, UI direction, scientific model, and phased im
 - [DE442 browser-asset residual report](docs/data/de442-browser-v1-residuals.md)
 - [Phase 3 transfer-engine validation](docs/validation/phase-3-transfer-engine.md)
 - [Phase 4 calculation-experience validation](docs/validation/phase-4-calculation-experience.md)
+- [Phase 5 release-candidate checklist](docs/validation/phase-5-release-candidate.md)
 - [Current UI mockup](docs/ui/ui-mockup-v2.png)
+
+## Local development and release checks
+
+Use the pinned Node.js and npm versions from `package.json`:
+
+```powershell
+npm install
+npm run dev
+```
+
+The main verification commands are:
+
+```powershell
+npm test -- --run
+npm run data:verify
+npm run typecheck
+npm run build
+npm run release:verify
+npm run test:browser -- --project=chromium
+```
+
+Preview the production build through Cloudflare's local runtime, then optionally run the browser suite against that origin:
+
+```powershell
+npm run build
+npm run preview:worker -- --port 8787
+$env:PLAYWRIGHT_BASE_URL='http://127.0.0.1:8787'
+npm run test:browser -- --project=chromium
+```
+
+`npm run worker:dry-run` validates Wrangler packaging without contacting a live Worker. A real deployment is an external state change and should only be run when separately authorized:
+
+```powershell
+npx wrangler deploy
+```
+
+### Regenerating the browser ephemeris
+
+Regeneration requires Python 3.12, NumPy 2.4.6, SpiceyPy 7.0.0, and an independently downloaded `de442.bsp` matching the size and SHA-256 pinned in `tools/ephemeris/build-manifest.json`. The kernel is intentionally not stored in this repository.
+
+```powershell
+npm run data:build -- --kernel C:\path\to\de442.bsp
+npm run data:verify
+```
+
+The builder performs two independent deterministic builds, validates residual limits, and writes the content-addressed browser asset, runtime manifest, and residual reports.
+
+## Scientific limitations
+
+- Results are patched-conic, two-impulse estimates between circular 100,000 km barycentric reference orbits, not complete mission designs.
+- The default plane-change model is informative and conservative; the best-case option assumes favorable alignment.
+- Transfers do not model continuous thrust, finite burns, launch-site geometry, atmospheric effects, perturbations during parking-orbit escape/capture, spacecraft mass, or operational constraints.
+- The Hohmann opportunity is an idealized planning aid. The Lambert search result is the calculation used for the displayed delta-v.
+- DE442 supplies body-system barycenter states. Selected dates use 00:00 TDB and are limited to the published ephemeris coverage.
+- The tool is educational and must not be used as mission-planning or safety-critical software.
 
 ## Data and licensing
 

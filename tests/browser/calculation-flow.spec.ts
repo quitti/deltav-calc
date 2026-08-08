@@ -77,6 +77,26 @@ test("maintains readable theme contrast and reduced-motion calculation", async (
   await expect(page.locator("canvas.transfer-canvas")).toBeVisible();
 });
 
+test("remains usable in Chromium forced-colors mode", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto(referenceUrl);
+  await expect(page.getByTestId("calculated-value")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("combobox", { name: "From" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "To" })).toBeVisible();
+  await expect(page.getByTestId("orbit-text-summary")).toContainText("Earth");
+  expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
+});
+
+test("shows progress and completes when ephemeris loading is slow", async ({ page }) => {
+  await page.route("**/ephemeris/*.bin", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await route.continue();
+  });
+  await page.goto(referenceUrl);
+  await expect(page.getByRole("status")).toContainText(/Loading.*calculating/i);
+  await expect(page.getByTestId("calculated-value")).toHaveText("16.62 km/s", { timeout: 15_000 });
+});
+
 test("applies a custom maximum duration and exposes it in URL and details", async ({ page }) => {
   await page.goto(referenceUrl);
   await expect(page.getByTestId("calculated-value")).toBeVisible({ timeout: 15_000 });
