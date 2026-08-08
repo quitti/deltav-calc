@@ -6,6 +6,7 @@ import {
   isCelestialBodyId,
   type CelestialBodyId,
 } from "./domain/bodies";
+import { REFERENCE_FIXTURE } from "./demo/reference-fixture";
 import type { CalculationState } from "./state/defaults";
 import { persistTheme, readStoredTheme, type Theme } from "./state/theme";
 import {
@@ -28,6 +29,18 @@ const MONTH_NAMES = [
   "December",
 ] as const;
 
+const BODY_COORDINATES: Record<CelestialBodyId, { x: number; y: number }> = {
+  mercury: { x: 60, y: 37 },
+  venus: { x: 45, y: 29 },
+  earth: { x: 59, y: 27 },
+  mars: { x: 39, y: 38 },
+  jupiter: { x: 70, y: 41 },
+  saturn: { x: 29, y: 24 },
+  uranus: { x: 80, y: 22 },
+  neptune: { x: 19, y: 47 },
+  pluto: { x: 87, y: 52 },
+};
+
 const app = document.querySelector<HTMLElement>("#app");
 
 if (app === null) {
@@ -48,14 +61,15 @@ const bodyOptions = CELESTIAL_BODY_IDS.map(
 const monthOptions = MONTH_NAMES.map(
   (name, index) => `<option value="${index + 1}">${name}</option>`,
 ).join("");
-const bodyButtons = CELESTIAL_BODY_IDS.map(
-  (id) => `
-    <button class="body-button" type="button" data-body="${id}" aria-label="Select ${bodyLabel(id)}">
+const bodyButtons = CELESTIAL_BODY_IDS.map((id) => {
+  const coordinates = BODY_COORDINATES[id];
+  return `
+    <button class="body-button" style="--body-x: ${coordinates.x}%; --body-y: ${(coordinates.y / 70) * 100}%" type="button" data-body="${id}" aria-label="Select ${bodyLabel(id)}">
       <span class="body-dot body-dot--${id}" aria-hidden="true"></span>
-      <span>${bodyLabel(id)}</span>
+      <span class="body-label">${bodyLabel(id)}</span>
     </button>
-  `,
-).join("");
+  `;
+}).join("");
 
 app.className = "app-shell";
 app.innerHTML = `
@@ -114,15 +128,18 @@ app.innerHTML = `
     </form>
 
     <aside class="result-card" data-testid="result-card" aria-labelledby="result-title">
-      <p class="eyebrow">Current route</p>
-      <h2 id="result-title"><span id="result-from"></span> to <span id="result-to"></span></h2>
-      <p class="placeholder-value" id="placeholder-value">— km/s</p>
-      <p class="result-note">Calculation engine not connected yet</p>
+      <p class="eyebrow">Static reference fixture</p>
+      <h2 id="result-title">Earth to Mars</h2>
+      <p class="placeholder-value" data-testid="fixture-value"></p>
+      <p class="fixture-warning"><strong>Preview only.</strong> Not calculated from the current controls.</p>
+      <p class="current-selection">Current selection: <strong id="current-selection"></strong></p>
       <dl>
-        <div><dt>Departure</dt><dd id="result-date"></dd></div>
-        <div><dt>Reference orbit</dt><dd>100,000 km barycentric radius</dd></div>
-        <div><dt>Model</dt><dd>Lambert, direct prograde</dd></div>
+        <div><dt>Departure</dt><dd>${REFERENCE_FIXTURE.departureDateTdb} TDB</dd></div>
+        <div><dt>Arrival</dt><dd>${REFERENCE_FIXTURE.arrivalDateTdb} TDB</dd></div>
+        <div><dt>Duration</dt><dd>${REFERENCE_FIXTURE.durationDays} days</dd></div>
+        <div><dt>Burns</dt><dd><span id="fixture-departure-burn"></span> + <span id="fixture-arrival-burn"></span> km/s</dd></div>
       </dl>
+      <p class="fixture-source">Fixture <code>${REFERENCE_FIXTURE.id}</code> from the checked-in independent Phase 0 references.</p>
     </aside>
   </section>
 
@@ -132,10 +149,26 @@ app.innerHTML = `
         <p class="eyebrow">Interactive endpoint selection</p>
         <h2 id="orbit-title">Solar System</h2>
       </div>
-      <span class="scale-note">Not to scale</span>
+      <span class="scale-note">Illustrative positions · Not to scale</span>
     </div>
     <p id="map-instruction">Selecting a body will replace the active <strong id="active-endpoint">To</strong> endpoint.</p>
-    <div class="body-map" aria-describedby="map-instruction">${bodyButtons}</div>
+    <div class="orbit-stage" data-testid="orbit-stage" aria-describedby="map-instruction">
+      <span class="orbit-ring orbit-ring--1" aria-hidden="true"></span>
+      <span class="orbit-ring orbit-ring--2" aria-hidden="true"></span>
+      <span class="orbit-ring orbit-ring--3" aria-hidden="true"></span>
+      <span class="orbit-ring orbit-ring--4" aria-hidden="true"></span>
+      <span class="orbit-ring orbit-ring--5" aria-hidden="true"></span>
+      <span class="sun" role="img" aria-label="Sun"><span>Sun</span></span>
+      <svg class="route-overlay" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+        <line data-testid="route-line" id="route-line" />
+      </svg>
+      ${bodyButtons}
+    </div>
+    <div class="orbit-legend" aria-label="Endpoint legend">
+      <span><i class="legend-key legend-key--from"></i> From</span>
+      <span><i class="legend-key legend-key--to"></i> To</span>
+      <span>Positions are illustrative until the DE442 reader is connected.</span>
+    </div>
   </section>
 
   <details class="settings-card">
@@ -184,6 +217,11 @@ const moreDigitsInput = requireElement<HTMLInputElement>("#more-digits");
 const planeChangeInput = requireElement<HTMLInputElement>("#plane-change");
 const lowDeltaVInput = requireElement<HTMLInputElement>("#low-delta-v");
 const activeEndpointLabel = requireElement<HTMLElement>("#active-endpoint");
+const fixtureValue = requireElement<HTMLElement>("[data-testid='fixture-value']");
+const fixtureDepartureBurn = requireElement<HTMLElement>("#fixture-departure-burn");
+const fixtureArrivalBurn = requireElement<HTMLElement>("#fixture-arrival-burn");
+const currentSelection = requireElement<HTMLElement>("#current-selection");
+const routeLine = requireElement<SVGLineElement>("#route-line");
 
 function setStatus(message: string): void {
   status.textContent = message;
@@ -213,13 +251,20 @@ function syncControls(): void {
   lightThemeInput.checked = theme === "light";
   activeEndpointLabel.textContent = activeEndpoint === "from" ? "From" : "To";
 
-  requireElement<HTMLElement>("#result-from").textContent = bodyLabel(
-    calculationState.from,
+  const digits = calculationState.precision === "extended" ? 4 : 2;
+  fixtureValue.textContent = `${REFERENCE_FIXTURE.totalDeltaVkmS.toFixed(digits)} km/s`;
+  fixtureDepartureBurn.textContent = REFERENCE_FIXTURE.departureBurnKmS.toFixed(
+    digits,
   );
-  requireElement<HTMLElement>("#result-to").textContent = bodyLabel(
-    calculationState.to,
-  );
-  requireElement<HTMLElement>("#result-date").textContent = `${calculationState.year}-${String(calculationState.month).padStart(2, "0")}-${String(calculationState.day).padStart(2, "0")} TDB`;
+  fixtureArrivalBurn.textContent = REFERENCE_FIXTURE.arrivalBurnKmS.toFixed(digits);
+  currentSelection.textContent = `${bodyLabel(calculationState.from)} to ${bodyLabel(calculationState.to)}`;
+
+  const fromCoordinates = BODY_COORDINATES[calculationState.from];
+  const toCoordinates = BODY_COORDINATES[calculationState.to];
+  routeLine.setAttribute("x1", String(fromCoordinates.x));
+  routeLine.setAttribute("y1", String(fromCoordinates.y));
+  routeLine.setAttribute("x2", String(toCoordinates.x));
+  routeLine.setAttribute("y2", String(toCoordinates.y));
 
   document.querySelectorAll<HTMLButtonElement>("[data-body]").forEach((button) => {
     const id = button.dataset.body;

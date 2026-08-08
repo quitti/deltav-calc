@@ -1,6 +1,6 @@
 # Solar-system delta-v calculator — draft specification and implementation plan
 
-Status: Draft 2.3 — Phase 1 in progress; interactive Chromium shell validated
+Status: Draft 2.6 — Phase 2 in progress; production data inputs pinned
 Date: 2026-08-08
 Current mockup: [UI mockup v2](../ui/ui-mockup-v2.png)
 Previous mockup: [UI mockup v1](../ui/ui-mockup-v1.png)
@@ -415,13 +415,13 @@ The framework choice is provisional until the first implementation phase confirm
 
 ## Resume State
 
-- Current phase: Phase 1 — Task 4 fixture result and orbit-view refinement
-- Last completed checkpoint: Phase 1 Task 3 implements semantic route/date/settings controls, native searchable body inputs, labeled map selection, synchronized month inputs, URL replacement, persistent dark/light themes, and responsive layouts; 7 Chromium browser flows pass and an app-browser inspection reports no console warnings or errors
-- Last known good commit: `36eb134`
+- Current phase: Phase 2 — Task 2 manifest/schema and known-epoch reader tests
+- Last completed checkpoint: Phase 2 Task 1 pins three source artifacts and hashes, targets 1–10, DE442 system `GM` values, exact coverage, coefficient layout, validation gates/seed, provenance rules, and content-hashed output paths in `tools/ephemeris/build-manifest.json`; no production data was downloaded or generated
+- Last known good commit: `ea1efe5`
 - Active blockers: None for Phase 1. Firefox/Gecko and Safari/WebKit were not tested in Phase 0 and remain an explicit pre-release compatibility risk.
-- Last verified commands: `npm test -- --run` passes 15 tests, `npm run typecheck` passes, `npm run build` passes, and `npm run test:browser -- --project=chromium` passes 7 flows on 2026-08-08
+- Last verified commands: Phase 1's full local suite passes; the production build manifest parses and matches all Phase 0 source byte counts and SHA-256 hashes on 2026-08-08
 - Browser note: Firefox/Gecko and Safari/WebKit remain not tested by project decision; no cross-engine pass is inferred from the Chromium result
-- Next resume step: Phase 1, Task 4 — replace the engine-not-connected placeholder with a clearly marked deterministic fixture result and refine the labeled orbit-view placeholder against `docs/ui/ui-mockup-v2.png`
+- Next resume step: Phase 2, Task 2 — write failing TypeScript manifest/schema, exact-boundary, leap-day, calendar-to-TDB, and known-epoch reader tests before implementing the production reader
 
 ## Phase Map
 
@@ -475,8 +475,8 @@ The framework choice is provisional until the first implementation phase confirm
 - [x] Task 1: Initialize the minimal TypeScript/Vite project and pin Node/package-manager versions. `npm test -- --run`, `npm run typecheck`, and `npm run build` pass with the intentionally empty baseline on Node 24.13.1 and npm 11.9.0.
 - [x] Task 2: Write failing default-state and URL-state tests for canonical round trips, omitted/default values, invalid values, unknown keys, model version, maximum duration, plane change, low-delta-v, and precision. Verify that best-day progress/results are excluded from URL state. The 13 focused tests and strict typecheck pass.
 - [x] Task 3: Write failing browser tests for dark first-visit default, persisted light-theme selection without URL mutation, keyboard route selection, map-based destination selection, active endpoint replacement, Pluto selection, swapping, synchronized month slider/dropdown input, date validation, optional day, details disclosure, narrow layout, and URL replacement. Seven Chromium flows pass; Firefox/Gecko and Safari/WebKit remain explicitly not tested.
-- [ ] Task 4: Add a clearly marked fixture result card and interactive labeled orbit-view placeholder matching `docs/ui/ui-mockup-v2.png`; add screenshot baselines only after behavior tests are stable.
-- [ ] Task 5: Run `npm test -- --run`, `npm run typecheck`, `npm run build`, and `npm run test:browser`. Expected: all pass; `dist/` is generated and untracked.
+- [x] Task 4: Add a clearly marked fixture result card and interactive labeled orbit-view placeholder matching `docs/ui/ui-mockup-v2.png`; focused Chromium fixture/orbit screenshot baselines were added after 9 behavioral flows stabilized.
+- [x] Task 5: Run `npm test -- --run`, `npm run typecheck`, `npm run build`, and the project-approved Chromium browser command. All pass; `dist/` is generated and untracked. Firefox/Gecko and Safari/WebKit remain explicitly not tested.
 
 **Acceptance gate:** Tests pass; dark is the first-visit default and light preference restores without a theme flash or URL change; app works at 320 px and 200% zoom; every endpoint can be selected from the labeled view by pointer/touch and from the upper comboboxes by keyboard; slider/dropdown month changes remain synchronized; copying/reloading a canonical URL restores state; no scientific calculation is implied by placeholder data.
 
@@ -494,7 +494,7 @@ The framework choice is provisional until the first implementation phase confirm
 
 **Tasks:**
 
-- [ ] Task 1: Pin source kernels/constants by URL, version, license/provenance, and SHA-256. Add a build manifest before downloading or generating artifacts.
+- [x] Task 1: Pin source kernels/constants by URL, version, license/provenance, and SHA-256. `tools/ephemeris/build-manifest.json` records the verified inputs and complete derived-output contract before any production artifact is generated.
 - [ ] Task 2: Write failing manifest/schema and known-epoch reader tests. Include proleptic-Gregorian-to-TDB fixtures at leap-day and range boundaries.
 - [ ] Task 3: Implement deterministic extraction/chunking. Generate artifacts twice and assert identical hashes.
 - [ ] Task 4: Compare boundary and randomized epochs against SPICE source values; emit a machine-readable and human-readable residual report.

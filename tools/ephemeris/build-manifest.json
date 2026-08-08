@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "de442-browser-v1",
+  "producer": "Delta-v Calculator project",
+  "status": "pinned-inputs-no-production-output-generated",
+  "sources": [
+    {
+      "name": "de442.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442.bsp",
+      "bytes": 119771136,
+      "md5": "446656322267e7b819a26cb08a0d8718",
+      "sha256": "8d5001fab315eeff222cc51f7cf7ffcdb43fb38fb9ac73ff09e09a5b361fd388",
+      "role": "authoritative-state-vectors"
+    },
+    {
+      "name": "de442_tech-comments.txt",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442_tech-comments.txt",
+      "bytes": 31841,
+      "md5": "1ea79822e638d008daea18cbc91b4c04",
+      "sha256": "1722f24a198fe54f8c25ae089ccfd06efd4bf22092e71da5d9d410040af5f666",
+      "role": "coverage-provenance-and-system-gm"
+    },
+    {
+      "name": "naif0012.tls",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+      "bytes": 5257,
+      "md5": "25a2fff30b0dedb4d76c06727b1895b1",
+      "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+      "role": "validation-time-conversion-only"
+    }
+  ],
+  "sourcePolicy": {
+    "rulesUrl": "https://naif.jpl.nasa.gov/naif/rules.html",
+    "derivedData": true,
+    "renameDerivedOutput": true,
+    "acknowledgementRequiredByProject": true,
+    "noEndorsementClaim": true,
+    "noticeFile": "THIRD_PARTY_NOTICES.md"
+  },
+  "coverage": {
+    "startCalendarTdb": "1549-12-31T00:00:00 TDB",
+    "endCalendarTdb": "2650-01-25T00:00:00 TDB",
+    "startEtSeconds": -14200747200,
+    "endEtSeconds": 20514081600,
+    "julianEphemerisDateStart": 2287184.5,
+    "julianEphemerisDateEnd": 2688976.5,
+    "calendarConvention": "proleptic-gregorian-at-00:00-TDB"
+  },
+  "sourceSegments": {
+    "spkType": 2,
+    "frameId": 1,
+    "frameName": "J2000",
+    "centerId": 0,
+    "centerName": "SOLAR SYSTEM BARYCENTER",
+    "positionUnit": "km",
+    "velocityUnit": "km/s",
+    "timeScale": "TDB/ET seconds past J2000"
+  },
+  "bodies": [
+    { "id": "mercury", "targetId": 1, "gmKm3S2": 22031.868551, "segmentDays": 16, "degree": 14 },
+    { "id": "venus", "targetId": 2, "gmKm3S2": 324858.592, "segmentDays": 64, "degree": 12 },
+    { "id": "earth", "targetId": 3, "gmKm3S2": 403503.235648, "segmentDays": 32, "degree": 12 },
+    { "id": "mars", "targetId": 4, "gmKm3S2": 42828.375816, "segmentDays": 64, "degree": 12 },
+    { "id": "jupiter", "targetId": 5, "gmKm3S2": 126712764.1, "segmentDays": 128, "degree": 12 },
+    { "id": "saturn", "targetId": 6, "gmKm3S2": 37940584.8418, "segmentDays": 256, "degree": 12 },
+    { "id": "uranus", "targetId": 7, "gmKm3S2": 5794556.4, "segmentDays": 1024, "degree": 12 },
+    { "id": "neptune", "targetId": 8, "gmKm3S2": 6836527.10058, "segmentDays": 1024, "degree": 12 },
+    { "id": "pluto", "targetId": 9, "gmKm3S2": 975.5, "segmentDays": 1024, "degree": 12 },
+    { "id": "sun", "targetId": 10, "gmKm3S2": 132712440041.25331, "segmentDays": 64, "degree": 12 }
+  ],
+  "transformation": {
+    "representation": "barycentric-chebyshev-position-with-analytic-velocity",
+    "heliocentricLookup": "subtract-sun-barycentric-state-from-endpoint-barycentric-state",
+    "segmentPartition": "equal-subdivisions-over-exact-source-coverage",
+    "byteOrder": "little-endian",
+    "coefficientEncoding": {
+      "orders0Through2": "float64",
+      "orders3AndAbove": "float32"
+    },
+    "compressionCandidate": {
+      "algorithm": "brotli",
+      "quality": 11,
+      "deploymentEncodingMustBeVerified": true
+    }
+  },
+  "validation": {
+    "randomSeed": 442,
+    "includeEverySegmentBoundary": true,
+    "randomHeliocentricEpochsPerBody": 5000,
+    "maximumPositionErrorKm": 1,
+    "maximumVelocityErrorKmS": 0.000001,
+    "requireIdenticalOutputHashesAcrossTwoBuilds": true
+  },
+  "outputs": {
+    "logicalAsset": "public/ephemeris/de442-browser-v1.{sha256}.bin",
+    "runtimeManifest": "public/ephemeris/manifest.json",
+    "machineResidualReport": "data/generated/de442-browser-v1.residuals.json",
+    "humanResidualReport": "docs/data/de442-browser-v1-residuals.md",
+    "maximumAssetBytes": 26214400,
+    "preferredCompressedBytes": 15728640,
+    "singleFullCoverageAsset": true
+  }
+}

@@ -20,7 +20,7 @@ Selected calendar dates are interpreted at 00:00 TDB using the proleptic Gregori
 
 ## Project status
 
-The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phase 0 feasibility is complete: the DE442-derived browser data, independent transfer fixtures, and Chromium worker implementation passed their defined gates. Phase 1 now has a responsive interactive shell with shareable state, endpoint/date controls, labeled body selection, and persistent dark/light themes. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The displayed result is still a placeholder; there is no working calculator or verified deployment yet.
+The preliminary product decisions, UI direction, scientific model, and phased implementation plan are documented. Phase 0 feasibility and the Phase 1 interactive shell are complete: the project now has shareable state, endpoint/date controls, labeled orbit-view selection, persistent dark/light themes, an explicitly static Earth-to-Mars fixture preview, and validated responsive behavior. Phase 2 ephemeris-data implementation is next. Firefox/Gecko and Safari/WebKit were not tested and remain explicit pre-release compatibility risks. The fixture is not calculated from the controls; there is no working calculator or verified deployment yet.
 
 - [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
 - [Phase 0 source inventory](docs/feasibility/phase-0-source-inventory.md)
@@ -61,7 +61,7 @@ The disposable browser benchmark contains an attributed JavaScript adaptation of
 - [SpiceyPy 7.0.0 package metadata and MIT license](https://pypi.org/project/spiceypy/7.0.0/)
 - [NumPy 2.4.6 package metadata and license expression](https://pypi.org/project/numpy/2.4.6/)
 
-The exact data artifacts have not been selected or added yet. Their individual metadata and source notices must be reviewed during the ephemeris-data phase rather than assuming these general notes cover every future dependency.
+The production inputs and derived-output contract are pinned in [`tools/ephemeris/build-manifest.json`](tools/ephemeris/build-manifest.json). No production ephemeris asset has been generated or added yet. The build must verify every pinned hash and generate the detailed `THIRD_PARTY_NOTICES.md` entry before a data-bearing release rather than assuming these general notes cover every future dependency.
 
 This project is an educational estimation tool, not mission-planning software.
 
