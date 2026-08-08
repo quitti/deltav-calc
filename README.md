@@ -1,0 +1,56 @@
+# Delta-v Calculator
+
+Delta-v Calculator is a planned browser-based tool for exploring estimated transfers between Solar System bodies. It is intended to be simple to use, easy to share through URL parameters, and deployable as static assets on Cloudflare Workers.
+
+The initial version is planned to include:
+
+- Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto;
+- year, synchronized month slider/dropdown, and optional day selection;
+- an estimated two-impulse transfer between circular reference orbits with 100,000 km radius from each DE442 system barycenter;
+- visible delta-v, transfer duration, arrival date, and calculation details;
+- the next idealized Hohmann transfer opportunity for the selected route;
+- a manually initiated search for the best departure day across exactly 365 candidate dates;
+- a date-faithful Solar System view using JPL ephemeris positions, with distances transformed for readability;
+- a dark theme by default with an optional light theme; and
+- shareable calculation state in the page URL.
+
+Selectable departure dates follow the complete official DE442 coverage, from 1549-12-31 through 2650-01-25. Transfer arrival searches are clipped to the same coverage.
+
+## Project status
+
+The preliminary product decisions and UI direction are documented. Scientific/data feasibility work has not started, and there is no working calculator or verified deployment yet.
+
+- [Draft specification and implementation plan](docs/specification/2026-08-08-delta-v-calculator-draft-spec.md)
+- [Current UI mockup](docs/ui/ui-mockup-v2.png)
+
+## Data and licensing
+
+The project's original source code and project-authored documentation are licensed under the [MIT License](LICENSE).
+
+The MIT License does **not** relicense NASA/JPL/NAIF ephemeris kernels, SPICE components, planetary constants, or other third-party material. Those inputs remain subject to their source terms. Generated ephemeris chunks will be identified as derived data and will retain machine-readable provenance rather than being presented as original MIT-licensed data.
+
+The current licensing plan follows these published NAIF rules:
+
+- SPICE kernels on the NAIF server may be downloaded and used by anyone.
+- Commercial use of SPICE components is allowed without licensing fees.
+- Unmodified NAIF kernels may be redistributed. Modified kernels must use a changed filename and identify the person or institution responsible for the modification.
+- Redistribution of the unmodified SPICE Toolkit as a mirror is restricted; bundling relevant Toolkit components in a customer-built tool is covered separately by the NAIF rules.
+- NASA/JPL/NAIF acknowledgement is encouraged, and their software and related material are supplied without warranty.
+
+Before the first data-bearing release, add `THIRD_PARTY_NOTICES.md` containing the exact kernel and constants filenames, download URLs, versions, SHA-256 hashes, transformations, output filenames, acknowledgements, and applicable disclaimers. Generated-data manifests must carry the same provenance. The calculator must not imply endorsement by NASA, JPL, Caltech, or NAIF.
+
+### Data and policy sources
+
+- [NAIF rules regarding use of SPICE](https://naif.jpl.nasa.gov/naif/rules.html)
+- [NAIF generic kernels](https://naif.jpl.nasa.gov/naif/data_generic.html)
+- [NAIF SPK required reading](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html)
+- [JPL DE442 technical comments and coverage](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442_tech-comments.txt)
+- [JPL DE440 and DE441 planetary and lunar ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html)
+
+The exact data artifacts have not been selected or added yet. Their individual metadata and source notices must be reviewed during the ephemeris-data phase rather than assuming these general notes cover every future dependency.
+
+This project is an educational estimation tool, not mission-planning software.
+
+## Acknowledgements
+
+OpenAI Codex using GPT-5.6 contributed meaningfully to the project specification, planning, documentation, and UI exploration.
